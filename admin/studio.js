@@ -4,7 +4,8 @@
 
   // admin/session.mjs
   var hosted = false;
-  var allowedOrigin = window.top === window && (hosted ? location.protocol === "https:" : ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
+  var local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  var allowedOrigin = window.top === window && (hosted ? location.protocol === "https:" || location.protocol === "http:" && local && location.port === "8085" : local);
   var sessionKey = "safe-secure-home.admin.demo";
   function hasDemoSession() {
     try {

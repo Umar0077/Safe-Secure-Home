@@ -20,7 +20,9 @@ The session survives reloads in this tab. Choose **Sign out** in the sidebar to 
 
 ## Hosted admin preview
 
-The optional hosted build has a separate HTTPS sign-in at `/admin/`. It requires a server password. The local sample credentials only work on localhost. Sign in again after refreshing. Your changes stay in this browser at this exact hostname. Download a JSON backup before changing the preview URL or moving to your domain, then restore it in the new workspace.
+The hosted build serves `/admin` and `/admin/` directly. Use HTTPS to enter the website account details. If the public site only has HTTP, establish the private SSH connection first and use [the private login on this computer](http://127.0.0.1:8085/admin/). Both paths use the hosted account. The sample credentials only work in the separate local demo.
+
+Sign in again after refreshing. Saved changes stay in this browser at the same scheme, hostname and port. Download a JSON backup before moving to a different address, then restore it in the new workspace.
 
 See the [hosted deployment notes](deploy/README.md) for the public site and the protected editor. The standard website ZIP still excludes the editor.
 

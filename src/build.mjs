@@ -47,7 +47,15 @@ if(existsSync('admin/app.mjs')){
     const outdir='test-results/hosted-admin/admin';
     await build({...options,outdir,minify:true,define:{PUBLIC_FILES,HOSTED_STUDIO:'true'}});
     const adminFiles=['index.html','studio.css','reports.css','visuals.css','login.css','login.js','studio.js'];
-    for(const name of adminFiles.filter(f=>!f.endsWith('.js')))copyFileSync('admin/'+name,outdir+'/'+name);
+    // Serve the page at both /admin and /admin/. Public login files live under
+    // /assets so a gateway can block the rest of /admin without breaking the UI.
+    for(const name of adminFiles.filter(f=>!f.endsWith('.js'))){
+      const input=read('admin/'+name);
+      const content=name==='index.html'
+        ? input.replace(/(href|src)="((?:studio|reports|visuals|login)\.(?:css|js))"/g,'$1="/assets/admin-login/$2"')
+        : input.replaceAll('url(../assets/','url(/assets/');
+      writeFileSync(outdir+'/'+name,content);
+    }
     const files=Object.fromEntries(adminFiles.map(f=>['admin/'+f,readFileSync(outdir+'/'+f)]));
     writeFileSync('test-results/hosted-admin.zip',zipSync(files,{level:5}));
     console.log('Separate admin bundle built. Require server access control on /admin/studio.js.');
