@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function schedule() {
     clearTimeout(timer);
     clearTimeout(preload);
-    if (motion.matches || !inView || document.hidden || form.matches(':focus-within') || document.querySelector('dialog[open]')) return;
+    if (!hero.isConnected || motion.matches || !inView || document.hidden || form.matches(':focus-within') || document.querySelector('dialog[open]')) return;
     // Let the first photograph and fonts load before decoding the upcoming scene.
     preload = setTimeout(() => {
       const incoming=photos[(current+1)%photos.length];

@@ -1,4 +1,12 @@
-// A tab-local demo flag only. The public demo credentials are never stored.
+/* global HOSTED_STUDIO */
+// Only the separate hosted build can run off localhost. Its editor bundle must
+// be behind the web server's access check, never in the public static archive.
+export const hosted=HOSTED_STUDIO;
+export const allowedOrigin=window.top===window && (hosted
+  ? location.protocol==='https:'
+  : ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
+
+// A tab-local flag is used only for the offline demo.
 const sessionKey='safe-secure-home.admin.demo';
 
 export function hasDemoSession(){
@@ -12,7 +20,7 @@ export function startDemoSession(){
 }
 
 export function signOut(){
-  sessionStorage.removeItem(sessionKey);
+  if(!hosted)sessionStorage.removeItem(sessionKey);
   history.replaceState(null,'',location.pathname);
   location.reload();
 }

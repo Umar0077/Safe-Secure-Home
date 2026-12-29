@@ -3,6 +3,7 @@ import {items} from '../src/catalog.mjs';
 import {icon} from '../src/ui.mjs';
 import {field,tools,options,move} from './editor.mjs';
 import {state,notice,save,snapshot,bufferKey} from './workspace.mjs';
+import {hosted} from './session.mjs';
 
 const button=(id,label,symbol,classes='btn')=>`<button class="${classes}" data-go="${id}">${icon(symbol,17)}${label}</button>`;
 export function log(){
@@ -120,5 +121,5 @@ export function release(tab){
       <div class="actions"><button class="btn primary" data-backup>${icon('download',17)} Export JSON backup</button>
       <button class="btn" data-import>${icon('upload',17)} Restore JSON</button><input type="file" accept=".json" hidden id="restore"></div>
       <p class="muted">Only import a trusted Safe Secure Home backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
-    <section class="panel"><h2>Local access only</h2><p>The sign-in is a browser demo. Anyone with the project files can access the editor. Keep the project on a private computer, use a loopback server and never publish this folder. Never paste passwords, API secrets or customer records into the editor.</p></section>`;
+    <section class="panel"><h2>Workspace privacy</h2><p>${hosted?'The server checks your sign-in. Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain.':'Local sign-in is a demo. Keep this project on a private computer and never publish the project folder.'} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
 }

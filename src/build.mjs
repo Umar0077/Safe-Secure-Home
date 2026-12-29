@@ -40,7 +40,18 @@ const files=generate(state);
 for(const [path,html] of Object.entries(files))writeFileSync(path,html);
 const assets=readdirSync('assets',{recursive:true}).map(f=>'assets/'+f.replaceAll('\\','/')).filter(path=>statSync(path).isFile()&&/\.(webp|woff2|css|js|svg|txt)$/.test(path));
 if(existsSync('admin/app.mjs')){
-  await build({entryPoints:{studio:'admin/app.mjs',login:'admin/login.mjs'},bundle:true,format:'iife',target:'es2022',outdir:'admin',define:{PUBLIC_FILES:JSON.stringify(assets)}});
+  const options={entryPoints:{studio:'admin/app.mjs',login:'admin/login.mjs'},bundle:true,format:'iife',target:'es2022'};
+  const PUBLIC_FILES=JSON.stringify(assets);
+  await build({...options,outdir:'admin',define:{PUBLIC_FILES,HOSTED_STUDIO:'false'}});
+  if(process.argv.includes('--hosted-admin')){
+    const outdir='test-results/hosted-admin/admin';
+    await build({...options,outdir,minify:true,define:{PUBLIC_FILES,HOSTED_STUDIO:'true'}});
+    const adminFiles=['index.html','studio.css','reports.css','visuals.css','login.css','login.js','studio.js'];
+    for(const name of adminFiles.filter(f=>!f.endsWith('.js')))copyFileSync('admin/'+name,outdir+'/'+name);
+    const files=Object.fromEntries(adminFiles.map(f=>['admin/'+f,readFileSync(outdir+'/'+f)]));
+    writeFileSync('test-results/hosted-admin.zip',zipSync(files,{level:5}));
+    console.log('Separate admin bundle built. Require server access control on /admin/studio.js.');
+  }
 }
 const archive=Object.fromEntries(Object.entries(files).map(([name,html])=>[name,strToU8(html)]));
 for(const path of assets)archive[path]=readFileSync(path);

@@ -1,4 +1,4 @@
-import {hasDemoSession,signOut} from './session.mjs';
+import {allowedOrigin,hosted,hasDemoSession,signOut} from './session.mjs';
 import {icon} from '../src/ui.mjs';
 import {esc} from '../src/context.mjs';
 import {state,notice,save,snapshot,used,preview,publish,backup,restore,bufferKey} from './workspace.mjs';
@@ -33,7 +33,7 @@ function shell(){
   $('#shell').innerHTML=`<button class="shade" tabindex="-1" aria-label="Close menu" data-hide></button>
     <aside id="rail"><div class="rail-brand"><img src="../assets/safe-secure-home.webp" alt="Safe Secure Home" width="900" height="300">${iconButton('Close sidebar','x','data-hide')}</div>
     <nav aria-label="Studio">${nav.map(([id,label,symbol,group])=>`${group?`<h2>${group}</h2>`:''}<button data-go="${id}" title="${label}">${icon(symbol,18)}<span>${label}</span></button>`).join('')}</nav>
-    <button type="button" id="sign-out" class="local" title="Sign out">${icon('log-out',19)}<span>Sign out<small>Local demo</small></span></button></aside>
+    <button type="button" id="sign-out" class="local" title="Sign out">${icon('log-out',19)}<span>Sign out<small>${hosted?'Admin Studio':'Local demo'}</small></span></button></aside>
     <div class="workspace"><header>
       ${iconButton('Toggle sidebar','panel-left','id="fold" aria-controls="rail"')}
       <strong id="tab-name"></strong>
@@ -162,13 +162,13 @@ async function handle(e){
   }catch(err){notice(err.message);}
 }
 function start(){
-  if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)||window.top!==window){
+  if(!allowedOrigin){
     $('#shell').textContent='Admin Studio is a local tool. Use the project’s localhost preview on your private computer.';return;
   }
-  if(!hasDemoSession())return;
+  if(!hosted&&!hasDemoSession())return;
   shell();
   window.addEventListener('pageshow',event=>{
-    if(event.persisted&&!hasDemoSession())location.reload();
+    if(event.persisted&&(hosted||!hasDemoSession()))location.reload();
   });
   window.addEventListener('popstate',()=>go(current()));
   document.addEventListener('click',handle);

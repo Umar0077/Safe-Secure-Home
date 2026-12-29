@@ -3,6 +3,8 @@
   var define_PUBLIC_FILES_default = ["assets/favicon.svg", "assets/icon-license.txt", "assets/safe-secure-home.webp", "assets/site.css", "assets/site.js", "assets/fonts/dm-sans-license.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/lora-license.txt", "assets/fonts/lora.woff2", "assets/fonts/manrope-license.txt", "assets/fonts/manrope.woff2", "assets/images/ac.webp", "assets/images/arrival-hero-small.webp", "assets/images/arrival-hero.webp", "assets/images/arrival-small.webp", "assets/images/arrival.webp", "assets/images/ducts.webp", "assets/images/dusk-small.webp", "assets/images/dusk.webp", "assets/images/electrical.webp", "assets/images/fridge.webp", "assets/images/garage.webp", "assets/images/home-hero-compact.webp", "assets/images/home-hero-small.webp", "assets/images/home-hero.webp", "assets/images/home-small.webp", "assets/images/home.webp", "assets/images/homeowners-small.webp", "assets/images/homeowners.webp", "assets/images/hvac.webp", "assets/images/kitchen-small.webp", "assets/images/kitchen.webp", "assets/images/laundry-room-small.webp", "assets/images/laundry-room.webp", "assets/images/laundry.webp", "assets/images/living-small.webp", "assets/images/living.webp", "assets/images/plumbing.webp", "assets/images/pool.webp", "assets/images/support-small.webp", "assets/images/support.webp", "assets/images/water-heater.webp"];
 
   // admin/session.mjs
+  var hosted = false;
+  var allowedOrigin = window.top === window && (hosted ? location.protocol === "https:" : ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
   var sessionKey = "safe-secure-home.admin.demo";
   function hasDemoSession() {
     try {
@@ -12,7 +14,7 @@
     }
   }
   function signOut() {
-    sessionStorage.removeItem(sessionKey);
+    if (!hosted) sessionStorage.removeItem(sessionKey);
     history.replaceState(null, "", location.pathname);
     location.reload();
   }
@@ -4096,7 +4098,7 @@ Sitemap: ${base}sitemap.xml
       <div class="actions"><button class="btn primary" data-backup>${icon("download", 17)} Export JSON backup</button>
       <button class="btn" data-import>${icon("upload", 17)} Restore JSON</button><input type="file" accept=".json" hidden id="restore"></div>
       <p class="muted">Only import a trusted Safe Secure Home backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
-    <section class="panel"><h2>Local access only</h2><p>The sign-in is a browser demo. Anyone with the project files can access the editor. Keep the project on a private computer, use a loopback server and never publish this folder. Never paste passwords, API secrets or customer records into the editor.</p></section>`;
+    <section class="panel"><h2>Workspace privacy</h2><p>${hosted ? "The server checks your sign-in. Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain." : "Local sign-in is a demo. Keep this project on a private computer and never publish the project folder."} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
   }
 
   // admin/app.mjs
@@ -4138,7 +4140,7 @@ Sitemap: ${base}sitemap.xml
     $("#shell").innerHTML = `<button class="shade" tabindex="-1" aria-label="Close menu" data-hide></button>
     <aside id="rail"><div class="rail-brand"><img src="../assets/safe-secure-home.webp" alt="Safe Secure Home" width="900" height="300">${iconButton("Close sidebar", "x", "data-hide")}</div>
     <nav aria-label="Studio">${nav.map(([id, label, symbol, group]) => `${group ? `<h2>${group}</h2>` : ""}<button data-go="${id}" title="${label}">${icon(symbol, 18)}<span>${label}</span></button>`).join("")}</nav>
-    <button type="button" id="sign-out" class="local" title="Sign out">${icon("log-out", 19)}<span>Sign out<small>Local demo</small></span></button></aside>
+    <button type="button" id="sign-out" class="local" title="Sign out">${icon("log-out", 19)}<span>Sign out<small>${hosted ? "Admin Studio" : "Local demo"}</small></span></button></aside>
     <div class="workspace"><header>
       ${iconButton("Toggle sidebar", "panel-left", 'id="fold" aria-controls="rail"')}
       <strong id="tab-name"></strong>
@@ -4296,14 +4298,14 @@ Sitemap: ${base}sitemap.xml
     }
   }
   function start() {
-    if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || window.top !== window) {
+    if (!allowedOrigin) {
       $("#shell").textContent = "Admin Studio is a local tool. Use the project\u2019s localhost preview on your private computer.";
       return;
     }
-    if (!hasDemoSession()) return;
+    if (!hosted && !hasDemoSession()) return;
     shell();
     window.addEventListener("pageshow", (event) => {
-      if (event.persisted && !hasDemoSession()) location.reload();
+      if (event.persisted && (hosted || !hasDemoSession())) location.reload();
     });
     window.addEventListener("popstate", () => go(current()));
     document.addEventListener("click", handle);

@@ -18,6 +18,12 @@ Open [http://localhost:3000/admin/](http://localhost:3000/admin/). Older `/studi
 
 The session survives reloads in this tab. Choose **Sign out** in the sidebar to end it. Your saved workspace and drafts remain available in the same browser profile at the same hostname and port.
 
+## Hosted admin preview
+
+The optional hosted build has a separate HTTPS sign-in at `/admin/`. It requires a server password. The local sample credentials only work on localhost. Sign in again after refreshing. Your changes stay in this browser at this exact hostname. Download a JSON backup before changing the preview URL or moving to your domain, then restore it in the new workspace.
+
+See the [hosted deployment notes](deploy/README.md) for the public site and the protected editor. The standard website ZIP still excludes the editor.
+
 ## Make and publish edits
 
 1. In Studio, pick Website Pages, Blog Management, Coverage Management or Content Editor. Ctrl+K finds tools and content. Core pages have editable text and supported sections. Use additional blocks for formatted content.

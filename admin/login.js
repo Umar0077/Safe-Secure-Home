@@ -15,7 +15,7 @@
     function schedule() {
       clearTimeout(timer);
       clearTimeout(preload);
-      if (motion.matches || !inView || document.hidden || form.matches(":focus-within") || document.querySelector("dialog[open]")) return;
+      if (!hero.isConnected || motion.matches || !inView || document.hidden || form.matches(":focus-within") || document.querySelector("dialog[open]")) return;
       preload = setTimeout(() => {
         const incoming = photos[(current + 1) % photos.length];
         incoming.classList.add("warm");
@@ -153,6 +153,8 @@
   var closeButton = `<button class="round close" type="button" aria-label="Close dialog" data-close>${icon("x")}</button>`;
 
   // admin/session.mjs
+  var hosted = false;
+  var allowedOrigin = window.top === window && (hosted ? location.protocol === "https:" : ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
   var sessionKey = "safe-secure-home.admin.demo";
   function hasDemoSession() {
     try {
@@ -167,7 +169,7 @@
   }
 
   // admin/login.mjs
-  var demo = { email: "admin@safesecurehome.test", password: "HomeDemo!26" };
+  var demo = hosted ? null : { email: "admin@safesecurehome.test", password: "HomeDemo!26" };
   var shell = document.querySelector("#shell");
   function background() {
     return slides.map(([name], i) => {
@@ -179,6 +181,36 @@
       srcset="${compact}../${small} 1080w, ../${full} ${photo.heroSize[0] || photo.width}w" sizes="100vw"
       ${i ? 'loading="lazy" decoding="async" fetchpriority="low"' : 'fetchpriority="high"'}>`;
     }).join("");
+  }
+  async function openHostedStudio(email, password) {
+    const response = await fetch("studio.js", {
+      headers: { Authorization: "Basic " + btoa(email + ":" + password) },
+      cache: "no-store",
+      credentials: "omit",
+      mode: "same-origin",
+      redirect: "error"
+    });
+    if (response.status === 401) return false;
+    if (!response.ok || !/^(application|text)\/javascript\b/i.test(response.headers.get("Content-Type") || "")) {
+      throw new Error("Admin Studio is unavailable.");
+    }
+    const url = URL.createObjectURL(await response.blob());
+    const script = document.createElement("script");
+    try {
+      await new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = reject;
+        script.src = url;
+        document.head.append(script);
+      });
+      if (!document.querySelector("#work")) throw new Error("Failed to open the editor.");
+      document.body.classList.remove("sign-in");
+      document.querySelector(".skip").hidden = false;
+      return true;
+    } finally {
+      URL.revokeObjectURL(url);
+      script.remove();
+    }
   }
   function showLogin() {
     document.body.classList.add("sign-in");
@@ -201,21 +233,21 @@
         <p>Sign in to manage Safe Secure Home.</p>
         <div class="login-field">
           <label for="admin-email">Email address</label>
-          <div>${icon("mail", 19)}<input id="admin-email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Demo email"></div>
+          <div>${icon("mail", 19)}<input id="admin-email" type="email" autocomplete="${hosted ? "username" : "off"}" autocapitalize="none" spellcheck="false" required placeholder="${hosted ? "Email address" : "Demo email"}"></div>
         </div>
         <div class="login-field">
           <label for="admin-password">Password</label>
-          <div>${icon("lock-keyhole", 19)}<input id="admin-password" type="password" autocomplete="off" required placeholder="Demo password">
+          <div>${icon("lock-keyhole", 19)}<input id="admin-password" type="password" autocomplete="${hosted ? "current-password" : "off"}" required placeholder="${hosted ? "Password" : "Demo password"}">
             <button type="button" id="password-view" aria-label="Show password" aria-controls="admin-password">${icon("eye", 20)}</button>
           </div>
         </div>
         <p id="login-error" role="alert"></p>
         <button type="submit" class="login-submit">Sign in ${icon("arrow-right", 20)}</button>
-        <div class="login-sample">
+        ${hosted ? '<p class="login-note">Edits are saved in this browser. Sign in again after refreshing.</p>' : `<div class="login-sample">
           <div><strong>Demo credentials</strong><button id="fill-demo" type="button">Fill in details ${icon("arrow-up-right", 15)}</button></div>
           <dl><dt>Email</dt><dd>${demo.email}</dd><dt>Password</dt><dd>${demo.password}</dd></dl>
         </div>
-        <p class="login-note">Local demo only. Use the sample account above.</p>
+        <p class="login-note">Local demo only. Use the sample account above.</p>`}
       </form>
     </div>
   </main>`;
@@ -244,17 +276,34 @@
       view.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
       view.innerHTML = icon(reveal ? "eye-off" : "eye", 20);
     };
-    form.querySelector("#fill-demo").onclick = () => {
+    if (!hosted) form.querySelector("#fill-demo").onclick = () => {
       clearError();
       email.value = demo.email;
       password.value = demo.password;
       form.querySelector("[type=submit]").focus();
     };
-    form.onsubmit = (event) => {
+    form.onsubmit = async (event) => {
       event.preventDefault();
       clearError();
-      if (!email.validity.valid) return invalid(email, "Enter the demo email address.");
-      if (!password.value) return invalid(password, "Enter the demo password.");
+      if (!email.validity.valid) return invalid(email, "Enter a valid email address.");
+      if (!password.value) return invalid(password, "Enter your password.");
+      if (hosted) {
+        const submit = form.querySelector("[type=submit]");
+        if (submit.disabled) return;
+        submit.disabled = true;
+        submit.textContent = "Signing in\u2026";
+        try {
+          const result = openHostedStudio(email.value.trim().toLowerCase(), password.value);
+          password.value = "";
+          if (!await result) invalid(password, "Check your email address and password.");
+        } catch {
+          error.textContent = "Could not open Admin Studio. Please try again.";
+        } finally {
+          submit.disabled = false;
+          submit.innerHTML = "Sign in " + icon("arrow-right", 20);
+        }
+        return;
+      }
       if (email.value.trim().toLowerCase() !== demo.email || password.value !== demo.password) {
         password.value = "";
         return invalid(email.value.trim().toLowerCase() !== demo.email ? email : password, "Use the demo email and password shown below.");
@@ -268,9 +317,9 @@
     };
     window.addEventListener("pagehide", () => form.reset());
   }
-  if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || window.top !== window) {
-    shell.textContent = "Admin Studio is available on the local preview. Open http://localhost:3000/admin/ on your computer.";
-  } else if (hasDemoSession()) {
+  if (!allowedOrigin) {
+    shell.textContent = hosted ? "Open Admin Studio using its secure HTTPS address." : "Admin Studio is available on the local preview. Open http://localhost:3000/admin/ on your computer.";
+  } else if (!hosted && hasDemoSession()) {
     document.querySelector(".skip").hidden = false;
     const script = document.createElement("script");
     script.src = "studio.js";
