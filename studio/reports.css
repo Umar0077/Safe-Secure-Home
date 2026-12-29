@@ -1,0 +1,33 @@
+.report-panel{min-width:0;overflow-wrap:anywhere}
+.report-panel h3{font-size:16px;letter-spacing:-.02em;margin:24px 0 12px}
+.report-panel p,.report-panel ol{line-height:1.6;max-width:88ch;margin:12px 0}
+.report-panel ol{padding-left:22px}
+.report-panel li{margin:9px 0}
+.report-panel .fields{margin:18px 0}
+.report-panel .fields .report-check{display:flex;align-items:center;align-self:end;gap:10px;cursor:pointer;min-height:40px;font-size:14px;font-weight:500}
+.report-panel .fields .report-check input{width:18px;height:18px;margin:0;accent-color:#006d65;flex-shrink:0}
+.report-panel .muted{font-size:13px}
+.report-panel details{border-top:1px solid #dde7eb;margin:0}
+.report-panel summary{padding:15px 2px;font-weight:650;cursor:pointer}
+.report-panel summary:hover,.report-panel details[open]>summary{color:#006b64}
+.report-panel summary .badge{margin-left:7px}
+.report-panel pre,.report-panel code{overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}
+.report-panel pre{background:#f4f8fa;color:#203e52;padding:14px;border-radius:12px}
+.report-panel .report-table{margin:6px 0 18px;max-height:425px;overflow:auto}
+.report-panel .report-table table{min-width:0;width:100%;text-align:left}
+.report-panel .report-table td,.report-panel .report-table th{white-space:normal;overflow-wrap:anywhere;vertical-align:top;font-size:14px;line-height:1.55;min-width:9rem}
+.report-panel .report-table td:first-child{font-weight:600;width:25%}
+.report-panel .report-table th:nth-child(3){width:27%}
+.report-panel .report-table th{position:sticky;top:0;background:#f0f6f7}
+.report-panel .report-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));border:1px solid #dce6e8;border-radius:14px;overflow:hidden;gap:1px;background:#dce6e8;margin:18px 0}
+.report-metrics>div{background:#f6fafb;padding:15px 16px}
+.report-metrics dt{font-size:13px;color:#486072;font-weight:550}
+.report-metrics dd{margin:6px 0 0;font-weight:730;font-size:22px;color:#0f3047;letter-spacing:-.035em}
+.report-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.report-links a{color:#006a63;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  .report-panel .report-metrics{grid-template-columns:1fr 1fr}
+  .report-metrics>div{padding:12px}
+  .report-metrics dd{font-size:19px}
+  .report-panel .report-table td,.report-panel .report-table th{padding:10px 8px;font-size:13px;min-width:7rem}
+}

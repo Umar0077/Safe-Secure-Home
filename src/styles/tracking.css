@@ -1,0 +1,29 @@
+/* Only inserted when analytics is configured. */
+#hw-consent {
+  position:fixed;
+  inset:auto 0 max(18px,env(safe-area-inset-bottom));
+  z-index:30;
+  margin-inline:auto;
+  width:min(94%,800px);
+  max-height:85vh;
+  overflow:auto;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:white;
+  padding:20px 24px;
+  box-shadow:0 12px 54px #071f323d;
+}
+#hw-consent[hidden]{display:none}
+#hw-consent h2{font-size:19px;letter-spacing:-.025em}
+#hw-consent p{font-size:14px;line-height:1.5;margin-top:6px}
+#hw-consent div:last-child{display:flex;gap:10px}
+#hw-consent button{border:1px solid var(--teal);background:var(--wash);font-weight:700;color:var(--teal-dark);padding:10px 16px;border-radius:24px;min-height:44px;flex:1}
+#hw-consent button:hover{background:var(--pale)}
+@media(max-width:660px){
+  #hw-consent{display:block;padding:18px}
+  #hw-consent div:last-child{margin-top:15px}
+}

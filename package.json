@@ -1,0 +1,27 @@
+{
+  "name": "safe-secure-home-static",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "lint": "eslint src tests studio/*.mjs",
+    "test": "node tests/site.mjs && node tests/carousel.mjs && node tests/integrations.mjs && node tests/studio.mjs && node tests/visuals.mjs && node tests/quote.mjs",
+    "test:layouts": "node tests/layouts.mjs",
+    "test:performance": "node tests/performance.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/lora": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "fflate": "^0.8.4",
+    "globals": "^17.15.1",
+    "lighthouse": "^12.8.2",
+    "lucide-static": "^1.96.0",
+    "playwright": "^1.66.1"
+  }
+}
