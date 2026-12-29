@@ -1,4 +1,5 @@
 import { esc } from '../src/context.mjs';
+import { recordId } from './record-id.mjs';
 
 const size = bytes => bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KiB`;
 const details = m => `${m.width} × ${m.height} · ${size(m.bytes)}`;
@@ -167,7 +168,7 @@ function mediaLibrary(root, state, api) {
     form.onsubmit = event => {
       event.preventDefault();
       if (submit.disabled || (!current && !replacement)) return;
-      const id = current?.id || 'upload-' + crypto.randomUUID();
+      const id = current?.id || 'upload-' + recordId();
       const original = current || { id, src: 'assets/images/' + id + '.webp', small: '', hero: '',
         heroSmall: '', heroSize: [], smallWidth: 0 };
       const next = {...original, ...replacement, alt: alt.value.trim(), category: group.value.trim()};

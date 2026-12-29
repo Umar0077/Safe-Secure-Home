@@ -97,11 +97,6 @@
 .login-sample dt{color:#425e68}
 .login-sample dd{margin:0;font-weight:600;overflow-wrap:anywhere;user-select:all}
 .login-note{text-align:center;font-size:13px;line-height:1.5;margin-top:17px}
-.login-connection{display:flex;gap:13px;align-items:flex-start;padding:19px;background:#e5f5f1;border:1px solid #c7e7e1;border-radius:15px}
-.login-connection svg{color:var(--teal);margin-top:1px}
-.login-connection strong{display:block;font-size:16px}
-.login-connection p{margin-top:5px;line-height:1.55;color:#385767}
-a.login-submit{text-decoration:none}
 @media(max-width:1100px){
   .login-screen{--gutter:4.8vw}
   .login-layout{grid-template-columns:minmax(0,1fr) 393px;gap:3%}

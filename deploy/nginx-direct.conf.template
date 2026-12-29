@@ -32,7 +32,7 @@ server {
         add_header Content-Security-Policy "script-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
     }
 
-    location ~ ^/assets/admin-login/(login[.]js|(?:login|reports|studio|visuals)[.]css)$ {
+    location ~ ^/assets/admin-login/(login[.]js|workspace[.]zip|(?:login|reports|studio|visuals)[.]css)$ {
         alias /var/www/safe-secure-home/hosted/login/admin/$1;
         add_header Cache-Control "no-cache" always;
         add_header X-Content-Type-Options nosniff always;

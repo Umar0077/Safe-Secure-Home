@@ -5,7 +5,9 @@
   // admin/session.mjs
   var hosted = false;
   var local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  var allowedOrigin = window.top === window && (hosted ? location.protocol === "https:" || location.protocol === "http:" && local && location.port === "8085" : local);
+  var browserWorkspace = hosted && !local && location.protocol === "http:" && location.port === "8085";
+  var serverAccess = hosted && (location.protocol === "https:" || location.protocol === "http:" && local && location.port === "8085");
+  var allowedOrigin = window.top === window && (hosted ? serverAccess || browserWorkspace : local);
   var sessionKey = "safe-secure-home.admin.demo";
   function hasDemoSession() {
     try {
@@ -3416,6 +3418,16 @@ Sitemap: ${base}sitemap.xml
     download("Safe-Secure-Home-public.zip", zipSync(inputs, { level: 4 }), "application/zip");
   }
 
+  // admin/record-id.mjs
+  function recordId() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = bytes[6] & 15 | 64;
+    bytes[8] = bytes[8] & 63 | 128;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+  }
+
   // admin/visuals.mjs
   var size = (bytes) => bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KiB`;
   var details = (m) => `${m.width} \xD7 ${m.height} \xB7 ${size(m.bytes)}`;
@@ -3581,7 +3593,7 @@ Sitemap: ${base}sitemap.xml
       form.onsubmit = (event) => {
         event.preventDefault();
         if (submit.disabled || !current2 && !replacement) return;
-        const id = current2?.id || "upload-" + crypto.randomUUID();
+        const id = current2?.id || "upload-" + recordId();
         const original = current2 || {
           id,
           src: "assets/images/" + id + ".webp",
@@ -3788,7 +3800,7 @@ Sitemap: ${base}sitemap.xml
   }
   var slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 92);
   function fresh(type, source) {
-    const id = "entry-" + crypto.randomUUID();
+    const id = "entry-" + recordId();
     const p = source ? structuredClone(source) : blank({ type, status: "draft", schema: type === "article" ? "Article" : "WebPage", category: type === "guide" ? "Systems" : type === "article" ? "Basics" : "", inFooter: type === "page" });
     if (source) {
       if (p.type === "core") {
@@ -4099,7 +4111,7 @@ Sitemap: ${base}sitemap.xml
       <div class="actions"><button class="btn primary" data-backup>${icon("download", 17)} Export JSON backup</button>
       <button class="btn" data-import>${icon("upload", 17)} Restore JSON</button><input type="file" accept=".json" hidden id="restore"></div>
       <p class="muted">Only import a trusted Safe Secure Home backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
-    <section class="panel"><h2>Workspace privacy</h2><p>${hosted ? "The server checks your sign-in. Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain." : "Local sign-in is a demo. Keep this project on a private computer and never publish the project folder."} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
+    <section class="panel"><h2>Workspace privacy</h2><p>${hosted ? "Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain." : "Local sign-in is a demo. Keep this project on a private computer and never publish the project folder."} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
   }
 
   // admin/app.mjs

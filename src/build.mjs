@@ -46,6 +46,8 @@ if(existsSync('admin/app.mjs')){
   if(process.argv.includes('--hosted-admin')){
     const outdir='test-results/hosted-admin/admin';
     await build({...options,outdir,minify:true,define:{PUBLIC_FILES,HOSTED_STUDIO:'true'}});
+    const notice=read('node_modules/@zip.js/zip.js/LICENSE');
+    writeFileSync(outdir+'/login.js','/*! '+notice+' */\n'+read(outdir+'/login.js'));
     const adminFiles=['index.html','studio.css','reports.css','visuals.css','login.css','login.js','studio.js'];
     // Serve the page at both /admin and /admin/. Public login files live under
     // /assets so a gateway can block the rest of /admin without breaking the UI.

@@ -1,8 +1,9 @@
+/* global HOSTED_STUDIO */
 import '../src/scripts/carousel.js';
 import {slides} from '../src/slides.mjs';
 import {library} from '../src/generated.mjs';
 import {icon} from '../src/ui.mjs';
-import {allowedOrigin,hosted,hasDemoSession,startDemoSession} from './session.mjs';
+import {allowedOrigin,hosted,browserWorkspace,serverAccess,hasDemoSession,startDemoSession} from './session.mjs';
 
 // Displayed on the page for a local walkthrough. No real accounts are used.
 const demo=hosted?null:{email:'admin@safesecurehome.test',password:'HomeDemo!26'};
@@ -20,10 +21,8 @@ function background(){
   }).join('');
 }
 
-// The server checks this request. A browser flag or a copy of the local demo
-// cannot authorize it. Discard the password and the temporary script URL.
-async function openHostedStudio(email,password){
-  if(!allowedOrigin)throw new Error('A secure connection is required.');
+async function serverWorkspace(email,password){
+  if(!serverAccess)throw new Error('A secure connection is required.');
   const response=await fetch('/admin/studio.js',{
     headers:{Authorization:'Basic '+btoa(email+':'+password)},
     cache:'no-store',credentials:'omit',mode:'same-origin',redirect:'error'
@@ -32,7 +31,16 @@ async function openHostedStudio(email,password){
   if(!response.ok||!/^(application|text)\/javascript\b/i.test(response.headers.get('Content-Type')||'')){
     throw new Error('Admin Studio is unavailable.');
   }
-  const url=URL.createObjectURL(await response.blob());
+  return response.blob();
+}
+
+async function openHostedStudio(email,password){
+  if(!allowedOrigin)throw new Error('Invalid origin');
+  const blob=HOSTED_STUDIO&&browserWorkspace
+    ? await (await import('./browser-workspace.mjs')).unlockWorkspace(email,password)
+    : await serverWorkspace(email,password);
+  if(!blob)return false;
+  const url=URL.createObjectURL(blob);
   const script=document.createElement('script');
   try{
     await new Promise((resolve,reject)=>{
@@ -52,7 +60,6 @@ async function openHostedStudio(email,password){
 }
 
 function showLogin(){
-  const privateEntry=hosted&&!allowedOrigin;
   document.body.classList.add('sign-in');
   shell.innerHTML=`<main class="hero login-screen" data-delay="3000">
     <div class="hero-photos" aria-hidden="true">${background()}</div>
@@ -70,14 +77,6 @@ function showLogin(){
       <form id="admin-login" class="hero-form" autocomplete="off" aria-labelledby="login-heading" novalidate>
         <div class="login-label">${icon('shield-check',20)} Admin Studio</div>
         <h1 id="login-heading">Welcome back</h1>
-        ${privateEntry?`<p>Sign in to manage Safe Secure Home.</p>
-        <div class="login-connection">
-          ${icon('lock-keyhole',21)}
-          <div><strong>Private connection required</strong>
-          <p>Open your SSH connection on this computer before signing in. This public page uses HTTP and cannot protect your password.</p></div>
-        </div>
-        <a class="login-submit" href="http://127.0.0.1:8085/admin/" rel="noreferrer">Open private sign-in ${icon('arrow-right',20)}</a>
-        <p class="login-note">The sign-in page opens on this computer at port 8085.</p>`:`
         <p>Sign in to manage Safe Secure Home.</p>
         <div class="login-field">
           <label for="admin-email">Email address</label>
@@ -91,16 +90,14 @@ function showLogin(){
         </div>
         <p id="login-error" role="alert"></p>
         <button type="submit" class="login-submit">Sign in ${icon('arrow-right',20)}</button>
-        ${hosted?'<p class="login-note">Edits are saved in this browser. Sign in again after refreshing.</p>':`<div class="login-sample">
+        ${browserWorkspace?'<p class="login-note">Use only your public Studio password on this HTTP page. Edits stay in this browser.</p>':hosted?'<p class="login-note">Edits are saved in this browser. Sign in again after refreshing.</p>':`<div class="login-sample">
           <div><strong>Demo credentials</strong><button id="fill-demo" type="button">Fill in details ${icon('arrow-up-right',15)}</button></div>
           <dl><dt>Email</dt><dd>${demo.email}</dd><dt>Password</dt><dd>${demo.password}</dd></dl>
         </div>
         <p class="login-note">Local demo only. Use the sample account above.</p>`}
-        `}
       </form>
     </div>
   </main>`;
-  if(privateEntry)return;
   const form=document.querySelector('#admin-login');
   const email=form.querySelector('#admin-email');
   const password=form.querySelector('#admin-password');
@@ -168,7 +165,7 @@ function showLogin(){
   window.addEventListener('pagehide',()=>form.reset());
 }
 
-if(!allowedOrigin&&(!hosted||window.top!==window||location.protocol!=='http:')){
+if(!allowedOrigin){
   shell.textContent=hosted?'Open Admin Studio using its secure HTTPS address.':'Admin Studio is available on the local preview. Open http://localhost:3000/admin/ on your computer.';
 }else if(!hosted&&hasDemoSession()){
   document.querySelector('.skip').hidden=false;

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { packWorkspace } from '../src/pack-workspace.mjs';
 
 const hosted = new URL('../test-results/hosted-admin/', import.meta.url);
 const root = new URL('../', import.meta.url);
@@ -8,9 +10,11 @@ const email = 'reviewer@example.test';
 const valid = 'test-only!42';
 const invalid = 'wrong-test-value';
 const token = password => Buffer.from(email + ':' + password).toString('base64');
+const workspace = await packWorkspace(email, valid, await readFile(new URL('admin/studio.js', hosted)));
+const details = [email, valid, invalid, token(valid), token(invalid)];
 const browser = await chromium.launch({ channel: 'chrome' });
 
-async function checkEntry(address, allowLogin) {
+async function checkEntry(address, serverAuth) {
   const { origin } = new URL(address);
   const context = await browser.newContext({ serviceWorkers: 'block', offline: true, reducedMotion: 'reduce' });
   const errors = [];
@@ -26,12 +30,19 @@ async function checkEntry(address, allowLogin) {
     const asset = /^\/assets\/(?:images\/|fonts\/)?[\w.-]+$/.test(url.pathname);
     const auth = await request.headerValue('authorization');
     const editor = url.pathname === '/admin/studio.js';
-    if (url.origin !== origin || url.search || request.method() !== 'GET' || (auth && !editor) ||
-        !(entry || asset || publicFiles.has(file) || (editor && allowLogin))) {
-      errors.push('Unexpected request to ' + url.origin + url.pathname);
+    const archive = file === 'workspace.zip';
+    if (url.origin !== origin || url.username || url.password || url.search || url.hash ||
+        request.method() !== 'GET' || request.postData() !== null || (auth && !editor) ||
+        !(entry || asset || publicFiles.has(file) || (serverAuth ? editor : archive))) {
+      errors.push('Unexpected request during sign-in');
       return route.abort();
     }
     if (request.isNavigationRequest()) documents++;
+    if (archive) {
+      attempts.push({ auth, type: request.resourceType() });
+      if (await request.headerValue('cookie')) errors.push('Cookie sent with workspace download');
+      return route.fulfill({ contentType: 'application/zip', body: Buffer.from(workspace) });
+    }
     if (editor) {
       attempts.push({ auth, type: request.resourceType() });
       if (auth !== 'Basic ' + token(valid)) {
@@ -49,7 +60,11 @@ async function checkEntry(address, allowLogin) {
     globalThis.editorModes = [];
     globalThis.fetch = (input, init) => {
       const request = new Request(input, init);
-      if (new URL(request.url).pathname === '/admin/studio.js') globalThis.editorModes.push(request.credentials);
+      const path = new URL(request.url).pathname;
+      if (path === '/admin/studio.js' || path === '/assets/admin-login/workspace.zip') {
+        if (path.endsWith('.zip') && [...request.headers].length) throw Error('Unexpected workspace request headers');
+        globalThis.editorModes.push(request.credentials);
+      }
       return fetch(input, init);
     };
   });
@@ -62,8 +77,9 @@ async function checkEntry(address, allowLogin) {
 
   async function checkStorage() {
     const storage = JSON.stringify([await context.storageState({ indexedDB: true }), await page.evaluate(() => sessionStorage)]);
-    for (const value of [email, valid, invalid, token(valid), token(invalid)]) {
+    for (const value of details) {
       assert.ok(!storage.includes(value), 'A login detail was retained in browser storage');
+      assert.ok(!decodeURIComponent(page.url()).includes(value), 'A login detail appeared in the URL');
     }
   }
   async function requireLogin(expectedAttempts) {
@@ -90,9 +106,12 @@ async function checkEntry(address, allowLogin) {
       assert.equal(await page.locator('#work').count(), 0);
     }
     assert.equal(documents, before, 'Signing in reloaded the page');
-    assert.equal(attempts.length, count + 1);
-    assert.deepEqual(attempts[count], { auth: 'Basic ' + token(value), type: 'fetch' });
-    assert.deepEqual(await page.evaluate(() => globalThis.editorModes), Array(modes + 1).fill('omit'));
+    const requests = attempts.length - count;
+    // The browser may reuse the encrypted ZIP after a failed local sign-in.
+    if (serverAuth || !modes) assert.equal(requests, 1);
+    else assert.ok(requests === 0 || requests === 1);
+    if (requests) assert.deepEqual(attempts[count], { auth: serverAuth ? 'Basic ' + token(value) : null, type: 'fetch' });
+    assert.deepEqual(await page.evaluate(() => globalThis.editorModes), Array(modes + requests).fill('omit'));
     await checkStorage();
   }
 
@@ -102,24 +121,18 @@ async function checkEntry(address, allowLogin) {
   assert.equal(await page.locator('.hero-photos img').count(), 6);
   await page.locator('.hero-photos img.active').evaluate(img => img.decode());
   await page.getByRole('img', { name: 'Safe Secure Home' }).evaluate(img => img.decode());
-  if (allowLogin) {
-    await requireLogin(0);
-    await submit(invalid);
-    await submit(valid);
-    await page.reload();
-    await requireLogin(2);
-    await submit(valid);
-    await page.locator('#sign-out').click();
-    await requireLogin(3);
-  } else {
-    assert.equal(await page.locator('#admin-password, input[type=password], #fill-demo, #work').count(), 0);
-    assert.equal(attempts.length, 0);
-    assert.deepEqual(await page.evaluate(() => globalThis.editorModes), []);
-    await checkStorage();
-  }
+  await requireLogin(0);
+  await submit(invalid);
+  await submit(valid);
+  const beforeReload = attempts.length;
+  await page.reload();
+  await requireLogin(beforeReload);
+  await submit(valid);
+  await page.locator('#sign-out').click();
+  await requireLogin(beforeReload + 1);
   assert.deepEqual(errors, []);
   await context.close();
-  console.log('Offline hosted ' + (allowLogin ? 'sign-in' : 'public preview') + ' passed at ' + address);
+  console.log('Offline ' + (serverAuth ? 'server' : 'browser-only') + ' sign-in passed at ' + address);
 }
 
 try {

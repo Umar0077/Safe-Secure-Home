@@ -3,6 +3,7 @@ import {blockTypes,fixed,blank,validate} from '../src/model.mjs';
 import {sectionTexts} from '../src/render.mjs';
 import {icon} from '../src/ui.mjs';
 import {state,save,notice,bufferKey} from './workspace.mjs';
+import {recordId} from './record-id.mjs';
 
 export const options=(rows,selected)=>rows.map(row=>{
   const [id,label]=Array.isArray(row)?row:[row,row];
@@ -28,7 +29,7 @@ export function move(arr,i,dir){
 }
 export const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,92);
 export function fresh(type,source){
-  const id='entry-'+crypto.randomUUID();
+  const id='entry-'+recordId();
   const p=source?structuredClone(source):blank({type,status:'draft',schema:type==='article'?'Article':'WebPage',category:type==='guide'?'Systems':type==='article'?'Basics':'',inFooter:type==='page'});
   if(source){
     if(p.type==='core'){

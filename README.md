@@ -10,21 +10,26 @@ From the project directory, run the following command in PowerShell if the previ
 python -m http.server 3000 --bind 127.0.0.1
 ```
 
-This is a loopback file preview. The public demos also work when you open the HTML files directly. Studio requires the local preview.
+This is a loopback file preview. The public demos also work when you open the HTML files directly. Use the preview server to run the local edition of Studio.
 
 ## Sign in to the local demo
 
-Open [http://localhost:3000/admin/](http://localhost:3000/admin/). Older `/studio/` bookmarks redirect here. Select **Fill in details**, then **Sign in**. The page displays the demo email `admin@safesecurehome.test` and password `HomeDemo!26` for manual entry.
+Open [http://localhost:3000/admin/](http://localhost:3000/admin/). Older `/studio/` bookmarks redirect here. Select **Fill in details**, then **Sign in**. The page also displays the local demo credentials for manual entry.
 
 The session survives reloads in this tab. Choose **Sign out** in the sidebar to end it. Your saved workspace and drafts remain available in the same browser profile at the same hostname and port.
 
 ## Hosted admin preview
 
-The hosted build serves `/admin` and `/admin/` directly. Use HTTPS to enter the website account details. If the public site only has HTTP, establish the private SSH connection first and use [the private login on this computer](http://127.0.0.1:8085/admin/). Both paths use the hosted account. The sample credentials only work in the separate local demo.
+Open `/admin` or `/admin/` on the hosted site. Choose the credentials for your connection.
 
-Sign in again after refreshing. Saved changes stay in this browser at the same scheme, hostname and port. Download a JSON backup before moving to a different address, then restore it in the new workspace.
+- **Public HTTP on port 8085** uses a dedicated demo login. Open `http://PUBLIC_IP:8085/admin/`. The browser downloads a password-protected, encrypted Studio ZIP and checks the email and password locally. The supplied login code does not send the password to the server.
+- **HTTPS or a trusted SSH connection** uses a separate account protected by Nginx HTTP Basic authentication. After connecting through SSH, open [the forwarded login on this computer](http://127.0.0.1:8085/admin/). Local demo credentials work only on the local preview.
 
-See the [hosted deployment notes](deploy/README.md) for the public site and the protected editor. The standard website ZIP still excludes the editor.
+**Use only sample data and a unique, randomly generated password for public HTTP.** Someone on the network could change the login page or script in transit and capture what you type. Never enter the protected account password on public HTTP. [How HTTPS protects page integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security)
+
+Sign in again after refreshing. Edits stay in this browser at the same scheme, hostname and port. Studio has no shared server workspace and never publishes automatically. Export a private JSON backup before changing addresses and restore it only in a trusted workspace.
+
+See the [hosted deployment notes](deploy/README.md) for provisioning the encrypted editor and configuring the protected login. The standard website ZIP excludes the editor.
 
 ## Make and publish edits
 

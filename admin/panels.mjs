@@ -121,5 +121,5 @@ export function release(tab){
       <div class="actions"><button class="btn primary" data-backup>${icon('download',17)} Export JSON backup</button>
       <button class="btn" data-import>${icon('upload',17)} Restore JSON</button><input type="file" accept=".json" hidden id="restore"></div>
       <p class="muted">Only import a trusted Safe Secure Home backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
-    <section class="panel"><h2>Workspace privacy</h2><p>${hosted?'The server checks your sign-in. Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain.':'Local sign-in is a demo. Keep this project on a private computer and never publish the project folder.'} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
+    <section class="panel"><h2>Workspace privacy</h2><p>${hosted?'Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain.':'Local sign-in is a demo. Keep this project on a private computer and never publish the project folder.'} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
 }
