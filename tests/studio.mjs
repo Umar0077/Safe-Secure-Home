@@ -5,6 +5,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {unzipSync,strFromU8} from 'fflate';
 import {blank,readWorkspace,seed,validate} from '../src/model.mjs';
 import {generate} from '../src/render.mjs';
+import {assertPublicArchive,openAdmin,serveBuild} from './admin-fixture.mjs';
 
 const initial=seed();
 const local=generate(initial);
@@ -52,15 +53,9 @@ const browser=await chromium.launch({channel:'chrome'});
 await mkdir('test-results',{recursive:true});
 const errors=[];
 const key='safe-secure-home.studio.v1';
-const origin='http://localhost:3000/';
 const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
 page.setDefaultTimeout(5500);
-await page.route('**/*',async route=>{
-  const url=route.request().url();
-  if(!url.startsWith(origin)){errors.push('Unknown request '+url);return route.abort();}
-  try{await route.fulfill({path:decodeURIComponent(new URL(url).pathname.slice(1))});}
-  catch{errors.push(url);await route.abort();}
-});
+await serveBuild(page,errors);
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
 page.on('dialog',d=>d.accept());
@@ -82,7 +77,7 @@ async function capture(name){
   await page.screenshot({path:'test-results/studio-'+name+'.png',animations:'disabled'});
 }
 try{
-  await page.goto(origin+'studio/index.html');
+  await openAdmin(page);
   if(errors.length)console.log(errors);
   await get('.metric-grid').waitFor();
   assert.equal(await get('.metric-grid strong').first().innerText(),String(total));
@@ -147,7 +142,7 @@ try{
   for(const slug of policies)assert(demoZip[slug+'.html'],slug);
   assert(strFromU8(demoZip['privacy.html']).includes('Policy copy from the local editor.'));
   assert(!demoZip['local-draft-journey.html']);
-  assert(!Object.keys(demoZip).some(k=>k.startsWith('studio')||k.endsWith('.json')));
+  assertPublicArchive(demoZip);
   assert(!strFromU8(demoZip['resources.html']).includes('Local draft journey'));
   console.log('Draft autosave, preview, restore rejection and private ZIP boundaries passed.');
   await field('base').fill('https://safe-secure-home.example/');
@@ -170,6 +165,7 @@ try{
   await click('[data-save-config]');
   await go('publishing');
   const zip=unzipSync(await download('[data-publish]'));
+  assertPublicArchive(zip);
   const doc=strFromU8(zip[draft.slug+'.html']);
   assert(doc.includes('<title>Test SEO title</title>')&&doc.includes('Sharing test'));
   assert(doc.includes('https://safe-secure-home.example/local-draft-journey.html')&&doc.includes('Test SEO description'));

@@ -4,25 +4,17 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { unzipSync, strFromU8 } from 'fflate';
 import { chromium } from 'playwright';
+import { assertPublicArchive, openAdmin, serveBuild } from './admin-fixture.mjs';
 
 const root = new URL('../', import.meta.url);
-const origin = 'http://localhost:3000';
 const browser = await chromium.launch({channel:'chrome'});
 const errors = [];
 try {
   const page = await browser.newPage({viewport:{width:1440,height:960}, acceptDownloads:true});
   page.setDefaultTimeout(10000);
   page.on('pageerror', err => errors.push(err.message));
-  await page.route('**/*', async route => {
-    const url = new URL(route.request().url());
-    const file = url.pathname.slice(1);
-    if (url.origin !== origin || !/^(?:studio|assets)(?:\/[\w-]+)*\/[\w.-]+$/.test(file)) {
-      errors.push('Unexpected request to ' + url);
-      return route.abort();
-    }
-    return route.fulfill({path:fileURLToPath(new URL(file, root))});
-  });
-  await page.goto(origin + '/studio/index.html#media');
+  await serveBuild(page, errors);
+  await openAdmin(page, 'media');
   const button = name => page.getByRole('button',{name, exact:true});
   const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('safe-secure-home.studio.v1')));
   const dialog = page.locator('.v-editor[open]');
@@ -151,7 +143,8 @@ try {
   assert.match(html,/--ink:#162634/);
   assert.match(html,/data-delay="7000"/);
   assert.doesNotMatch(html,/class="benefits"|data:image\/webp;base64|home-hero(-small)?\.webp/);
-  assert.ok(!Object.keys(files).some(path => path.startsWith('studio/') || path === original.hero));
+  assertPublicArchive(files);
+  assert.ok(!Object.hasOwn(files, original.hero));
   assert.deepEqual(errors,[]);
   console.log('Studio media, design previews, persistence and public ZIP image checks passed.');
 } finally {

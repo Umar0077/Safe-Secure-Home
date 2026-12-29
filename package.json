@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node src/build.mjs",
-    "lint": "eslint src tests studio/*.mjs",
-    "test": "node tests/site.mjs && node tests/carousel.mjs && node tests/integrations.mjs && node tests/studio.mjs && node tests/visuals.mjs && node tests/quote.mjs",
+    "lint": "eslint src tests admin/*.mjs",
+    "test": "node tests/site.mjs && node tests/carousel.mjs && node tests/integrations.mjs && node tests/login.mjs && node tests/studio.mjs && node tests/visuals.mjs && node tests/quote.mjs",
     "test:layouts": "node tests/layouts.mjs",
     "test:performance": "node tests/performance.mjs"
   },

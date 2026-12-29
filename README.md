@@ -1,6 +1,6 @@
 # Safe Secure Home
 
-Open the [local site](http://localhost:3000/), [full quote demo](http://localhost:3000/index.html#quote-form) or [Admin Studio](http://localhost:3000/studio/). The public site consists of 50 static HTML pages with local fonts, images, CSS and JavaScript.
+Open the [local site](http://localhost:3000/), [full quote demo](http://localhost:3000/index.html#quote-form) or [Admin Studio](http://localhost:3000/admin/). The public site consists of 50 static HTML pages with local fonts, images, CSS and JavaScript.
 
 ## Run it again
 
@@ -10,11 +10,17 @@ From the project directory, run the following command in PowerShell if the previ
 python -m http.server 3000 --bind 127.0.0.1
 ```
 
-This is a loopback file preview. Use the same browser, hostname and port to see your saved Studio workspace. Opening the public HTML files directly also works for the demos. Studio needs localhost for asset export and local origin storage.
+This is a loopback file preview. The public demos also work when you open the HTML files directly. Studio requires the local preview.
+
+## Sign in to the local demo
+
+Open [http://localhost:3000/admin/](http://localhost:3000/admin/). Older `/studio/` bookmarks redirect here. Select **Fill in details**, then **Sign in**. The page displays the demo email `admin@safesecurehome.test` and password `HomeDemo!26` for manual entry.
+
+The session survives reloads in this tab. Choose **Sign out** in the sidebar to end it. Your saved workspace and drafts remain available in the same browser profile at the same hostname and port.
 
 ## Make and publish edits
 
-1. Open [Admin Studio](http://localhost:3000/studio/). Pick Website Pages, Blog Management, Coverage Management or Content Editor. Ctrl+K finds tools and content. Core pages have editable text and supported sections. Use additional blocks for formatted content.
+1. In Studio, pick Website Pages, Blog Management, Coverage Management or Content Editor. Ctrl+K finds tools and content. Core pages have editable text and supported sections. Use additional blocks for formatted content.
 2. Preview your work. **Save changes** writes to this browser. A pending edit has one autosave slot. Resume it from the banner after reloading. Save a draft before switching to another entry to keep multiple drafts. Drafts stay out of the public files. Choose **Published** on a saved page to include it in the next build.
 3. Manage the comparison under Plan Management. The three illustrative plans share the original eleven comparison rows. Price and fee fields appear only after explicit approval. Revising a plan clears the approval. Examples remain non-purchasable.
 4. Add and replace photos under Media Library. Provide descriptive alt text. Check the desktop and mobile previews under Design Settings. Use the navigation panel for link order and footer copy.
@@ -22,11 +28,11 @@ This is a loopback file preview. Use the same browser, hostname and port to see 
 6. For a demo, leave the public URL empty. Indexing stays off. For a reviewed release, specify the final HTTPS address in Publishing, including any subdirectory. Review SEO Manager, Site Health and the per-page indexing controls. Open [integration instructions](docs/integrations.md) for consent, Google verification and optional connections.
 7. Select Publishing → **Export static ZIP**. Extract the ZIP to a clean folder. Preview the files and upload only the extracted contents to your static host. Check the public domain, sitemap, links, redirects, consent, accessibility and forms after deployment. Replace the previous release so removed pages do not linger.
 
-Run `npm ci` and `npm run build` to create `Safe-Secure-Home-Website.zip` with indexing and tracking disabled by default. The browser-generated ZIP contains your saved Studio changes. A Studio export does not overwrite source files, the local preview at the root or any public host. Do not upload the project directory, Studio, backups or source code to a public host.
+Run `npm ci` and `npm run build` to create `Safe-Secure-Home-Website.zip` with indexing and tracking disabled by default. The browser-generated ZIP contains your saved Studio changes. Both public ZIPs exclude `admin/` and `studio/`. A Studio export does not overwrite source files, the local preview at the root or any public host. Do not upload the project directory, Studio, backups or source code to a public host.
 
 ## Local storage and launch boundaries
 
-Studio has no account, access control, synchronization or recovery service. Anyone who can use the same browser profile can change local content. Browser quotas apply, especially to uploaded images. Clearing site data removes local work. Use trusted backups and do not enter passwords, private API tokens or personal customer data. Keep the local server bound to loopback.
+Studio checks the demo details in your browser. It provides no production authentication, synchronization or recovery service. Anyone who can use the same browser profile can change local content. Browser quotas apply, especially to uploaded images. Clearing site data removes local work. Use trusted backups and do not enter real passwords, private API tokens or personal customer data. Keep the local server bound to loopback.
 
 All quote and contact forms run locally with sample information. They do not send or store entries. The full quote form includes the 50 states and DC as location choices for the demo. This is not a claim of service availability. No payment, customer dashboard, authorization, dispatch, claims handling or purchase flow is present. The homepage has two independent five-step quote forms, one in the hero and one after the FAQs. Both support sample data, editing and reset. The footer links to the lower form and six Safe Secure Home policy pages.
 

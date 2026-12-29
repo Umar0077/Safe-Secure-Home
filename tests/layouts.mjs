@@ -3,16 +3,12 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {AxeBuilder} from '@axe-core/playwright';
 import {mkdir} from 'node:fs/promises';
+import {openAdmin,origin,serveBuild} from './admin-fixture.mjs';
 await mkdir('test-results',{recursive:true});
 const browser=await chromium.launch({channel:'chrome'});
 const errors=[];
-const origin='http://localhost:3000/';
 const page=await browser.newPage({reducedMotion:'reduce'});
-await page.route('**/*',route=>{
-  const url=route.request().url();
-  if(!url.startsWith(origin))return route.abort();
-  return route.fulfill({path:new URL(url).pathname.slice(1)});
-});
+await serveBuild(page,errors);
 page.on('pageerror',e=>errors.push(e.message));
 const shot=name=>page.screenshot({path:'test-results/'+name+'.png',animations:'disabled'});
 try{
@@ -33,7 +29,7 @@ try{
     console.log('Layout',width);
   }
   await page.setViewportSize({width:1400,height:960});
-  await page.goto(origin+'studio/index.html');
+  await openAdmin(page);
   for(const id of ['overview','pages','plans','navigation','media','design','health','settings','seo','analytics','console','integrations','forms','publishing','editor']){
     await page.locator('#rail [data-go='+id+']').click();
     if(id==='editor')await page.locator('[data-edit="about"]').first().click();

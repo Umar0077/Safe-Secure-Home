@@ -16,4 +16,6 @@ Manrope headings, DM Sans body type and italic Lora accents use local licensed f
 
 ## Editing
 
-The Studio adapts the brand to a navy sidebar, searchable tools, image-led overview, real local checks and clear save actions. See [the owner guide](../README.md) and [implementation report](implementation.md).
+[Admin Studio](http://localhost:3000/admin/) pairs the homepage photography with a local demo sign-in form. The card displays the sample email and password. **Fill in details** populates both fields and moves focus to **Sign in**.
+
+The navy sidebar groups editing tools and includes **Sign out**. Signing out ends the current tab’s demo session and keeps saved work in the browser. See [the owner guide](../README.md) and [implementation report](implementation.md).

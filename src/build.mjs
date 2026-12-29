@@ -13,8 +13,8 @@ for(const font of ['dm-sans','manrope','lora']){
 }
 copyFileSync('node_modules/lucide-static/LICENSE','assets/icon-license.txt');
 const icons=new Set([...items,...plans].map(i=>i.icon).concat(steps.map(s=>s[0])));
-for(const name of 'layout-dashboard panels-top-left file-pen-line newspaper house-plug layers images panel-top search chart-no-axes-combined scan-search inbox palette cable send heart-pulse settings panel-left plus menu x arrow-up-right arrow-right arrow-left chevron-right chevron-down check circle-check circle-alert download upload ellipsis pencil trash-2 copy eye grip-vertical move-up move-down refresh-cw clock-3 globe lock-keyhole shield-check folder-open book-open file-text activity monitor smartphone external-link database-backup save undo-2 list-filter image filter files'.split(' ')) icons.add(name);
-for(const file of ['src/ui.mjs',...readdirSync('src/sections').filter(f=>f.endsWith('.mjs')).map(f=>'src/sections/'+f)]){
+for(const name of 'layout-dashboard panels-top-left file-pen-line newspaper house-plug layers images panel-top search chart-no-axes-combined scan-search inbox palette cable send heart-pulse settings panel-left plus menu x arrow-up-right arrow-right arrow-left chevron-right chevron-down check circle-check circle-alert download upload log-out ellipsis pencil trash-2 copy eye grip-vertical move-up move-down refresh-cw clock-3 globe lock-keyhole shield-check folder-open book-open file-text activity monitor smartphone external-link database-backup save undo-2 list-filter image filter files'.split(' ')) icons.add(name);
+for(const file of ['src/ui.mjs','src/slides.mjs','admin/login.mjs',...readdirSync('src/sections').filter(f=>f.endsWith('.mjs')).map(f=>'src/sections/'+f)]){
   for(const [,name] of read(file).matchAll(/['"]([a-z0-9-]+)['"]/g)) if(existsSync('node_modules/lucide-static/icons/'+name+'.svg'))icons.add(name);
 }
 const symbols=Object.fromEntries([...icons].sort().map(name=>[name,read('node_modules/lucide-static/icons/'+name+'.svg').split('stroke-linejoin="round"')[1].split('>').slice(1).join('>').trim()]));
@@ -39,8 +39,8 @@ if(process.env.SITE_URL)state.base=process.env.SITE_URL;
 const files=generate(state);
 for(const [path,html] of Object.entries(files))writeFileSync(path,html);
 const assets=readdirSync('assets',{recursive:true}).map(f=>'assets/'+f.replaceAll('\\','/')).filter(path=>statSync(path).isFile()&&/\.(webp|woff2|css|js|svg|txt)$/.test(path));
-if(existsSync('studio/app.mjs')){
-  await build({entryPoints:['studio/app.mjs'],bundle:true,format:'iife',target:'es2022',outfile:'studio/studio.js',define:{PUBLIC_FILES:JSON.stringify(assets)}});
+if(existsSync('admin/app.mjs')){
+  await build({entryPoints:{studio:'admin/app.mjs',login:'admin/login.mjs'},bundle:true,format:'iife',target:'es2022',outdir:'admin',define:{PUBLIC_FILES:JSON.stringify(assets)}});
 }
 const archive=Object.fromEntries(Object.entries(files).map(([name,html])=>[name,strToU8(html)]));
 for(const path of assets)archive[path]=readFileSync(path);
