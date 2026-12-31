@@ -120,7 +120,7 @@ async function checkEntry(address, serverAuth) {
   assert.deepEqual(loaded, publicFiles);
   assert.equal(await page.locator('.hero-photos img').count(), 6);
   await page.locator('.hero-photos img.active').evaluate(img => img.decode());
-  await page.getByRole('img', { name: 'Safe Secure Home' }).evaluate(img => img.decode());
+  await page.getByRole('img', { name: 'Ready Home Warranty' }).evaluate(img => img.decode());
   await requireLogin(0);
   await submit(invalid);
   await submit(valid);

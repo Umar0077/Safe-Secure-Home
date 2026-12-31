@@ -42,7 +42,7 @@ server {
         if ($safe_secure_editor = 0) { return 403; }
         limit_req zone=safe_secure_home_access burst=8 nodelay;
         limit_req_status 429;
-        auth_basic "Safe Secure Home";
+        auth_basic "Ready Home Warranty";
         auth_basic_user_file /etc/nginx/safe-secure-home.htpasswd;
         alias /var/www/safe-secure-home/hosted/private/studio.js;
         add_header Cache-Control "private, no-store" always;

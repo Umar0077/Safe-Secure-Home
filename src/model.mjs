@@ -32,7 +32,7 @@ function corePage(id){
 }
 export function seed(){
   const docs=(rows,type)=>rows.map(p=>blank({...p,id:p.slug,type,status:'published',schema:type==='article'?'Article':'WebPage',label:p.title,
-    seoTitle:p.title+(type==='guide'?' coverage guide':'')+' | Safe Secure Home',seoDescription:p.description}));
+    seoTitle:p.title+(type==='guide'?' coverage guide':'')+' | Ready Home Warranty',seoDescription:p.description}));
   const pages=Object.keys(core).map(corePage);
   return structuredClone({version:1,base:'',pages:[...pages,...docs(guides,'guide'),...docs(articles,'article')],plans:planSeed,media:library,
     nav:['index','coverage-plans','how-it-works','resources','about','faqs','contact'],footer:'Explore home warranties in plain English.',design,integrations:defaults,history:[]});
@@ -41,6 +41,26 @@ export const idPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const check=(ok,message)=>{if(!ok) throw new Error(message);};
 const isText=s=>typeof s==='string'&&s.length<=30000;
 const list=a=>Array.isArray(a)&&a.length<=2000;
+
+// Only migrate display copy. Keep URLs, IDs, media data and integration settings intact.
+function rebrandFields(record,fields){
+  const copy={...record};
+  for(const key of fields){
+    if(typeof copy[key]==='string')copy[key]=copy[key].replace(/\bSafe\s+Secure\s+Home\b/gi,'Ready Home Warranty');
+  }
+  return copy;
+}
+
+export function rebrandPage(page){
+  const next=rebrandFields(page,['title','label','description','intro','category','tags','keyword','seoTitle','seoDescription','ogTitle','ogDescription']);
+  next.blocks=page.blocks.map(b=>rebrandFields(b,['title','text']));
+  next.sections=page.sections.map(s=>({
+    ...rebrandFields(s,['label']),
+    // The editor uses the original text as the lookup key for each saved change.
+    edits:s.edits.map(e=>rebrandFields(e,['from','to']))
+  }));
+  return next;
+}
 
 // Only upgrade v1 data at the two import boundaries. Saves and renders still
 // require every core page, including a policy edited in this Studio version.
@@ -71,7 +91,14 @@ export function readWorkspace(data){
     }
     pages.push(...policyIds.map(corePage));
   }
-  return validate({...data,pages});
+  const state=validate({...data,pages});
+  return validate({
+    ...rebrandFields(state,['footer']),
+    pages:state.pages.map(rebrandPage),
+    plans:state.plans.map(p=>rebrandFields(p,['name','focus','description','optional','disclaimer'])),
+    media:state.media.map(m=>rebrandFields(m,['alt','category'])),
+    history:state.history.map(h=>rebrandFields(h,['action']))
+  });
 }
 
 function shape(value,template,label,partial=false) {
@@ -84,7 +111,7 @@ function shape(value,template,label,partial=false) {
 }
 function unique(values){return new Set(values).size===values.length;}
 export function validate(state){
-  check(state?.version===1&&list(state.pages)&&list(state.plans)&&list(state.media)&&list(state.history)&&list(state.nav),'Choose a Safe Secure Home v1 backup.');
+  check(state?.version===1&&list(state.pages)&&list(state.plans)&&list(state.media)&&list(state.history)&&list(state.nav),'Choose a Ready Home Warranty v1 backup.');
   check(Object.keys(state).every(k=>['version','pages','plans','media','history','nav','base','design','integrations','footer'].includes(k)),'Unsupported backup fields.');
   check(isText(state.base)&&(!state.base||(/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[\w./~-]*)?$/i.test(state.base)&&new URL(state.base).hostname.includes('.'))),'Enter a valid HTTPS site address without query parameters or leave it empty.');
   check(isText(state.footer),'Check the footer copy.');

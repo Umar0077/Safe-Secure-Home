@@ -14,7 +14,7 @@ export function overview(){
   const {report:r}=snapshot();
   const count=type=>state.pages.filter(p=>p.type===type).length;
   const metrics=[['Published pages',r.published,'files','pages'],['Draft pages',state.pages.length-r.published,'file-pen-line','pages'],['Articles',count('article'),'newspaper','blog'],['Coverage guides',count('guide'),'house-plug','coverage']];
-  return `<section class="dash-hero"><div class="kicker"><span></span> Safe Secure Home</div><h2>Your website at a glance</h2><p>Manage homeowner guides, review your pages and prepare a static release.</p>
+  return `<section class="dash-hero"><div class="kicker"><span></span> Ready Home Warranty</div><h2>Your website at a glance</h2><p>Manage homeowner guides, review your pages and prepare a static release.</p>
     <div class="actions">${button('pages','Manage pages','panels-top-left','btn mint')}<button class="btn ghost" data-preview="index">${icon('eye',17)} Preview home</button></div></section>
     <div class="metric-grid">${metrics.map(([label,value,symbol,id])=>`<button data-go="${id}"><span class="metric-icon">${icon(symbol,22)}</span><span>${label}<strong>${value}</strong></span>${icon('arrow-up-right',16)}</button>`).join('')}</div>
     <div class="dash-grid"><section class="panel"><div class="row"><h2>Site health</h2><button class="inline" data-go="health">View audit ${icon('arrow-right',15)}</button></div>
@@ -120,6 +120,6 @@ export function release(tab){
     <section class="panel"><h2>Backups & restore</h2><p>This single-browser workspace contains approximately ${size} KB of JSON. Clearing site data removes your work. Keep a private backup elsewhere.</p>
       <div class="actions"><button class="btn primary" data-backup>${icon('download',17)} Export JSON backup</button>
       <button class="btn" data-import>${icon('upload',17)} Restore JSON</button><input type="file" accept=".json" hidden id="restore"></div>
-      <p class="muted">Only import a trusted Safe Secure Home backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
+      <p class="muted">Only import a trusted Ready Home Warranty backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
     <section class="panel"><h2>Workspace privacy</h2><p>${hosted?'Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain.':'Local sign-in is a demo. Keep this project on a private computer and never publish the project folder.'} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
 }

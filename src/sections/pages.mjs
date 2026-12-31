@@ -11,14 +11,14 @@ function spread(category, title, body, action, image) {
 }
 
 export function about() {
-  return `${spread('About Safe Secure Home','Home comes <em>first.</em>',
+  return `${spread('About Ready Home Warranty','Home comes <em>first.</em>',
     'A broken furnace or a leaking water heater can upend an ordinary week. We want to make it easier to understand how a home warranty could help with those moments.',
     link('coverage-plans.html','Explore Coverage','button'),'homeowners')}
   <section class="section"><div class="wrap split">
     <div>${eyebrow('Our approach')}<h2>A clearer way to talk about coverage</h2></div>
     <div class="about-copy">
       <p>“Is my refrigerator covered?” sounds like a simple question. But the answer can change depending on whether the compressor failed or the ice maker stopped working.</p>
-      <p>At Safe Secure Home, we start with the things you use every day. Each example walks through a specific problem and points to the details that matter in a contract.</p>
+      <p>At Ready Home Warranty, we start with the things you use every day. Each example walks through a specific problem and points to the details that matter in a contract.</p>
       <p>Whether you’re looking after your first home, selling a property or helping a buyer compare options, you can explore every sample plan here without sharing your contact details.</p>
       ${link('coverage-plans.html#coverage','Explore Covered Items')}
     </div>

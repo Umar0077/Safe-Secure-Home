@@ -1,6 +1,6 @@
 (() => {
   // <define:PUBLIC_FILES>
-  var define_PUBLIC_FILES_default = ["assets/favicon.svg", "assets/icon-license.txt", "assets/safe-secure-home.webp", "assets/site.css", "assets/site.js", "assets/fonts/dm-sans-license.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/lora-license.txt", "assets/fonts/lora.woff2", "assets/fonts/manrope-license.txt", "assets/fonts/manrope.woff2", "assets/images/ac.webp", "assets/images/arrival-hero-small.webp", "assets/images/arrival-hero.webp", "assets/images/arrival-small.webp", "assets/images/arrival.webp", "assets/images/ducts.webp", "assets/images/dusk-small.webp", "assets/images/dusk.webp", "assets/images/electrical.webp", "assets/images/fridge.webp", "assets/images/garage.webp", "assets/images/home-hero-compact.webp", "assets/images/home-hero-small.webp", "assets/images/home-hero.webp", "assets/images/home-small.webp", "assets/images/home.webp", "assets/images/homeowners-small.webp", "assets/images/homeowners.webp", "assets/images/hvac.webp", "assets/images/kitchen-small.webp", "assets/images/kitchen.webp", "assets/images/laundry-room-small.webp", "assets/images/laundry-room.webp", "assets/images/laundry.webp", "assets/images/living-small.webp", "assets/images/living.webp", "assets/images/plumbing.webp", "assets/images/pool.webp", "assets/images/support-small.webp", "assets/images/support.webp", "assets/images/water-heater.webp"];
+  var define_PUBLIC_FILES_default = ["assets/favicon.svg", "assets/icon-license.txt", "assets/ready-home-warranty.png", "assets/site.css", "assets/site.js", "assets/fonts/dm-sans-license.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/lora-license.txt", "assets/fonts/lora.woff2", "assets/fonts/manrope-license.txt", "assets/fonts/manrope.woff2", "assets/images/ac.webp", "assets/images/arrival-hero-small.webp", "assets/images/arrival-hero.webp", "assets/images/arrival-small.webp", "assets/images/arrival.webp", "assets/images/ducts.webp", "assets/images/dusk-small.webp", "assets/images/dusk.webp", "assets/images/electrical.webp", "assets/images/fridge.webp", "assets/images/garage.webp", "assets/images/home-hero-compact.webp", "assets/images/home-hero-small.webp", "assets/images/home-hero.webp", "assets/images/home-small.webp", "assets/images/home.webp", "assets/images/homeowners-small.webp", "assets/images/homeowners.webp", "assets/images/hvac.webp", "assets/images/kitchen-small.webp", "assets/images/kitchen.webp", "assets/images/laundry-room-small.webp", "assets/images/laundry-room.webp", "assets/images/laundry.webp", "assets/images/living-small.webp", "assets/images/living.webp", "assets/images/plumbing.webp", "assets/images/pool.webp", "assets/images/support-small.webp", "assets/images/support.webp", "assets/images/water-heater.webp"];
 
   // admin/session.mjs
   var hosted = false;
@@ -8,7 +8,7 @@
   var browserWorkspace = hosted && !local && location.protocol === "http:" && location.port === "8085";
   var serverAccess = hosted && (location.protocol === "https:" || location.protocol === "http:" && local && location.port === "8085");
   var allowedOrigin = window.top === window && (hosted ? serverAccess || browserWorkspace : local);
-  var sessionKey = "safe-secure-home.admin.demo";
+  var sessionKey = "ready-home-warranty.admin.demo";
   function hasDemoSession() {
     try {
       return sessionStorage.getItem(sessionKey) === "active";
@@ -22,12 +22,922 @@
     location.reload();
   }
 
+  // src/articles.mjs
+  var articles = [
+    {
+      slug: "what-is-a-home-warranty",
+      title: "What is a home warranty?",
+      description: "Learn how a home warranty handles everyday breakdowns, where other warranties may overlap and what costs to check before you choose a plan.",
+      intro: "Picture your oven on a busy Sunday. The light comes on, the display works, and the temperature never climbs. A home warranty is a paid service contract that can help with the cost of getting certain household systems and appliances working again.",
+      category: "Basics",
+      tags: "service contracts, homeowners, appliances, systems",
+      photo: "home",
+      related: ["what-warranties-cover", "warranty-vs-insurance"],
+      blocks: [
+        { type: "heading", text: "Start with the breakdown" },
+        { type: "paragraph", text: "The agreement names the equipment, the parts and the circumstances that qualify for help. Many agreements focus on mechanical failures from ordinary use. Your oven might need a new heating element. Whether the provider pays depends on the technician\u2019s findings and the terms in force when the problem began." },
+        { type: "paragraph", text: "A visit can lead to several different outcomes. The provider might authorize a repair, offer a replacement or propose a payment toward one. You could also learn that the cause falls outside the agreement. Ask who makes that decision and how to get a copy of the diagnosis." },
+        { type: "heading", text: "Check what you already have" },
+        { type: "paragraph", text: "Look through the paperwork that came with your home. A builder may have promised to correct certain construction defects. An appliance maker may still supply parts for a recently purchased oven. Each document has its own deadlines, contact details and rules about who can perform the work." },
+        { type: "paragraph", text: "Make a short inventory for the equipment you would miss most. Write down the model, installation date if known and the expiration date of any existing protection. Find out whether each warranty transferred to you when you bought the house." },
+        { type: "heading", text: "Compare the costs you could still face" },
+        { type: "list", text: "Add the plan price and any optional equipment charges for the entire term.\nFind the fee for opening a service request and check when you owe it.\nLook up payment limits and costs such as delivery, installation or removal.\nConsider the money you could set aside for repairs on your own." },
+        { type: "callout", text: "Try the oven example with an actual agreement. If you can find the covered part, the service fee, the spending limit and the number to call, you have a useful starting point for comparing plans." }
+      ]
+    },
+    {
+      slug: "warranty-vs-insurance",
+      title: "Home warranty vs. homeowners insurance",
+      description: "Use a leaking dishwasher to see how repair costs and property damage may involve separate agreements, expenses and calls.",
+      intro: "Water spreads across your kitchen floor while the dishwasher runs. Once everyone is safe and the leak is under control, you have two questions. Who can fix the appliance? And who can help with the damaged flooring?",
+      category: "Basics",
+      tags: "insurance, water damage, service contracts, deductibles",
+      photo: "kitchen",
+      related: ["what-is-a-home-warranty", "plumbing-problems"],
+      blocks: [
+        { type: "heading", text: "Separate the cause from the damage" },
+        { type: "paragraph", text: "A home warranty may address a mechanical breakdown caused by ordinary use. If a technician traces the leak to a failed pump, the service contract is where you would look for the pump, the conditions for repair and the limits on payment." },
+        { type: "paragraph", text: "Homeowners insurance can help with damage to a home or belongings from events covered by the policy, such as a fire. Water damage depends on the cause and policy wording. An insurer might treat a sudden release of water differently from moisture that has been seeping under the floor for months." },
+        { type: "heading", text: "Keep two sets of questions handy" },
+        { type: "list", text: "Ask the warranty provider how to arrange a diagnosis and whether the appliance, part and labor qualify.\nAsk your insurer about notice deadlines, documentation, temporary measures and coverage for the damaged floor or cabinets.\nRequest an itemized estimate that separates appliance work, drying and repairs to surrounding materials." },
+        { type: "paragraph", text: "A service call fee and an insurance deductible work differently. A fee may be due when you request a warranty visit. A deductible is the share of an insured loss you bear under your policy. Read both documents before estimating your expenses." },
+        { type: "heading", text: "Record what happened while it is fresh" },
+        { type: "paragraph", text: "From a safe place, write down when you noticed the water and which rooms it reached. Take pictures if safe and keep receipts for emergency help. Notify the relevant companies promptly. Waiting for an appliance diagnosis could delay time-sensitive steps with the insurer." },
+        { type: "callout", text: "Save the service contact and insurance claims number in separate phone entries. Label each with the property address. A home warranty cannot take the place of homeowners insurance, and neither document guarantees payment for this example." }
+      ]
+    },
+    {
+      slug: "how-plans-work",
+      title: "How home warranty plans work",
+      description: "Follow a sample dryer breakdown from enrollment and service scheduling to a repair decision, follow-up visit or replacement offer.",
+      intro: "You choose a plan, make the first payment and put the paperwork away. Months later the dryer tumbles through a full cycle, but the towels come out damp. Here\u2019s how a service agreement might work from that first payment to the next load of laundry.",
+      category: "Basics",
+      tags: "enrollment, repair, replacement, service process",
+      photo: "laundry-room",
+      related: ["waiting-periods", "request-warranty-service"],
+      blocks: [
+        { type: "heading", text: "Before anything breaks" },
+        { type: "paragraph", text: "Check the plan summary for your property address, chosen options and the first date you can use the service. A laundry package might appear on a comparison chart even though your own selection includes only kitchen appliances. Save the confirmation and the full agreement together." },
+        { type: "paragraph", text: "Find out how the provider handles maintenance. Keep records of work on the dryer and exhaust vent. They can help a technician understand what has changed and may matter if the contract requires evidence of upkeep." },
+        { type: "heading", text: "When you need a visit" },
+        { type: "paragraph", text: "Follow the reporting instructions in your agreement. Tell the provider what happened and when you first noticed it. Ask about fees and who schedules the technician. Some providers assign a contractor and require specific permission before you can use someone else." },
+        { type: "paragraph", text: "The technician\u2019s job is to find the cause. The provider then evaluates the findings against the agreement. A failed heating component and a maintenance issue involving a blocked vent could produce a similar complaint and very different decisions." },
+        { type: "heading", text: "When the provider responds" },
+        { type: "list", text: "For a repair, confirm the authorized work, who orders parts and when to expect an update.\nFor a replacement, ask about the model, size, vent connection, delivery and removal of the old machine.\nFor a payment offer, ask how it was calculated and whether accepting it ends any further service on that appliance.\nFor a denial, ask for the diagnosis and the specific contract language behind the decision." },
+        { type: "callout", text: "Keep the work order after the visit. If the same symptom comes back, give the provider the original reference number and ask whether a return visit qualifies under its workmanship terms before paying another fee." }
+      ]
+    },
+    {
+      slug: "what-warranties-cover",
+      title: "What does a home warranty typically cover?",
+      description: "Compare home systems, appliances and optional equipment. Learn why a category name alone can leave important parts of a repair unresolved.",
+      intro: "A plan might list plumbing, cooling and kitchen appliances in three tidy rows. Your home has two air conditioners, an outdoor kitchen and a pool. Walk through the property with the agreement in hand to see how much of that equipment qualifies.",
+      category: "Basics",
+      tags: "systems, appliances, pool equipment, optional coverage",
+      photo: "pool",
+      related: ["refrigerator-problems", "common-exclusions"],
+      blocks: [
+        { type: "heading", text: "List the systems that serve the house" },
+        { type: "paragraph", text: "Start with heating and cooling, electrical equipment, plumbing and hot water. Record the type and number of units for each. A heat pump serving the entire house, a small ductless unit in an addition and a window air conditioner can have different definitions in a contract." },
+        { type: "paragraph", text: "Look for boundaries. For plumbing, find where eligible lines begin and end. For cooling, check the treatment of ducts, refrigerant and controls. In a condominium, identify the equipment shared with other owners and ask the association who is responsible for each part." },
+        { type: "heading", text: "Check appliances one room at a time" },
+        { type: "paragraph", text: "A kitchen package may name a refrigerator, dishwasher, range and built-in microwave. Laundry appliances may appear in another tier. Look for restrictions on how the equipment is installed, where it sits and whether the agreement distinguishes residential and commercial models." },
+        { type: "paragraph", text: "A refrigerator is a useful test. Search the equipment section for the cooling components, then look separately for the ice maker and dispenser. Read the exclusions and any limits that apply across all appliances." },
+        { type: "heading", text: "Look beyond the standard list" },
+        { type: "list", text: "For a pool and spa, ask whether the pump, heater and controls qualify and whether the systems share equipment.\nFor a second refrigerator, confirm the permitted location and number of units.\nFor a detached guest space, check the property definition before adding individual appliances." },
+        { type: "paragraph", text: "Optional equipment may require an extra purchase by a particular date. Make sure the exact option appears on the written confirmation." },
+        { type: "callout", text: "Mark each item as included, excluded or still unclear. For anything unclear, send the provider the model and location and ask which paragraph applies. Keep the answer with your inventory." }
+      ]
+    },
+    {
+      slug: "service-call-fees",
+      title: "Understanding home warranty service call fees",
+      description: "Find out when a service fee may apply, how providers count visits and what to ask about repeat calls or problems involving two trades.",
+      intro: "Your kitchen sink drains slowly and your dishwasher leaves water in the tub. You describe both problems in one phone call. How many service fees will you owe? It depends on how the contract counts requests and who needs to investigate.",
+      category: "Costs",
+      tags: "trade call, service fees, visits, repeat repairs",
+      photo: "arrival",
+      related: ["coverage-limits", "compare-home-warranties"],
+      blocks: [
+        { type: "heading", text: "Find the event that triggers a fee" },
+        { type: "paragraph", text: "A service call fee is a separate charge you may owe when you use your plan. Look for the words service request, dispatch, visit and trade in the definitions. A trade is a field of work, such as plumbing or appliance repair." },
+        { type: "paragraph", text: "A plan that charges by trade could treat the kitchen problems as separate requests if both a plumber and an appliance technician need to visit. Another agreement might use a different rule. Tell the provider about both symptoms together and ask whether a single technician can investigate both." },
+        { type: "heading", text: "Check the payment and cancellation rules" },
+        { type: "list", text: "Is the fee collected when I open the request, when someone is assigned or at the appointment?\nWhat happens if the technician finds an excluded problem or cannot reproduce the fault?\nIf I need to reschedule, when is the last opportunity to change the appointment without a charge?\nDoes a second opinion require another payment?" },
+        { type: "heading", text: "Distinguish a return visit from a new issue" },
+        { type: "paragraph", text: "Suppose a contractor orders a part after the first visit. Ask whether installation will continue under the same work order. If the dishwasher stops draining again after that repair, find the workmanship provision and check when the follow-up window starts." },
+        { type: "paragraph", text: "A new symptom can change the answer. A door latch that breaks later may require a separate request even though the same appliance was recently serviced." },
+        { type: "callout", text: "Compare plans using one quiet year and another with two unrelated service requests. For each, add the plan price, selected options and all fees that would apply. Keep a separate line for work the contract leaves to you." }
+      ]
+    },
+    {
+      slug: "coverage-limits",
+      title: "Home warranty coverage limits explained",
+      description: "Learn to spot per-item limits, smaller limits on individual services and shared caps. Follow a sample repair through an itemized estimate.",
+      intro: "An air conditioner needs a major repair. The estimate includes a part, labor, refrigerant and work to reach the unit. Even when the provider approves the main repair, the agreement may place different limits on those lines.",
+      category: "Costs",
+      tags: "payment caps, sublimits, estimates, replacement",
+      photo: "hvac",
+      related: ["service-call-fees", "water-heater-repairs"],
+      blocks: [
+        { type: "heading", text: "Identify what each limit belongs to" },
+        { type: "paragraph", text: "A coverage limit is the most a provider agrees to contribute under a particular rule. One limit might apply to each item, another to a whole group of equipment and another to the entire contract term. An aggregate limit means several eligible expenses share the same allowance." },
+        { type: "paragraph", text: "Look for a smaller limit within a category, sometimes called a sublimit. A cooling section might include a separate restriction on ductwork. Find out whether amounts paid under the smaller limit also reduce the larger allowance." },
+        { type: "heading", text: "Follow a repair through the estimate" },
+        { type: "paragraph", text: "Imagine the same air conditioner needed service earlier in the year. Before comparing the new estimate with a figure in the brochure, request the amount already applied to that unit and the balance available under each relevant limit." },
+        { type: "list", text: "Mark each charge as authorized, excluded or pending a decision.\nConfirm which limit applies to parts, diagnosis and labor.\nCheck for separate charges for access, permits, disposal and code-related changes.\nAsk whether the service fee affects the calculation or appears separately on your bill." },
+        { type: "heading", text: "Make sense of a replacement offer" },
+        { type: "paragraph", text: "The headline cap tells you little about which appliance or system a provider may offer. Find the definition of comparable equipment. Capacity, dimensions and installation requirements can matter more than a brand name when fitting a replacement into an existing space." },
+        { type: "paragraph", text: "For a payment in place of service, ask about the provider\u2019s cost basis. The amount it calculates may differ from your local retail estimate. Ask who would be responsible for sourcing and installing the replacement." },
+        { type: "callout", text: "Before authorizing work, get the provider\u2019s contribution, your expected balance and any unresolved charges in writing. Check when each limit resets and keep the figures with the completed invoice." }
+      ]
+    },
+    {
+      slug: "common-exclusions",
+      title: "Common home warranty exclusions to look for",
+      description: "Learn how the cause of a failure, equipment location, maintenance and work outside the repair can affect what a service contract pays.",
+      intro: "Two washing machines stop spinning on the same day. One has a worn drive component. The other was damaged while being moved. Both owners see the same symptom, yet a contract written for ordinary wear may treat the two cases differently.",
+      category: "Basics",
+      tags: "exclusions, maintenance, installation, pre-existing conditions",
+      photo: "laundry",
+      related: ["how-plans-work", "read-a-contract"],
+      blocks: [
+        { type: "heading", text: "Read the reasons a failure can be excluded" },
+        { type: "paragraph", text: "Start with the definition of normal wear and the condition required at enrollment. Some agreements exclude faults that existed before coverage began. Others make distinctions based on whether someone knew about the problem or could have detected it. Keep inspection reports and repair records that establish a timeline." },
+        { type: "paragraph", text: "Read how the contract addresses accidental damage, incorrect installation, power events and missed maintenance. Providers can treat these causes differently. If an installer recently worked on the machine, keep the installer\u2019s own workmanship terms available too." },
+        { type: "heading", text: "Check the equipment and its location" },
+        { type: "paragraph", text: "Look at the appliance list and then read the general restrictions. A machine designed for commercial use may have different treatment even if it sits in a private laundry room. A second machine in a detached guesthouse may raise questions about both the covered address and the number of appliances." },
+        { type: "paragraph", text: "Separate issues that change performance from appearance alone. A scratched front panel and a latch that prevents the washer from starting warrant different descriptions." },
+        { type: "heading", text: "Consider what else the repair involves" },
+        { type: "list", text: "Would someone need to remove a countertop to reach a stacked pair?\nDoes a replacement require changes to surrounding cabinets or connections?\nIf water escaped, who will assess the flooring and nearby walls?\nDoes the provider require authorization before a contractor begins?" },
+        { type: "paragraph", text: "Some of these costs may fall outside the appliance benefit even if the part itself qualifies. Ask for a breakdown before agreeing to extra work." },
+        { type: "callout", text: "When a provider cites an exclusion, ask for the precise provision and the technician\u2019s findings. If the facts look incomplete, gather the relevant records and ask how to submit them for review within the required time." }
+      ]
+    },
+    {
+      slug: "ac-stops-working",
+      title: "What to do when your AC stops working",
+      description: "Prioritize safety during a cooling outage, collect useful details for an HVAC technician and check your service agreement before arranging a repair.",
+      intro: "If the house keeps getting hotter while the thermostat calls for cooling, take care of the people in it first. You can organize a service visit from a cooler place. You do not need to stay in an unsafe home to meet a contractor.",
+      category: "Repairs",
+      tags: "AC, HVAC, cooling, heat, service",
+      photo: "hvac",
+      related: ["request-warranty-service", "seasonal-maintenance"],
+      blocks: [
+        { type: "heading", text: "Find a cool place early" },
+        { type: "paragraph", text: "In extreme heat, move to an air-conditioned building such as a library, a local cooling center or a friend\u2019s home. Check on anyone who may need help relocating, especially older adults and young children. Confirm local opening hours and make arrangements for pets." },
+        { type: "callout", text: "Confusion, slurred speech or loss of consciousness in the heat can signal heat stroke. Call 911 immediately. Stay with the person, move them to a cooler spot if safe and start cooling with cold wet cloths while help is on the way." },
+        { type: "heading", text: "Describe what you noticed" },
+        { type: "paragraph", text: "If conditions are safe, note the thermostat mode, requested temperature and actual room temperature. Record the time and whether the number is climbing. Check for a posted power outage through your utility. Leave electrical panels, refrigerant lines and internal equipment to a qualified professional." },
+        { type: "list", text: "Is the problem throughout the house or in one area?\nIs air moving through the vents? Does it feel warm or unusually weak?\nWhen was the last filter change or professional service?\nIs an error message visible on the thermostat?" },
+        { type: "paragraph", text: "Avoid guessing about the cause. Weak airflow and warm air can have different explanations, and a service professional will need to examine the equipment." },
+        { type: "heading", text: "Plan for the wait" },
+        { type: "paragraph", text: "Tell the provider about current indoor conditions and any urgent circumstances. Ask how it prioritizes calls and what to do if an assigned technician cannot arrive promptly. Check authorization rules before arranging outside work when circumstances allow." },
+        { type: "paragraph", text: "Ask for the next update time and a contact if that time passes. Keep your alternative cooling arrangements available until the system is operating safely again. If parts are needed, confirm who will track the order and schedule the return visit." }
+      ]
+    },
+    {
+      slug: "refrigerator-problems",
+      title: "Common refrigerator problems and what to check",
+      description: "Learn when to protect food, which refrigerator symptoms to record and what to ask about the ice maker, cooling parts and service.",
+      intro: "A refrigerator light can work even when the food compartment is getting warmer. A low hum may be ordinary, while a steady climb on an appliance thermometer is a reason to act. Protect the food first, then work through the symptoms.",
+      category: "Repairs",
+      tags: "refrigerator, freezer, food safety, cooling, ice maker",
+      photo: "fridge",
+      related: ["what-warranties-cover", "request-warranty-service"],
+      blocks: [
+        { type: "heading", text: "Keep track of time and temperature" },
+        { type: "paragraph", text: "Keep the doors closed as much as possible. Check an appliance thermometer when available and move still-safe perishables to reliable cold storage below 40\xB0F. Write down the last time you knew the refrigerator was cold." },
+        { type: "callout", text: "FoodSafety.gov recommends discarding foods such as milk, eggs, meat and cooked leftovers after more than two hours at 40\xB0F or above. During a power outage, discard refrigerated perishables after four hours without power unless kept safely cold elsewhere. Never taste questionable food to decide if it is safe. When in doubt, discard it." },
+        { type: "heading", text: "Narrow down the symptom" },
+        { type: "paragraph", text: "Once the food is safe, look for clues you can see without moving the refrigerator or opening equipment panels. Consult the manual for the location of air vents and the meaning of any display messages." },
+        { type: "list", text: "If the freezer is cold and the refrigerator is warm, note whether containers block interior air vents.\nIf frost collects near the door, check whether a drawer or package keeps the seal from closing.\nIf only the dispenser or ice maker has stopped, note when the filter was last changed and whether cooling still works." },
+        { type: "paragraph", text: "A sound recording can help with an intermittent noise. Note when it happens, how long it lasts and whether opening the door changes it." },
+        { type: "heading", text: "Ask about the exact component" },
+        { type: "paragraph", text: "Check the manufacturer\u2019s paperwork for any remaining parts coverage. Then look at your service contract for separate treatment of cooling, water dispensing and ice production. Ask if a garage unit qualifies under the same terms as the main kitchen refrigerator." },
+        { type: "paragraph", text: "Record the model, current readings and first signs of trouble before calling. Ask about food loss separately and keep grocery receipts without assuming reimbursement." }
+      ]
+    },
+    {
+      slug: "water-heater-repairs",
+      title: "Understanding water heater repairs and replacement",
+      description: "Know which hot water symptoms to report, when to leave the area and how to compare the parts, installation and disposal in a repair proposal.",
+      intro: "A shower that turns cold halfway through and a house with no hot water at any faucet give a plumber different leads. The most helpful thing you can bring to a service call is a clear account of what has changed.",
+      category: "Repairs",
+      tags: "water heater, hot water, tankless, leaks, replacement",
+      photo: "water-heater",
+      related: ["plumbing-problems", "coverage-limits"],
+      blocks: [
+        { type: "heading", text: "When to get immediate help" },
+        { type: "callout", text: "If you suspect a gas leak, get everyone out immediately. Avoid phones, switches, flames and electrical devices in the area. Call 911 from a safe location well away from the suspected leak. Stay away until responders say it is safe." },
+        { type: "paragraph", text: "Keep clear of escaping hot water, steam and standing water near electrical equipment. Get urgent professional help for an active leak. Never delay emergency action to obtain warranty approval. Leave burners, wiring, pressure relief devices and internal parts to a qualified professional." },
+        { type: "heading", text: "Describe the pattern and equipment" },
+        { type: "paragraph", text: "A storage water heater keeps a supply of heated water ready. A tankless unit heats water as it flows. A plumber will want to know which type you have, the fuel source and whether household demand has recently changed." },
+        { type: "list", text: "Does the problem affect a single shower or several fixtures?\nWas someone also running the dishwasher or washing clothes when the hot water ran out?\nDid an error message appear? Is there a new sound or a visible drip?\nCan you find the model number, tank capacity and installation date in your records?" },
+        { type: "paragraph", text: "A failed heating element in an electric unit can reduce available hot water. A leaking connection and a leaking tank can both leave water nearby. An inspection helps distinguish repairable components from problems that may require replacing the unit." },
+        { type: "heading", text: "Read the proposed scope of work" },
+        { type: "paragraph", text: "Ask for the diagnosis and an estimate that separates the unit or part, labor, connections, venting, permits and removal. Compare each line with the contract and the manufacturer\u2019s warranty. If replacement comes up, ask how the proposed model will handle your household\u2019s busiest hour." },
+        { type: "paragraph", text: "Before the visit ends, request the recommended upkeep schedule for your model and save it with the final service record." }
+      ]
+    },
+    {
+      slug: "first-time-buyers",
+      title: "A first-time buyer\u2019s guide to home warranties",
+      description: "Use your inspection report, appliance records and final walk-through to evaluate a home warranty offered during a home purchase.",
+      intro: "Your offer has been accepted and the seller has offered a home warranty. Before choosing a plan, find out which systems come with the house, which need attention now and which already have protection that can transfer to you.",
+      category: "Buying & selling",
+      tags: "first home, buyers, inspection, closing, budget",
+      photo: "homeowners",
+      related: ["waiting-periods", "home-sellers"],
+      blocks: [
+        { type: "heading", text: "Use the inspection as a working document" },
+        { type: "paragraph", text: "Arrange an independent home inspection early enough to ask follow-up questions within your purchase deadlines. If possible, attend and ask the inspector to identify the equipment, explain significant findings and point out anything that could not be tested." },
+        { type: "paragraph", text: "Sort the report into working equipment, known problems and open questions. If the air conditioner could not be tested because of cold weather, ask your inspector and agent how to resolve that uncertainty. A future service contract may exclude a condition that began before coverage." },
+        { type: "heading", text: "Collect the papers that matter" },
+        { type: "list", text: "Ask for installation receipts, manuals and service records for major equipment.\nCheck whether appliance and builder warranties transfer and whether you need to register.\nRequest the proposed service contract for your address and the exact plan the seller offered.\nConfirm who pays the purchase price, which options are included and who pays service fees after closing." },
+        { type: "paragraph", text: "If you are buying a condo, ask the association who handles the plumbing, comfort systems and other equipment that serves multiple homes. This helps you spot gaps or duplicate expenses." },
+        { type: "heading", text: "Plan for the first months" },
+        { type: "paragraph", text: "List the costs you may still face after moving in. Think about scheduled maintenance, items outside the plan, service fees and the amount above any payment limit. Leave room in the budget for an urgent repair while you wait for a coverage decision." },
+        { type: "paragraph", text: "At the final walk-through, check that promised repairs are complete and agreed appliances remain in place. Bring any mismatch to your agent or seller promptly." },
+        { type: "callout", text: "Put the effective date, reporting instructions and first renewal reminder on your calendar. Save a copy of the agreement somewhere you can reach on moving day, even before the home internet is connected." }
+      ]
+    },
+    {
+      slug: "home-sellers",
+      title: "Home warranties for sellers, from listing to closing",
+      description: "Learn how seller coverage, a buyer\u2019s plan and a transfer of an existing contract can differ. Prepare useful documents for the handoff.",
+      intro: "A buyer asks whether a home warranty comes with your house. You already have a service agreement, and your agent has mentioned coverage during the listing period. Before you answer, check which of three arrangements the buyer could receive.",
+      category: "Buying & selling",
+      tags: "sellers, listing, closing, transfers, buyer plans",
+      photo: "dusk",
+      related: ["first-time-buyers", "read-a-contract"],
+      blocks: [
+        { type: "heading", text: "Decide which arrangement you mean" },
+        { type: "list", text: "Listing coverage may give the seller access to certain services while the property is on the market. Ask when it ends and whether it depends on ordering a buyer\u2019s plan.\nA new buyer\u2019s plan can begin around closing under its own terms. Confirm who selects it, places the order and pays.\nA transfer may give the next owner the remaining term of an existing agreement. Check notice requirements, deadlines and any fee." },
+        { type: "paragraph", text: "Compare the equipment lists for each stage. For instance, heating and cooling may be optional for the seller even when the buyer\u2019s selection includes them. Find out how a delayed closing, a change of buyer or an expired listing would affect the dates." },
+        { type: "heading", text: "Keep outstanding repairs visible" },
+        { type: "paragraph", text: "Imagine a dishwasher begins leaking before an open house. Arrange prompt help, tell your real estate professional and keep the diagnosis, invoices and any provider decision. Ask your agent or qualified local adviser how the issue affects your obligations in the sale." },
+        { type: "paragraph", text: "Address known problems directly in the transaction. A service agreement can exclude faults that predate coverage. If the parties agree to specific repairs, document the work and make the records available for the final walk-through." },
+        { type: "heading", text: "Prepare a useful handoff" },
+        { type: "paragraph", text: "Ask the provider for a confirmation showing the new owner, property address, dates and chosen options. If a repair is still in progress, ask who may approve further work, who pays outstanding charges and how the next appointment will be arranged." },
+        { type: "callout", text: "Give the buyer the current agreement, service instructions and relevant maintenance receipts with private billing information removed. Keep your own copy of transfer or cancellation confirmation and verify when any recurring payments will end." }
+      ]
+    },
+    {
+      slug: "compare-home-warranties",
+      title: "How to compare home warranty plans side by side",
+      description: "Build a practical comparison using the equipment you own, the full cost over a common period and a repair scenario you can test against each contract.",
+      intro: "Suppose one plan lists more appliances and another has a lower service fee. Which fits your home better? A short comparison built around your own kitchen, laundry room and mechanical equipment can answer more than a count of the listed items.",
+      category: "Costs",
+      tags: "comparison, plan price, service fees, limits, add-ons",
+      photo: "kitchen",
+      related: ["what-is-a-home-warranty", "questions-before-buying"],
+      blocks: [
+        { type: "heading", text: "Use the same property and time period" },
+        { type: "paragraph", text: "Request written terms for the same address, start date and property type. Check the length of each contract. If one price is monthly and another is annual, total the actual payments due over a common period. Flag any difference in how many months you can request service." },
+        { type: "paragraph", text: "Give each plan a column on a sheet of paper. Across the top, write the date and version of the agreement so that a later revision does not get mixed into the comparison." },
+        { type: "heading", text: "Give each priority its own row" },
+        { type: "list", text: "Put your most important equipment first. Name the type, location and number of units.\nRecord which parts qualify, any extra option needed and the maximum contribution.\nAdd the service fee, rules for repeat visits and any charges for work outside regular hours.\nInclude the provider\u2019s contractor selection process and what happens if nobody is available nearby.\nRecord cancellation terms, renewal timing and any notice deadline." },
+        { type: "paragraph", text: "Use a question mark for missing information. Entering a zero for an unknown charge can make an incomplete quote look cheaper." },
+        { type: "heading", text: "Test a real inconvenience" },
+        { type: "paragraph", text: "Imagine your built-in oven fails just before a holiday. Use each contract to trace how you would report it, who diagnoses it and what happens if the part is unavailable. Check whether a replacement would include fitting it into your cabinetry." },
+        { type: "paragraph", text: "Now consider a year with no service visits. Compare what you would pay in that case with what you could put aside for future repairs. The comparison should reflect how comfortable you are arranging service yourself." },
+        { type: "callout", text: "Circle the two unanswered questions most likely to change your decision. Request written answers with the relevant sections before selecting a plan." }
+      ]
+    },
+    {
+      slug: "waiting-periods",
+      title: "How home warranty waiting periods work",
+      description: "Distinguish enrollment, payment, effective dates and service eligibility. See why the date a problem first appears can matter.",
+      intro: "You enroll on a Monday, the first payment clears Tuesday and the confirmation arrives Wednesday. Which date tells you when you can request service? Some agreements have a waiting period, so you need the dates and definitions in the contract.",
+      category: "Basics",
+      tags: "start date, waiting period, enrollment, eligibility",
+      photo: "home",
+      related: ["common-exclusions", "first-time-buyers"],
+      blocks: [
+        { type: "heading", text: "Put four dates on one calendar" },
+        { type: "paragraph", text: "A waiting period is an interval before certain benefits become available. The event that starts it can vary. Write down the order date, the date the provider received payment, the first eligible date for service and the end of the term." },
+        { type: "paragraph", text: "Ask the provider to confirm the exact calendar dates in writing. Check whether the waiting period falls within the stated term and whether any optional coverage starts later. If you purchased through a home sale, find out whether the closing date controls the start." },
+        { type: "heading", text: "Consider a problem that starts early" },
+        { type: "paragraph", text: "Imagine your refrigerator begins losing temperature while you are waiting. You manage to move your food to safe storage and a technician becomes available the following week, after the first service date. The timing of the visit alone may tell you very little about eligibility." },
+        { type: "paragraph", text: "The agreement may look at when a malfunction began, when it was detectable and what you knew about it. Preserve the first symptoms and dates, report them accurately and seek prompt help. Delaying a call until the waiting period ends could leave the original problem excluded and allow more damage." },
+        { type: "heading", text: "Check changes and renewals" },
+        { type: "list", text: "If closing moves, who updates the provider and issues a corrected confirmation?\nIf you add another appliance later, when do its benefits begin?\nDoes uninterrupted renewal have different rules from starting again after a gap?\nWhat is the reporting deadline for a problem discovered just before expiration?" },
+        { type: "callout", text: "Make a short plan for the gap. Keep repair contacts, manufacturer warranty information and emergency funds accessible. When the final confirmation arrives, compare it with your calendar and resolve any conflicting dates promptly." }
+      ]
+    },
+    {
+      slug: "request-warranty-service",
+      title: "How to request home warranty service",
+      description: "Prepare a useful breakdown report, ask about authorization and fees and keep clear records from the first call through the repair.",
+      intro: "The washing machine stopped partway through a load. You have a model number, an error message and a phone full of pictures. A concise report will help the service team decide who to send and what information the technician needs.",
+      category: "Repairs",
+      tags: "service request, diagnosis, authorization, follow-up",
+      photo: "support",
+      related: ["service-call-fees", "electrical-problems"],
+      blocks: [
+        { type: "heading", text: "Start with safety and the correct contact" },
+        { type: "paragraph", text: "For a fire, suspected gas leak or immediate danger, get to safety and call 911. Never wait for a warranty response to handle an emergency. Once the situation is safe, use the service instructions in your active agreement to reach the company responsible for your plan." },
+        { type: "paragraph", text: "Check the reporting deadline and whether there is a separate procedure for urgent problems. If you need an outside contractor, ask what permission and documentation you need before work starts whenever circumstances allow." },
+        { type: "heading", text: "Give the provider a clear report" },
+        { type: "list", text: "Confirm the property address, contract number and best way to reach you.\nName the equipment, its location and any model information you can safely obtain.\nDescribe what happened, the date it began and any message displayed.\nNote recent work, prior requests for the same problem and any access restrictions." },
+        { type: "paragraph", text: "For example, tell the provider that the washer filled and stopped before the spin cycle on Saturday morning. Include the exact error code if available. Leave the cause open for the technician to investigate." },
+        { type: "heading", text: "Confirm the arrangement before you hang up" },
+        { type: "paragraph", text: "Ask for a reference number, the applicable fee, the name of the assigned company and the expected next contact. Check who to call if the appointment is missed or the problem gets worse." },
+        { type: "paragraph", text: "At the visit, request an itemized explanation of the diagnosis and any work requiring separate approval. Confirm which costs remain yours before agreeing to nonurgent extras. If a part is on order, ask who will schedule installation." },
+        { type: "callout", text: "Save the invoice with the completion date, parts installed and follow-up instructions. If the problem returns, refer to the first request and ask about the deadline for reporting a recurring issue." }
+      ]
+    },
+    {
+      slug: "read-a-contract",
+      title: "How to read a home warranty contract",
+      description: "Review the agreement page by page with a sample dishwasher repair. Find definitions, limits, service rules, renewal dates and cancellation terms.",
+      intro: "A long service agreement is easier to read with one question in mind. If the dishwasher stops draining next month, what would you actually do? Trace the answer through the document and mark the sections you would need on a busy evening.",
+      category: "Basics",
+      tags: "contract language, terms, exclusions, cancellation, renewal",
+      photo: "homeowners",
+      related: ["questions-before-buying", "coverage-limits"],
+      blocks: [
+        { type: "heading", text: "Check that you have the right version" },
+        { type: "paragraph", text: "Start with the schedule or confirmation page. Match the property address, plan name, selected options, fees and dates to your written quote. Look for state-specific pages and amendments that change the main text. Ask for any referenced documents that are missing." },
+        { type: "paragraph", text: "Make sure you know which company is responsible for performing the agreement and which handles service calls. The company selling a plan may give you a different contact for repairs." },
+        { type: "heading", text: "Read the definitions with the equipment list" },
+        { type: "paragraph", text: "Find dishwasher in the contents or use the document search. Note whether the contract lists eligible components individually or describes a broad category followed by exceptions. Look up defined terms such as breakdown, normal wear and pre-existing condition." },
+        { type: "paragraph", text: "Return to the example. A failed drain pump, a filter that needs cleaning and a blockage in a household drain could all leave standing water in the tub. Follow the appliance, maintenance and plumbing sections to see how each cause might be handled." },
+        { type: "heading", text: "Mark what happens after diagnosis" },
+        { type: "list", text: "Find who selects the contractor and gives approval for the repair.\nCheck how service fees, payment limits and extra labor are calculated.\nRead the rules for a replacement or payment when repair is impractical.\nLocate the review process and deadlines if you disagree with a decision." },
+        { type: "heading", text: "Read the last pages now" },
+        { type: "paragraph", text: "Look for automatic renewal, notice requirements, cancellation methods, possible fees and how a refund would be calculated. Copy important deadlines into your calendar and set reminders early enough to respond." },
+        { type: "callout", text: "Write the relevant page numbers next to your dishwasher example. If two sections appear to conflict, ask the provider to explain in writing which provision applies to your address and plan." }
+      ]
+    },
+    {
+      slug: "plumbing-problems",
+      title: "Common plumbing problems in American homes",
+      description: "Identify clues to a running toilet, slow drain or hidden leak. Learn when to seek urgent help and what to record for a service request.",
+      intro: "A higher water bill, a toilet that refills late at night and a damp spot under a sink are easy to notice at different times. Keeping a short record can help a plumber decide whether the clues belong together.",
+      category: "Repairs",
+      tags: "plumbing, leaks, drains, toilets, water use",
+      photo: "plumbing",
+      related: ["water-heater-repairs", "warranty-vs-insurance"],
+      blocks: [
+        { type: "heading", text: "Act quickly on water or sewage" },
+        { type: "paragraph", text: "If water is spreading, get urgent plumbing help. Stay out of standing water near electrical equipment. If sewage comes up through a drain, stop using water and flushing toilets, keep people and pets away and contact your local wastewater utility or an appropriate emergency professional." },
+        { type: "paragraph", text: "Protecting people comes first. Once it is safe, notify the relevant service provider and insurer promptly. Record when you noticed the problem and photograph damage only from a safe location." },
+        { type: "heading", text: "Look for leaks you might miss" },
+        { type: "paragraph", text: "A worn toilet flapper can let water escape from the tank into the bowl. For a standard tank toilet, EPA WaterSense suggests adding a few drops of food coloring to the tank. Wait ten minutes without flushing. Color appearing in the bowl indicates a leak. Flush immediately after checking to prevent stains." },
+        { type: "paragraph", text: "For unexplained increases in usage, compare two readings from a safely accessible meter two hours apart while no one uses water. Remember automatic irrigation and ice makers. If the meter changes with all water use paused, ask your utility or plumber to investigate." },
+        { type: "heading", text: "Describe the location and timing" },
+        { type: "list", text: "Does the sink drain slowly every time or only while another fixture is running?\nIs the moisture visible at a connection, underneath the cabinet or on a ceiling below?\nIs a single drain affected, or have several fixtures changed at once?" },
+        { type: "paragraph", text: "Report what you already observed without recreating a leak. Include any earlier repair dates and the location of nearby shared lines if known." },
+        { type: "callout", text: "Ask the provider to separate the plumbing repair from the cost of reaching the pipe and restoring the area afterward. Check any restrictions on exterior lines, drain clearing and damage to cabinets or flooring." }
+      ]
+    },
+    {
+      slug: "electrical-problems",
+      title: "Common electrical problems and warning signs at home",
+      description: "Recognize warning signs such as flickering lights and repeated breaker trips, know when to get help and prepare a useful report for an electrician.",
+      intro: "Lights dim when the microwave runs. An outlet has a dark mark around it. A breaker trips again. Each of these observations can help an electrician, and none requires you to open the panel or reproduce the problem.",
+      category: "Repairs",
+      tags: "electrical, breakers, wiring, outlets, home safety",
+      photo: "electrical",
+      related: ["request-warranty-service", "seasonal-maintenance"],
+      blocks: [
+        { type: "heading", text: "Recognize when to get out" },
+        { type: "callout", text: "If you see smoke or flames, suspect an electrical fire or face immediate danger, leave the home, stay outside and call 911 from a safe location. Keep away from standing water near electrical devices and never touch exposed wiring." },
+        { type: "paragraph", text: "A buzzing receptacle, a discolored wall plate, recurring flicker or a breaker that trips repeatedly deserves prompt attention. Stop using the affected equipment and contact a qualified electrician. Avoid touching a suspect outlet to see if it feels warm. Leave any damaged cord or device alone." },
+        { type: "heading", text: "Give the electrician a timeline" },
+        { type: "paragraph", text: "Think about what was happening when you first noticed the problem. A brief list can help distinguish a pattern involving one appliance from a wider issue. Use what you remember without turning equipment back on to investigate." },
+        { type: "list", text: "Which rooms, outlets or lights seemed affected?\nDid several devices lose power at the same time?\nHad any new appliance, renovation or electrical work preceded the change?\nDid your utility report a wider outage at the time?" },
+        { type: "paragraph", text: "Never bypass a protective device or repeatedly reset a breaker. Avoid using an extension cord to run a major appliance from another room. A professional can determine whether the issue involves the appliance, wiring, circuit capacity or another cause." },
+        { type: "heading", text: "Separate the repair from an upgrade" },
+        { type: "paragraph", text: "Once urgent safety needs are handled, contact the warranty provider using the agreement\u2019s instructions. Tell the provider about any emergency work and keep the electrician\u2019s report. Ask how authorization and review apply under those circumstances." },
+        { type: "paragraph", text: "A failed outlet, a problem inside the microwave and a proposed new circuit can fall under different terms. Request an itemized explanation of what restores function and what changes the electrical capacity of the house. Keep the completed work record with your home documents." }
+      ]
+    },
+    {
+      slug: "seasonal-maintenance",
+      title: "Seasonal home maintenance tips for homeowners",
+      description: "Plan HVAC service, check for water waste and keep laundry and safety routines on track with a practical four-season calendar.",
+      intro: "Use the first warm afternoon or the first cool night as a cue to look after the systems you will rely on next. Shift this calendar to match your local weather, the equipment you own and its manufacturer\u2019s instructions.",
+      category: "Maintenance",
+      tags: "seasonal checklist, HVAC, filters, leaks, dryer safety",
+      photo: "laundry-room",
+      related: ["ac-stops-working", "plumbing-problems"],
+      blocks: [
+        { type: "heading", text: "Spring brings cooling back into use" },
+        { type: "paragraph", text: "Book a professional cooling check before the first sustained heat. Ask the technician to review airflow, controls and drainage. Have them show you which filter fits and how to inspect it safely. Set a monthly reminder to check it and follow your equipment instructions for cleaning or replacement." },
+        { type: "paragraph", text: "As outdoor watering resumes, look for drips at hose connections and water pooling around irrigation heads. Record the location of anything unusual so it is easy to find again." },
+        { type: "heading", text: "Summer makes water use easier to see" },
+        { type: "paragraph", text: "Compare recent water bills with the same season last year. Allow for extra visitors and irrigation. Check toilet tanks for silent leaks and look under sinks for dampness when the area is safe. Ask your utility whether it can alert you to unusual water use." },
+        { type: "heading", text: "Fall is a good time to prepare for colder nights" },
+        { type: "paragraph", text: "Arrange heating service before cold weather arrives. Ask a qualified professional about any changes in noise, airflow or room temperatures since last season. In areas that freeze, plan to have outdoor irrigation equipment prepared for winter before the first hard freeze." },
+        { type: "heading", text: "Winter is a chance to review indoor routines" },
+        { type: "list", text: "Test smoke alarms monthly throughout the year, following the manufacturer\u2019s instructions.\nClean the dryer lint filter before and after each load. Arrange professional attention if drying takes longer or the vent needs cleaning.\nReview water heater maintenance instructions and schedule professional service for your model as needed." },
+        { type: "heading", text: "Keep a record you can use" },
+        { type: "paragraph", text: "Take a photo of each service receipt and name it with the date and equipment. Record who performed the work, what changed and when the next check is due. Routine care can be a separate expense even if you have a home warranty." }
+      ]
+    },
+    {
+      slug: "questions-before-buying",
+      title: "Questions to ask before buying a home warranty",
+      description: "Take these questions to a provider to confirm eligibility, repair rules, costs, exclusions and renewal terms before deciding whether to buy.",
+      intro: "A good conversation with a provider should leave you able to explain the agreement to someone else in your household. Bring your equipment list, one example of a repair you worry about and a place to write down page numbers.",
+      category: "Buying & selling",
+      tags: "shopping, quotes, plan questions, eligibility, renewal",
+      photo: "living",
+      related: ["compare-home-warranties", "read-a-contract"],
+      blocks: [
+        { type: "heading", text: "Does the plan fit my home?" },
+        { type: "list", text: "Which agreement applies to my address and property type? Can I review it before paying?\nWho is responsible for providing service, and how can I verify that company with the appropriate state agency?\nWhich units qualify if I have a detached garage, a second refrigerator or shared heating equipment?\nWhen can I first request service? How do inspection findings and earlier repairs affect eligibility?" },
+        { type: "heading", text: "What would I pay in a difficult year?" },
+        { type: "paragraph", text: "Ask for the total price over the term, including options and any charges associated with a payment schedule. Ask what you would owe if the first visit reveals an excluded problem. Check how the provider counts repeat visits, unrelated problems and multiple trades." },
+        { type: "paragraph", text: "Try a specific example. Suppose the refrigerator\u2019s cooling system fails and a replacement is proposed. Ask how the payment limit works, which features the replacement must have and who pays to deliver it and remove the old unit." },
+        { type: "heading", text: "What happens when I need help?" },
+        { type: "list", text: "How do I report an urgent problem outside normal office hours?\nWho finds a contractor, and what if no one nearby can come promptly?\nWhat permission do I need to arrange my own repair?\nHow can I get the diagnosis and request a review of a decision?" },
+        { type: "heading", text: "How will the agreement end?" },
+        { type: "paragraph", text: "Find out whether renewal is automatic, how you will learn about price changes and what notice is required to cancel. If you might move, ask whether the remaining term can transfer to a buyer." },
+        { type: "callout", text: "Ask for written confirmation of any answer that affects your decision. Compare the full agreement with your existing manufacturer warranties and the option of setting aside your own repair fund. Leave unresolved questions visible until you have the details." }
+      ]
+    }
+  ];
+
+  // src/guides.mjs
+  var heading = (text) => ({ type: "heading", text });
+  var paragraph = (text) => ({ type: "paragraph", text });
+  var list = (...lines) => ({ type: "list", text: lines.join("\n") });
+  var callout = (text) => ({ type: "callout", text });
+  var faq = (title, text) => ({ type: "faq", title, text });
+  var guides = [
+    {
+      slug: "air-conditioning",
+      title: "Air conditioning",
+      category: "Systems",
+      photo: "ac",
+      description: "Compare AC coverage for compressors, fans and refrigerant. Learn what to record when your air conditioner runs but the house stays warm.",
+      intro: "An air conditioner moves heat outdoors and removes moisture from the air. If air still comes through the vents, the blower may be doing its job even when the cooling system needs attention.",
+      related: ["ductwork", "heating"],
+      blocks: [
+        heading("When the thermostat never reaches its setting"),
+        paragraph("A central system relies on an indoor coil, an outdoor unit and a circuit of refrigerant between them. Restricted airflow, a fan that stops turning or a refrigerant leak can all leave rooms warm. A technician can check airflow and the refrigerant circuit before recommending parts."),
+        heading("Look past the AC listing"),
+        list(
+          "Match your equipment to the agreement. A fixed mini-split may qualify under terms that exclude a portable or window unit.",
+          "Look for the compressor, fan motors and coils among the eligible parts. Check for a separate allowance for refrigerant and exclusions for the lines that carry it.",
+          "If only one unit fails, ask who pays for changes needed to make the indoor and outdoor equipment work together."
+        ),
+        heading("Preparing for a cooling visit"),
+        paragraph("Record the thermostat setting, actual room temperature and which rooms feel warm. Tell the provider how many units you have and which one serves that area. Ask about the service fee and authorization before booking a contractor."),
+        callout("Keep a record of filter changes and seasonal HVAC visits. Follow the filter instructions for your system and leave refrigerant testing to a qualified technician."),
+        heading("Common questions"),
+        faq("Does a warm upstairs mean the AC needs replacing?", "One uncomfortable floor may point to air distribution or a separate zone. Tell the technician if other floors are cooling normally."),
+        faq("Can I request a seasonal tune-up?", "Look for a maintenance benefit in writing. A breakdown agreement may exclude routine cleaning and filter changes.")
+      ]
+    },
+    {
+      slug: "heating",
+      title: "Heating systems",
+      category: "Systems",
+      photo: "hvac",
+      description: "Find the heating equipment named in a home warranty, from a furnace to a heat pump or boiler. Know what to mention when the heat cuts out.",
+      intro: "Furnaces send warm air through ducts. Boilers deliver heat through water or steam, while a heat pump can move heat into the house and reverse direction for cooling. Start with the type you have.",
+      related: ["air-conditioning", "ductwork"],
+      blocks: [
+        heading("What happens when the heat starts?"),
+        paragraph("A furnace might run its blower without producing heat, or it might shut down soon after starting. A technician can check the ignition system, controls and airflow. With a boiler, a cold room may lead the technician to check how hot water circulates to that part of the house."),
+        callout("If you smell gas, leave without operating switches or using a phone indoors. If a carbon monoxide alarm sounds, get everyone outside immediately. In either emergency, call 911 from a safe location and wait for clearance to return."),
+        heading("Find the right equipment entry"),
+        list(
+          "For forced air, check whether the agreement includes the blower motor, igniter and controls.",
+          "For a boiler, ask about the circulating pump and any separate limit for hot water or steam heat.",
+          "Read the exclusions for chimneys, vent pipes and fuel storage tanks. These can fall outside a heating repair."
+        ),
+        heading("Service and seasonal care"),
+        paragraph("Give the provider your fuel type, the affected rooms and any visible thermostat message. Ask who can authorize a visit. Have heating equipment professionally inspected before the heating season and follow the manufacturer\u2019s filter schedule where applicable."),
+        heading("Common questions"),
+        faq("My heat pump still cools. Which section applies?", "Report which mode failed. Ask how the contract handles shared components and parts used only for one mode."),
+        faq("Does a working furnace qualify for an efficiency upgrade?", "An agreement for mechanical failures may leave efficiency upgrades to the homeowner. Ask about any equipment changes required for an approved repair.")
+      ]
+    },
+    {
+      slug: "plumbing",
+      title: "Plumbing",
+      category: "Systems",
+      photo: "plumbing",
+      description: "See how a home warranty may treat pipe leaks, drain stoppages and wall access. Prepare helpful details for a plumbing service request.",
+      intro: "Supply lines carry fresh water to your fixtures. Drain lines carry used water away. Knowing when a puddle appears helps a plumber distinguish a supply leak from a problem on the drain side.",
+      related: ["water-heaters", "garbage-disposals"],
+      blocks: [
+        heading("Where and when did you see water?"),
+        paragraph("A damp cabinet after the sink drains tells a different story from a steady drip while the faucet is off. A slow bathroom sink may involve a single drain, while several fixtures backing up together can point to a shared line. Avoid running more water to recreate a leak."),
+        heading("Separate the repair into three questions"),
+        list(
+          "What failed? Look for interior water lines, drainpipes and valves. A sink basin or worn caulk may be excluded even when a leaking pipe qualifies.",
+          "Can the plumber reach it? Check the terms for opening a wall, working through a slab and restoring finished surfaces.",
+          "What caused the blockage? Some agreements require an accessible cleanout and exclude root intrusion or foreign objects."
+        ),
+        heading("Give the plumber a useful starting point"),
+        paragraph("Describe the affected fixtures and any visible damage. Tell the provider if water is still escaping and ask about urgent service procedures. Keep photos if safe to take and check which work needs approval before repairs begin."),
+        callout("Periodically check under sinks and around toilets for new moisture. A running toilet or persistent drip is worth investigating before it becomes a larger water bill."),
+        heading("Common questions"),
+        faq("Will a pipe repair include a damaged vanity?", "Cabinet damage is a separate expense. Review the provisions for resulting damage and ask for an itemized estimate."),
+        faq("Does coverage extend to the sidewalk?", "Look for the boundary in the plumbing section. Exterior water and sewer lines may require a separate option.")
+      ]
+    },
+    {
+      slug: "electrical",
+      title: "Electrical systems",
+      category: "Systems",
+      photo: "electrical",
+      description: "Learn what to ask about wiring, outlets, breakers and panel repairs. Recognize the difference between a component failure and a capacity upgrade.",
+      intro: "The electrical panel distributes power to individual circuits. A breaker can interrupt power to protect a circuit, so a trip alone does not establish that the breaker failed.",
+      related: ["ceiling-fans", "garage-door-openers"],
+      blocks: [
+        heading("A room loses power"),
+        paragraph("A group of dead outlets, a flickering fixture and a single appliance that will not turn on give an electrician different clues. Note which lights and outlets were affected and whether a high-demand appliance was running when the problem began."),
+        callout("Stop using a hot, discolored or buzzing outlet. Leave repeated trips and panel work to a qualified electrician. Never remove the panel cover to take a photo for a service request."),
+        heading("Repair, overload or upgrade?"),
+        list(
+          "An agreement may include a failed breaker, an outlet, a wall switch or permanent wiring inside the home.",
+          "An overloaded circuit can trip while every component is working. Check how the agreement handles overloads and capacity changes.",
+          "Look for separate provisions on generator wiring, solar equipment, permits and work required to meet electrical codes."
+        ),
+        heading("Getting the right service"),
+        paragraph("Tell your provider if the issue affects a single appliance, several rooms or an outside structure. Ask which trade to request and whether a second service fee applies if the first technician refers you elsewhere."),
+        paragraph("During ordinary use, watch for plugs that fit loosely and outlet covers that show heat damage. Ask an electrician to evaluate recurring warning signs promptly."),
+        heading("Common questions"),
+        faq("Would a new EV charger count as a panel repair?", "Adding charging capacity is an installation project. Ask for its cost separately if an electrician also identifies a failed panel component."),
+        faq("What if the wiring runs through concrete?", "Look for access and restoration limits. Ask how much of the wall opening and finish work the provider would authorize.")
+      ]
+    },
+    {
+      slug: "water-heaters",
+      title: "Water heaters",
+      category: "Systems",
+      photo: "water-heater",
+      description: "Understand water heater repair questions for tank and tankless units, including heating elements, leaks, equipment size and replacement costs.",
+      intro: "A storage water heater keeps a supply of hot water ready. A tankless unit heats water as it flows. The difference matters when you are describing a cold shower or comparing contract language.",
+      related: ["plumbing", "heating"],
+      blocks: [
+        heading("Running out of hot water"),
+        paragraph("A tank that used to handle morning showers may now run cold halfway through the first one. An electric heating element or thermostat could be involved. If demand recently increased, the unit\u2019s capacity may also explain the change. Water on the floor calls for a separate check of the tank and its connections."),
+        heading("Read the equipment description closely"),
+        list(
+          "Confirm the type, fuel source and capacity. Some agreements set a maximum tank size or specify which tankless models qualify.",
+          "Check for the tank, heating elements, controls and circulating pump. Ask whether an expansion tank appears in the same section.",
+          "Look for exclusions for venting, flues and secondary storage tanks. Ask about permits and installation changes if replacement becomes necessary."
+        ),
+        heading("Requesting a diagnosis"),
+        paragraph("Tell your provider whether every tap is affected, when hot water runs out and whether there is a visible leak. Share any displayed error code. Ask how to handle an active leak promptly and who must approve work."),
+        callout("Use the maintenance schedule for your exact heater. Ask a professional about sediment control for a storage tank or scale removal for a tankless unit. Keep the service record."),
+        heading("Common questions"),
+        faq("Only the shower is cold. Is the heater failing?", "Hot water elsewhere is a useful clue. Ask whether the plumber should inspect the shower valve before evaluating the heater."),
+        faq("What if my heater also warms the house?", "Check the space-heating section as well. A combined system can have a different limit from a unit supplying only household hot water.")
+      ]
+    },
+    {
+      slug: "refrigerators",
+      title: "Refrigerators",
+      category: "Kitchen",
+      photo: "fridge",
+      description: "Check home warranty terms for refrigerator cooling parts, ice makers and extra units. Learn what to record when food is no longer staying cold.",
+      intro: "Your refrigerator removes heat from the food compartments and releases it into the room. The light and display can still work while a cooling or airflow problem allows the temperature to rise.",
+      related: ["dishwashers", "electrical"],
+      blocks: [
+        heading("Which compartment is warming up?"),
+        paragraph("If the freezer stays cold while the refrigerator warms up, airflow between compartments may be restricted. If both compartments are warming, a technician may check the compressor and controls. An appliance thermometer gives you a more useful reading than the dial setting alone."),
+        callout("The FDA recommends keeping the refrigerator at 40\xB0F or below and the freezer at 0\xB0F. Protect perishable food promptly. If you cannot tell how long perishables have been above 40\xB0F, discard them."),
+        heading("Check the appliance and its extras"),
+        list(
+          "Look for cooling components such as the compressor, fan motors and temperature controls.",
+          "Confirm how the agreement treats an integrated ice maker and water dispenser. Replacement water filters may count as maintenance.",
+          "A garage refrigerator, standalone freezer or wine cooler may need its own listing or optional coverage."
+        ),
+        heading("While arranging service"),
+        paragraph("Report both compartment temperatures, when they changed and any error message. Mention whether the appliance is built into cabinetry. Ask the provider to confirm service authorization before arranging a visit."),
+        paragraph("Keep interior vents clear when putting away groceries. Check door seals for debris and follow the model\u2019s instructions for cleaning accessible coils."),
+        heading("Common questions"),
+        faq("Does a cooling repair include spoiled groceries?", "Look for food loss in the provisions for secondary expenses. Some agreements exclude spoiled food even when the cooling repair qualifies."),
+        faq("What if only the ice maker stopped?", "Describe whether the dispenser still supplies water. Ask where the agreement draws the line between the appliance and the household supply line.")
+      ]
+    },
+    {
+      slug: "ovens-ranges",
+      title: "Ovens & ranges",
+      category: "Kitchen",
+      photo: "kitchen",
+      description: "Review oven and range coverage for heating elements, igniters and sensors. Learn what to ask about a cooktop, wall oven or separate warming drawer.",
+      intro: "A range combines a cooktop and an oven. In a kitchen with a wall oven and a separate cooktop, those same cooking functions may belong to two different appliances on your agreement.",
+      related: ["microwaves", "electrical"],
+      blocks: [
+        heading("Which cooking function failed?"),
+        paragraph("A working broiler and a cold bake cycle give a technician a useful starting point. In an electric oven, the bake element may need testing. In a gas oven, ignition can be a concern. An oven that heats but cooks unevenly may need its temperature sensor or controls checked."),
+        callout("If you smell gas, leave immediately. Avoid switches, flames and phone use inside. Call 911 from a safe location and follow emergency instructions before arranging appliance service."),
+        heading("Review the appliance list"),
+        list(
+          "Look for the installed oven, range and cooktop. Check the entries for elements, ignition parts and temperature controls.",
+          "Check whether a separate warming drawer has its own listing. Some contracts exclude drawers installed outside the oven or range.",
+          "Ask how the provider distinguishes a functional failure from a cosmetic scratch or accidental damage to the cooking surface."
+        ),
+        heading("Preparing for a repair visit"),
+        paragraph("Share the fuel type, model and the mode that failed. For double ovens, identify the upper or lower chamber. Ask about approval for removing a built-in appliance and any cabinet changes needed for replacement."),
+        paragraph("After surfaces cool, follow the manual\u2019s instructions for spill cleanup. Check which products are appropriate for the cooktop finish and oven lining."),
+        heading("Common questions"),
+        faq("The oven clock works. Why is the oven cold?", "The display and heating parts have different jobs. Tell the technician whether the oven starts preheating or shows a fault code."),
+        faq("Do I need two requests for a separate cooktop and oven?", "Identify each model and symptom to your provider. Confirm the number of requests and service fees before scheduling.")
+      ]
+    },
+    {
+      slug: "dishwashers",
+      title: "Dishwashers",
+      category: "Kitchen",
+      photo: "kitchen",
+      description: "Understand dishwasher coverage for drain pumps, controls and wash components. See why a slow kitchen sink matters when a dishwasher stops draining.",
+      intro: "A dishwasher circulates water through spray arms to wash dishes, then pumps the used water out. A problem at the sink connection can leave water in the tub even if the dishwasher itself still works.",
+      related: ["garbage-disposals", "plumbing"],
+      blocks: [
+        heading("Water left after a cycle"),
+        paragraph("A small amount of water in the filter area can be normal on some models. Water across the tub floor after a completed cycle deserves attention. Possible causes include a blocked filter, a restricted drain hose, a jammed drain pump or an obstruction where the hose meets the disposal."),
+        heading("Where the repair may fall"),
+        list(
+          "For an installed dishwasher, check the appliance terms for the drain pump, wash motor and electronic controls.",
+          "A blocked household drain may fall under plumbing terms. Find out whether a separate service request would be needed.",
+          "Routine filter cleaning or clearing debris may be excluded. If the machine is portable, confirm that it meets the installation requirements."
+        ),
+        heading("What to tell the provider"),
+        paragraph("Describe how much water remains, whether the cycle completed and whether the sink also drains slowly. Mention any recent disposal replacement. Ask which technician to arrange before authorizing work."),
+        callout("Check your manual for the filter type. Clean a user-removable filter as directed and load dishes so the spray arms can turn freely."),
+        heading("Common questions"),
+        faq("Should I run another cycle if water leaked onto the floor?", "Stop using the dishwasher and report the leak. Describe when water escaped during the previous cycle without trying to reproduce it."),
+        faq("My dishwasher drains, but the dishes still come out dirty. What should I report?", "Mention the cycle used, whether both racks are affected and any change in spray sounds. These details help separate loading or cleaning issues from a circulation problem.")
+      ]
+    },
+    {
+      slug: "microwaves",
+      title: "Built-in microwaves",
+      category: "Kitchen",
+      photo: "kitchen",
+      description: "See how microwave installation type affects home warranty questions. Check heating parts, door safety, service access and combination oven terms.",
+      intro: "A microwave uses a component called a magnetron to produce the energy that heats food. The light, fan and turntable can appear to work normally even when a meal comes out cold.",
+      related: ["ovens-ranges", "electrical"],
+      blocks: [
+        heading("When a microwave runs without heating"),
+        paragraph("The selected power level and operating mode affect how the oven heats. A technician can review the controls, door safety switches and heating components. A recent installation or a display message may also offer clues."),
+        callout("Stop using a microwave with a damaged latch, hinge, door or seal. Contact the manufacturer or a qualified technician. Never remove the outer cover. High-voltage parts can be dangerous even after the oven is unplugged."),
+        heading("What counts as built-in?"),
+        list(
+          "Give the provider the model and installation type. An over-the-range microwave, a drawer model and a countertop unit placed on a shelf can have different eligibility.",
+          "Look for the magnetron, turntable motor and controls in the component terms. Check exclusions for accidental damage.",
+          "If the microwave includes a range hood, ask whether exhaust functions fall under a separate fan provision."
+        ),
+        heading("Service access and care"),
+        paragraph("Report which functions stopped working and any code you saw. Mention trim around the unit and ask if removal and reinstallation need advance approval. For routine care, wipe food residue from the interior and door edges as the manual directs."),
+        heading("Common questions"),
+        faq("Will a countertop microwave qualify with a trim kit?", "Show the provider the installation guide and model number. A trim kit alone may not meet the agreement\u2019s definition of a built-in appliance."),
+        faq("What if the microwave shares controls with a wall oven?", "Identify the combination model and the affected cooking mode. Ask which appliance limit applies to shared controls and whether both sections need inspection.")
+      ]
+    },
+    {
+      slug: "clothes-washers",
+      title: "Clothes washers",
+      category: "Laundry",
+      photo: "laundry",
+      description: "Compare washer terms for motors, drain pumps and accessories. Learn what a wet load, standing water or a stalled spin cycle can tell a technician.",
+      intro: "A washer fills, moves the load through water, drains and spins moisture out of the fabric. Two loads of soaking wet towels can point to different problems depending on how much water remains in the tub.",
+      related: ["clothes-dryers", "plumbing"],
+      blocks: [
+        heading("Did the tub empty?"),
+        paragraph("A drum full of water may point to a restricted drain hose, a clogged pump filter or a pump problem. An empty drum with heavy, wet laundry could reflect a low spin setting or an unbalanced load. A technician can check the drive system if the drum repeatedly fails to spin."),
+        heading("Check the machine and the connections"),
+        list(
+          "Look for the drive motor, drain pump and electronic controls in the washer terms.",
+          "Ask where the appliance coverage ends and household plumbing begins. A backed-up laundry drain can require a plumber.",
+          "Check for exclusions for maintenance, accessory storage pedestals and drawers. Ask who handles access to a stacked unit."
+        ),
+        heading("Before a technician arrives"),
+        paragraph("Tell the provider whether the washer is front-loading or top-loading, the stage where it stopped and any error code. Mention a locked door or water in the drum. Ask how to prepare for access and leave any heavy lifting to the service team."),
+        callout("Follow load-size guidance and use the detergent type your machine requires. Check the manual before cleaning a drain filter, since access varies by model."),
+        heading("Common questions"),
+        faq("The problem only happens with a bulky blanket. What should I check?", "Compare the item with the washer\u2019s capacity and cycle guidance. A bulky item may prevent the load from balancing during spin."),
+        faq("Would a washer repair cover damaged flooring?", "Ask about resulting damage separately. Keep a record of the leak and ask which costs the appliance repair authorization includes.")
+      ]
+    },
+    {
+      slug: "clothes-dryers",
+      title: "Clothes dryers",
+      category: "Laundry",
+      photo: "laundry-room",
+      description: "Review clothes dryer coverage for heating and tumbling problems. Understand why vent cleaning and machine repairs can fall under different terms.",
+      intro: "A vented dryer tumbles laundry through warm air and sends damp air outdoors. A ventless model collects or drains condensed moisture. The drying method helps narrow down why a load stayed damp.",
+      related: ["clothes-washers", "electrical"],
+      blocks: [
+        heading("A full cycle leaves clothes damp"),
+        paragraph("If the drum turns without heat, a technician may inspect an electric heating element, a gas ignition component or a temperature control. If clothes feel warm and wet, restricted airflow may be a concern. Laundry that was unusually wet coming out of the washer can also take longer to dry."),
+        callout("A blocked lint path is a fire hazard. Clean the lint filter before and after each load. Stop using a dryer that overheats or smells scorched and arrange a professional assessment."),
+        heading("Compare the dryer with its vent"),
+        list(
+          "Confirm the dryer type and look for the drum motor, belt and heating components in the appliance section.",
+          "Read the provisions for exhaust ducts and vent cleaning. An agreement can exclude the vent even if it includes the dryer.",
+          "Look for separate exclusions for accessory stands and storage drawers."
+        ),
+        heading("Requesting service"),
+        paragraph("Give the provider the fuel source, drying method and cycle setting. Note when drying times changed and when the vent was last professionally cleaned. Ask if a vent inspection and an appliance diagnosis require different appointments."),
+        heading("Common questions"),
+        faq("Should I describe a heat-pump dryer differently?", "Yes. Mention that it uses a heat pump and report any filter or water-container messages. Confirm that your specific dryer type qualifies."),
+        faq("Will a replacement match my washer?", "Ask how the agreement defines comparable features. Confirm the finish, dimensions, stacking compatibility and installation costs before accepting a replacement.")
+      ]
+    },
+    {
+      slug: "garage-door-openers",
+      title: "Garage door openers",
+      category: "Extras",
+      photo: "garage",
+      description: "Compare garage door opener coverage with terms for springs, tracks and door panels. Learn what to report when a door reverses or stops moving.",
+      intro: "The electric opener moves the door while springs counterbalance its weight. The motor, the door itself and the hardware that guides it may each have different treatment in a service contract.",
+      related: ["electrical", "ceiling-fans"],
+      blocks: [
+        heading("When the door stops or reverses"),
+        paragraph("A door that starts down and immediately reverses may have an obstruction in the path of its safety sensors. If the motor runs but the door stays still, the technician may need to inspect the drive and door hardware. A problem limited to one remote is another useful clue."),
+        callout("Keep people clear of a malfunctioning door. Never bypass the safety sensors or adjust springs or cables yourself. Leave tensioned hardware to a trained garage door technician."),
+        heading("Read the opener provision"),
+        list(
+          "Look for the electric motor, drive mechanism and opener controls. Ask about safety sensors and wireless accessories.",
+          "Check the wording for extension and torsion springs. Some agreements specifically include them.",
+          "The door panels, rollers, guides and tracks can be excluded even when the opener qualifies."
+        ),
+        heading("Preparing for service"),
+        paragraph("Tell the provider whether the problem appeared with the wall control, a remote or both. Mention any blinking lights, a crooked door or an inaccessible vehicle. Ask about authorization and the cost of inspecting hardware outside the opener."),
+        paragraph("Follow the manufacturer\u2019s schedule for testing the reversing mechanism on a working door. Stop using the opener and arrange service if a safety test fails."),
+        heading("Common questions"),
+        faq("Does an opener listing include a detached garage?", "Check the agreement\u2019s property definition and the number of eligible garages. Identify the garage location when you request help."),
+        faq("We have two garage doors. Which details matter?", "Identify the affected bay and opener model. If multiple doors failed together, mention that to the provider before scheduling separate visits.")
+      ]
+    },
+    {
+      slug: "ceiling-fans",
+      title: "Ceiling fans",
+      category: "Extras",
+      photo: "electrical",
+      description: "Check the terms for a ceiling fan motor, controls and light kit. Learn what symptoms to describe when the blades stop or the fan starts wobbling.",
+      intro: "A ceiling fan circulates air around a room. Its motor, speed controls and light kit do different jobs, so a working light can leave you with a fan that still will not spin.",
+      related: ["electrical", "air-conditioning"],
+      blocks: [
+        heading("What changed in the room?"),
+        paragraph("A hum without movement can point to a control or motor problem. A new wobble can involve blade balance, loose hardware or the mounting point. If the fan and other lights in the room lose power together, an electrician may need to check the circuit."),
+        heading("Check where the fan appears"),
+        list(
+          "Look under ceiling fans or electrical equipment for a fixed fan motor and speed controls. Ask whether a receiver or handheld remote is included.",
+          "Check the treatment of an integrated light kit and replaceable bulbs. Burned-out bulbs may count as routine upkeep.",
+          "Check location requirements for outdoor fans and whether the agreement covers the mounting support or installation corrections."
+        ),
+        heading("Reporting a problem safely"),
+        paragraph("Turn off a fan that shakes or feels insecure and stay clear of it. Tell the provider the room, approximate ceiling height and whether you use a remote, pull chain or wall control. Ask about access equipment for a high ceiling before the appointment."),
+        callout("For ordinary care, switch the fan off, wait for the blades to stop and follow the manufacturer\u2019s dusting instructions. Get help with hard-to-reach fans."),
+        heading("Common questions"),
+        faq("My fan works from the wall but the remote has stopped. Is the motor broken?", "A working wall control suggests the motor can still operate. Report which functions fail and check the remote battery guidance in your manual."),
+        faq("Does the same entry include a bathroom exhaust fan?", "A bathroom fan moves air out of the room through a vent. Look for an exhaust fan entry and check the terms for the connected vent separately.")
+      ]
+    },
+    {
+      slug: "garbage-disposals",
+      title: "Garbage disposals",
+      category: "Kitchen",
+      photo: "plumbing",
+      description: "Learn how disposal motor failures, jams and sink backups differ. Check the plumbing and appliance terms before requesting service for a disposal.",
+      intro: "A disposal uses a motor and grinding assembly to break down food scraps before water carries them into the drain. A slow sink can involve the disposal, the drain line or both.",
+      related: ["plumbing", "dishwashers"],
+      blocks: [
+        heading("A hum, a leak or a slow drain?"),
+        paragraph("A motor that hums without grinding may be jammed. Water inside the cabinet can come from a connection, the sink mounting point or the disposal body. If the dishwasher drains through the disposal, a blockage at that connection can also affect the wash cycle."),
+        callout("Switch off a stalled disposal and never put your hands inside. If water is near electrical parts, stay clear of the equipment and seek qualified help."),
+        heading("Check the cause and location"),
+        list(
+          "Look for the installed disposal under plumbing or kitchen equipment. The motor and grinding mechanism may be eligible for a wear-related failure.",
+          "An object lodged in the unit may fall under a misuse or physical damage exclusion. Ask how the provider handles clearing a jam.",
+          "A blockage farther along the pipe may fall under drain stoppage terms, with separate access requirements."
+        ),
+        heading("A useful description for the service call"),
+        paragraph("Tell your provider whether the unit was silent, hummed or made a grinding noise. Mention any sink backup, recent installation or dishwasher drainage trouble. Ask whether a plumber can assess both the appliance and drain under one request."),
+        paragraph("For a working unit, follow its food restrictions, use cold water as the manufacturer directs and keep grease and cooking fat out of the drain."),
+        heading("Common questions"),
+        faq("Does an odor mean the motor is failing?", "Food residue can build up around the splash guard and grinding chamber. Follow the cleaning instructions for your model and report any continuing performance problem."),
+        faq("Is water under the sink enough to identify the repair?", "Several connections share the same cabinet. Record where you first saw water and leave the diagnosis to the technician.")
+      ]
+    },
+    {
+      slug: "ductwork",
+      title: "Ductwork",
+      category: "Systems",
+      photo: "ducts",
+      description: "Learn which duct leaks, breaks and connections to look for in a home warranty. Ask about access, insulation, cleaning and airflow concerns.",
+      intro: "Supply ducts carry conditioned air to rooms. Return ducts carry air back to the equipment. A loose connection along either path can affect comfort even when heating and cooling equipment starts normally.",
+      related: ["air-conditioning", "heating"],
+      blocks: [
+        heading("When one room feels different"),
+        paragraph("A room that stays warmer in summer and colder in winter may have a disconnected branch, a kink in flexible ductwork or a blocked register. Longstanding uneven temperatures can also reflect duct design. An HVAC technician can inspect connections and measure airflow to narrow down the cause."),
+        heading("Follow the duct from the unit to the room"),
+        list(
+          "Check for leaks or breaks in connected supply and return ducts. Look for the plenum, the large chamber where air enters or leaves the equipment.",
+          "Some agreements stop at the point where a duct meets a register. Check for separate terms on grilles, airflow dampers and their motors.",
+          "Review exclusions for collapsed or clogged ducts, insulation and routine cleaning. Ask about opening and restoring finished ceilings."
+        ),
+        heading("Map the problem before calling"),
+        paragraph("Make a short room-by-room list and note when airflow changed. Tell the provider if ducts run through an attic, crawl space or finished wall. Ask which inspection and access costs need authorization."),
+        callout("Keep furniture clear of air returns and registers. At your next seasonal HVAC visit, ask the technician to check accessible duct connections. Leave difficult attic and crawl-space inspections to a professional."),
+        heading("Common questions"),
+        faq("Will a plan pay to seal my entire duct system?", "A contractor may recommend sealing several joints to improve efficiency. Ask for the cost of repairing any specific break separately from broader energy improvements."),
+        faq("Is a dryer exhaust duct part of the HVAC system?", "A dryer vent carries moist exhaust outdoors. Check the dryer and venting provisions, since an HVAC duct listing may apply only to heating and cooling air distribution.")
+      ]
+    },
+    {
+      slug: "pool-spa",
+      title: "Pool & spa equipment",
+      category: "Extras",
+      photo: "pool",
+      description: "Compare optional pool and spa equipment coverage for pumps, heaters and filtration. Find out why shared equipment and access can affect eligibility.",
+      intro: "A circulation pump moves water through the filter and back to the pool or spa. A heater may share the same water path. If you are considering an optional equipment plan, first find out which parts serve each body of water.",
+      related: ["plumbing", "electrical"],
+      blocks: [
+        heading("Reduced flow or a heater that stops"),
+        paragraph("Weak return flow can involve a restricted filter or a pump problem. If the spa heats but the pool stays cool, the technician will need to know whether they share a heater and circulation equipment. Note any visible alerts without opening the equipment."),
+        heading("Read the optional equipment schedule"),
+        list(
+          "Confirm that the option appears on the agreement. Look for the circulation pump motor, filter assembly and eligible heater types.",
+          "Check whether both the pool and built-in spa qualify if they use separate pumps. An additional selection may be required.",
+          "Look for restrictions on buried plumbing and exclusions for covers, cleaning equipment and chlorinators. Ask about any separate terms for a portable spa."
+        ),
+        heading("What the service provider needs"),
+        paragraph("Report which feature stopped, which equipment serves it and where technicians can access the equipment pad. Ask who can authorize a pool specialist and how the equipment limit applies if more than one part has failed."),
+        callout("Keep up with water testing and scheduled filter care. A pool filter can contain dangerous pressure. Leave disassembly and repairs to a qualified pool professional."),
+        heading("Common questions"),
+        faq("Will an equipment option cover a cracked pool shell?", "Look for specific structural coverage before assuming it does. A list of pumping and heating equipment alone gives no assurance about the shell, liner or deck."),
+        faq("Can I request routine pool cleaning?", "Check for an explicit maintenance benefit. Water treatment and regular cleaning are ongoing care expenses that a breakdown agreement may exclude.")
+      ]
+    }
+  ];
+
+  // src/catalog.mjs
+  var pages = {
+    index: ["Home", "Ready Home Warranty | Plans & Coverage", "Explore home warranty options for everyday appliances and essential home systems. Compare sample plans and try the Ready Home Warranty quote demo."],
+    "coverage-plans": ["Coverage Plans", "Compare Home Warranty Coverage Plans | Ready Home Warranty", "Compare three example home warranty plans and see which appliances and systems each includes. Learn what to check in the fine print."],
+    "how-it-works": ["How It Works", "How a Home Warranty Works | Ready Home Warranty", "Learn how to choose coverage, request help for a breakdown and understand service decisions, from diagnosis to repair."],
+    about: ["About Us", "About Ready Home Warranty", "Meet the idea behind Ready Home Warranty and see how plain language and side-by-side comparisons make home warranties easier to understand."],
+    faqs: ["FAQs", "Home Warranty FAQs | Ready Home Warranty", "Find answers about home warranty coverage, service calls, costs, exclusions and waiting periods."],
+    contact: ["Contact Us", "Contact Us | Ready Home Warranty", "Find answers to common home warranty questions and try the Ready Home Warranty contact form demo."]
+  };
+  var plans = [
+    { name: "Essential", icon: "house", focus: "Home systems", description: "Start with the systems that heat, cool and power your home." },
+    { name: "Complete", icon: "house-plug", focus: "Systems & kitchen", description: "Add the appliances you use to store food, cook and clean up." },
+    { name: "Premier", icon: "house-plus", focus: "Systems, kitchen & laundry", description: "Bring your laundry room into the picture with washer and dryer coverage." }
+  ];
+  var items = [
+    { name: "Air conditioning", icon: "snowflake", level: 0, photo: "hvac", example: "A central air conditioner runs, but the air coming through the vents stays warm.", check: "Look for the compressor and fan motor in the parts list. Check for separate limits on refrigerant and ductwork." },
+    { name: "Heating", icon: "flame", level: 0, photo: "hvac", example: "A furnace blower stops moving warm air through the house.", check: "Match your equipment type to the contract. A furnace, heat pump and boiler may each have different terms." },
+    { name: "Plumbing", icon: "droplets", level: 0, photo: "plumbing", example: "An interior drain line starts to leak beneath a bathroom sink.", check: "Review the difference between repairing the pipe, opening a wall to reach it and fixing any water damage." },
+    { name: "Electrical", icon: "zap", level: 0, photo: "electrical", example: "A circuit breaker fails and a group of outlets loses power.", check: "Check the parts list for breakers, outlets and interior wiring. Look for separate terms for panel upgrades." },
+    { name: "Water heaters", icon: "heater", level: 0, photo: "plumbing", example: "The heating element in an electric water heater stops working.", check: "Check the tank size, fuel source and model type. Tankless equipment may have separate conditions." },
+    { name: "Refrigerators", icon: "refrigerator", level: 1, photo: "kitchen", example: "The refrigerator light comes on, but the food compartment no longer stays cold.", check: "Check whether the contract lists the compressor, controls, ice maker and water dispenser separately." },
+    { name: "Ovens & ranges", icon: "cooking-pot", level: 1, photo: "kitchen", example: "An oven will turn on but no longer holds its temperature.", check: "Look for heating elements, igniters and thermostats. Cosmetic damage to the cooktop may be excluded." },
+    { name: "Dishwashers", icon: "utensils", level: 1, photo: "kitchen", example: "The dishwasher finishes a cycle with water still standing in the bottom.", check: "Check how the agreement treats a failed drain pump compared with a clogged filter or a blocked drain." },
+    { name: "Built-in microwaves", icon: "microwave", level: 1, photo: "kitchen", example: "The turntable spins but the microwave no longer heats food.", check: "Confirm whether only built-in units qualify. Countertop models may fall outside the agreement." },
+    { name: "Clothes washers", icon: "washing-machine", level: 2, photo: "laundry", example: "The washer fills and drains but the drum no longer spins.", check: "Look for the drive motor, belt and control board. Review any conditions for stacked sets." },
+    { name: "Clothes dryers", icon: "wind", level: 2, photo: "laundry", example: "The dryer drum turns but the clothes stay damp after a full cycle.", check: "Check for heating elements or igniters and review the maintenance requirements for vent cleaning." }
+  ];
+  var questions = [
+    ["Basics", "What is a home warranty?", "A home warranty is a service contract that may help pay to repair or replace listed home systems and appliances when they break down from normal wear and tear. The agreement spells out the parts, limits and exclusions."],
+    ["Coverage", "What does a home warranty cover?", "A systems plan might include heating, cooling, plumbing and electrical equipment. Broader plans may add a refrigerator, oven or washer. Check the covered parts for each item. A listed refrigerator, for example, might exclude the ice maker."],
+    ["Costs", "How much does a home warranty cost?", "Compare the monthly or annual plan price, any optional add-ons and the fee for each service call. Ask for a written quote for your property. The sample plans here have no live pricing."],
+    ["Basics", "How is a warranty different from homeowners insurance?", "Homeowners insurance typically covers damage from events such as a fire. A home warranty addresses specific mechanical breakdowns from ordinary use. A warranty does not replace homeowners insurance."],
+    ["Service", "How do I request service?", "Follow the contact instructions in your agreement before hiring a repair company. Have the model number, a description of the issue and the date it started handy. Ask about authorization and any service fee. This demo cannot accept service requests."],
+    ["Coverage", "Are pre-existing problems covered?", "A provider may exclude problems that began before coverage took effect. Look for the definition of a pre-existing condition and any requirement that equipment be in working order on the start date."],
+    ["Coverage", "Is there a waiting period?", "Some agreements include a delay between enrollment and the first day you can request service. Check your effective date and whether a separate waiting period applies."],
+    ["Costs", "What is a service fee?", "This is an amount you may pay for a service visit or trade, in addition to your plan price. Ask when it is due and whether you owe it if the repair is excluded."],
+    ["Costs", "How do coverage limits work?", "A contract can limit the amount paid toward a part, an entire appliance or all requests in a year. Check which costs count toward those limits and what you would owe above them."],
+    ["Service", "What if my appliance cannot be repaired?", "The provider reviews the diagnosis and contract. Depending on the agreement, a covered failure could lead to a replacement or a payment toward one. Check the limit and whether delivery, installation and removal are included."],
+    ["Basics", "Can I cancel or change a plan?", "Read the cancellation and renewal sections of your agreement for notice requirements, deadlines, possible fees and refund calculations. Contact the provider directly to make changes."],
+    ["Coverage", "Can I add a pool or a second refrigerator?", "Some providers offer optional coverage for additional equipment. Confirm the exact model, cost, excluded parts and payment limit in writing before adding anything to a plan."],
+    ["Basics", "How do I check availability in my state?", "Ask the provider for the agreement and disclosures that apply to your property address. The ZIP code in this demo only checks the five-digit format. It cannot verify eligibility or availability."],
+    ["Costs", "Will monthly billing change my total cost?", "Request both payment schedules for the same term. Add any installment charges and optional items to the monthly payments, then compare that total with the annual quote. A service fee can still apply with either schedule."],
+    ["Costs", "What if a repair costs more than the limit?", "Ask for the itemized diagnosis and the benefit calculation before agreeing to the work. Look for separate limits on parts, labor and access. You may have to pay the difference."],
+    ["Service", "Can I use my own technician?", "Read the authorization clause first. A provider may assign a contractor or require advance approval of the estimate. Keep a copy of the authorization and ask who will pay the technician."],
+    ["Service", "What if the same problem comes back?", "Refer to the original request number and describe which symptoms returned. Ask about the workmanship period, who should return and whether a second visit carries a new fee."],
+    ["Service", "Can I ask for a second review?", "Ask for the diagnosis, the written decision and the contract language used. Check the procedure and deadline for requesting reconsideration, and include any supporting records."],
+    ["Coverage", "Does a plan cover damage caused by a leak?", "Repair of the failed part, access to it and restoration of surrounding finishes are different expenses. Check each provision separately. Ask your insurer about any resulting property damage."],
+    ["Basics", "What happens if I sell the home?", "Check transfer eligibility, any fee, notice deadlines and remaining benefits. Arrange written confirmation for both parties before assuming a buyer can use the agreement."],
+    ["Basics", "Should I check the manufacturer\u2019s warranty first?", "Yes. Keep the original receipt and check the remaining parts and labor terms. Ask how the service contract handles equipment that still has manufacturer protection."]
+  ];
+  var steps = [
+    ["list-checks", "Choose your coverage", "List the systems and appliances you rely on. Compare covered parts, limits and fees before picking a plan."],
+    ["phone-call", "Request service", "If something breaks, contact your provider using the instructions in your agreement before arranging a repair."],
+    ["wrench", "Review the diagnosis", "A technician identifies the problem. Your provider reviews the findings and explains any covered repair or replacement."]
+  ];
+
   // src/sections/policies.mjs
   var policies = [
     {
       id: "dnc-policy",
       title: "DNC Policy",
-      description: "Learn how Safe Secure Home handles phone numbers in its quote demo and what to do if you receive an unexpected sales call."
+      description: "Learn how Ready Home Warranty handles phone numbers in its quote demo and what to do if you receive an unexpected sales call."
     },
     {
       id: "ccpa",
@@ -37,22 +947,22 @@
     {
       id: "opt-out",
       title: "Opt Out",
-      description: "Manage optional analytics for this browser and learn how to clear sample details from a Safe Secure Home preview."
+      description: "Manage optional analytics for this browser and learn how to clear sample details from a Ready Home Warranty preview."
     },
     {
       id: "terms",
       title: "Terms and Conditions",
-      description: "Understand the limits of the Safe Secure Home demonstration, including sample plans, quote previews and educational coverage guides."
+      description: "Understand the limits of the Ready Home Warranty demonstration, including sample plans, quote previews and educational coverage guides."
     },
     {
       id: "privacy",
       title: "Privacy Policy",
-      description: "Find out how Safe Secure Home uses sample form entries, when optional analytics may run and how to change your browser preferences."
+      description: "Find out how Ready Home Warranty uses sample form entries, when optional analytics may run and how to change your browser preferences."
     },
     {
       id: "partners",
       title: "Marketing Partners",
-      description: "See who receives information from Safe Secure Home demo forms and how optional site analytics differ from marketing referrals."
+      description: "See who receives information from Ready Home Warranty demo forms and how optional site analytics differ from marketing referrals."
     }
   ];
   var copy = {
@@ -65,7 +975,7 @@
         ],
         [
           "What happens after a preview",
-          'Safe Secure Home does not create a calling list or send your number to a sales team. Previewing a request gives no permission to contact you. See how we handle <a href="partners.html">marketing referrals</a>.'
+          'Ready Home Warranty does not create a calling list or send your number to a sales team. Previewing a request gives no permission to contact you. See how we handle <a href="partners.html">marketing referrals</a>.'
         ],
         [
           "If you receive an unexpected call",
@@ -124,7 +1034,7 @@
       ]
     },
     terms: {
-      intro: "Safe Secure Home is a demonstration site for exploring home warranty concepts, comparing sample plans and practicing a quote request.",
+      intro: "Ready Home Warranty is a demonstration site for exploring home warranty concepts, comparing sample plans and practicing a quote request.",
       topics: [
         [
           "Using the website",
@@ -145,7 +1055,7 @@
       ]
     },
     privacy: {
-      intro: "Safe Secure Home lets you try a quote or contact form without sending your entries to a sales team or service provider.",
+      intro: "Ready Home Warranty lets you try a quote or contact form without sending your entries to a sales team or service provider.",
       topics: [
         [
           "Information you enter",
@@ -166,7 +1076,7 @@
       ]
     },
     partners: {
-      intro: "No marketing partners receive your quote or contact form entries from this Safe Secure Home demonstration.",
+      intro: "No marketing partners receive your quote or contact form entries from this Ready Home Warranty demonstration.",
       topics: [
         [
           "Who receives your preview",
@@ -203,7 +1113,7 @@
     const heading2 = page2.title.replace(/ (\S+)$/, " <em>$1</em>");
     return `<section class="site-policy" aria-labelledby="policy-heading">
     <div class="policy-mast"><div class="wrap">
-      <div><p class="eyebrow">Safe Secure Home</p>
+      <div><p class="eyebrow">Ready Home Warranty</p>
         <h1 id="policy-heading">${heading2}</h1><p class="lead">${intro}</p>
       </div>${house}
     </div></div>
@@ -219,62 +1129,6 @@
   </section>`;
   }
 
-  // src/catalog.mjs
-  var pages = {
-    index: ["Home", "Safe Secure Home | Home Warranty Plans & Coverage", "Explore home warranty options for everyday appliances and essential home systems. Compare sample plans and try the Safe Secure Home quote demo."],
-    "coverage-plans": ["Coverage Plans", "Compare Home Warranty Coverage Plans | Safe Secure Home", "Compare three example home warranty plans and see which appliances and systems each includes. Learn what to check in the fine print."],
-    "how-it-works": ["How It Works", "How a Home Warranty Works | Safe Secure Home", "Learn how to choose coverage, request help for a breakdown and understand service decisions, from diagnosis to repair."],
-    about: ["About Us", "About Safe Secure Home", "Meet the idea behind Safe Secure Home and see how plain language and side-by-side comparisons make home warranties easier to understand."],
-    faqs: ["FAQs", "Home Warranty FAQs | Safe Secure Home", "Find answers about home warranty coverage, service calls, costs, exclusions and waiting periods."],
-    contact: ["Contact Us", "Contact Us | Safe Secure Home", "Find answers to common home warranty questions and try the Safe Secure Home contact form demo."]
-  };
-  var plans = [
-    { name: "Essential", icon: "house", focus: "Home systems", description: "Start with the systems that heat, cool and power your home." },
-    { name: "Complete", icon: "house-plug", focus: "Systems & kitchen", description: "Add the appliances you use to store food, cook and clean up." },
-    { name: "Premier", icon: "house-plus", focus: "Systems, kitchen & laundry", description: "Bring your laundry room into the picture with washer and dryer coverage." }
-  ];
-  var items = [
-    { name: "Air conditioning", icon: "snowflake", level: 0, photo: "hvac", example: "A central air conditioner runs, but the air coming through the vents stays warm.", check: "Look for the compressor and fan motor in the parts list. Check for separate limits on refrigerant and ductwork." },
-    { name: "Heating", icon: "flame", level: 0, photo: "hvac", example: "A furnace blower stops moving warm air through the house.", check: "Match your equipment type to the contract. A furnace, heat pump and boiler may each have different terms." },
-    { name: "Plumbing", icon: "droplets", level: 0, photo: "plumbing", example: "An interior drain line starts to leak beneath a bathroom sink.", check: "Review the difference between repairing the pipe, opening a wall to reach it and fixing any water damage." },
-    { name: "Electrical", icon: "zap", level: 0, photo: "electrical", example: "A circuit breaker fails and a group of outlets loses power.", check: "Check the parts list for breakers, outlets and interior wiring. Look for separate terms for panel upgrades." },
-    { name: "Water heaters", icon: "heater", level: 0, photo: "plumbing", example: "The heating element in an electric water heater stops working.", check: "Check the tank size, fuel source and model type. Tankless equipment may have separate conditions." },
-    { name: "Refrigerators", icon: "refrigerator", level: 1, photo: "kitchen", example: "The refrigerator light comes on, but the food compartment no longer stays cold.", check: "Check whether the contract lists the compressor, controls, ice maker and water dispenser separately." },
-    { name: "Ovens & ranges", icon: "cooking-pot", level: 1, photo: "kitchen", example: "An oven will turn on but no longer holds its temperature.", check: "Look for heating elements, igniters and thermostats. Cosmetic damage to the cooktop may be excluded." },
-    { name: "Dishwashers", icon: "utensils", level: 1, photo: "kitchen", example: "The dishwasher finishes a cycle with water still standing in the bottom.", check: "Check how the agreement treats a failed drain pump compared with a clogged filter or a blocked drain." },
-    { name: "Built-in microwaves", icon: "microwave", level: 1, photo: "kitchen", example: "The turntable spins but the microwave no longer heats food.", check: "Confirm whether only built-in units qualify. Countertop models may fall outside the agreement." },
-    { name: "Clothes washers", icon: "washing-machine", level: 2, photo: "laundry", example: "The washer fills and drains but the drum no longer spins.", check: "Look for the drive motor, belt and control board. Review any conditions for stacked sets." },
-    { name: "Clothes dryers", icon: "wind", level: 2, photo: "laundry", example: "The dryer drum turns but the clothes stay damp after a full cycle.", check: "Check for heating elements or igniters and review the maintenance requirements for vent cleaning." }
-  ];
-  var questions = [
-    ["Basics", "What is a home warranty?", "A home warranty is a service contract that may help pay to repair or replace listed home systems and appliances when they break down from normal wear and tear. The agreement spells out the parts, limits and exclusions."],
-    ["Coverage", "What does a home warranty cover?", "A systems plan might include heating, cooling, plumbing and electrical equipment. Broader plans may add a refrigerator, oven or washer. Check the covered parts for each item. A listed refrigerator, for example, might exclude the ice maker."],
-    ["Costs", "How much does a home warranty cost?", "Compare the monthly or annual plan price, any optional add-ons and the fee for each service call. Ask for a written quote for your property. The sample plans here have no live pricing."],
-    ["Basics", "How is a warranty different from homeowners insurance?", "Homeowners insurance typically covers damage from events such as a fire. A home warranty addresses specific mechanical breakdowns from ordinary use. A warranty does not replace homeowners insurance."],
-    ["Service", "How do I request service?", "Follow the contact instructions in your agreement before hiring a repair company. Have the model number, a description of the issue and the date it started handy. Ask about authorization and any service fee. This demo cannot accept service requests."],
-    ["Coverage", "Are pre-existing problems covered?", "A provider may exclude problems that began before coverage took effect. Look for the definition of a pre-existing condition and any requirement that equipment be in working order on the start date."],
-    ["Coverage", "Is there a waiting period?", "Some agreements include a delay between enrollment and the first day you can request service. Check your effective date and whether a separate waiting period applies."],
-    ["Costs", "What is a service fee?", "This is an amount you may pay for a service visit or trade, in addition to your plan price. Ask when it is due and whether you owe it if the repair is excluded."],
-    ["Costs", "How do coverage limits work?", "A contract can limit the amount paid toward a part, an entire appliance or all requests in a year. Check which costs count toward those limits and what you would owe above them."],
-    ["Service", "What if my appliance cannot be repaired?", "The provider reviews the diagnosis and contract. Depending on the agreement, a covered failure could lead to a replacement or a payment toward one. Check the limit and whether delivery, installation and removal are included."],
-    ["Basics", "Can I cancel or change a plan?", "Read the cancellation and renewal sections of your agreement for notice requirements, deadlines, possible fees and refund calculations. Contact the provider directly to make changes."],
-    ["Coverage", "Can I add a pool or a second refrigerator?", "Some providers offer optional coverage for additional equipment. Confirm the exact model, cost, excluded parts and payment limit in writing before adding anything to a plan."],
-    ["Basics", "How do I check availability in my state?", "Ask the provider for the agreement and disclosures that apply to your property address. The ZIP code in this demo only checks the five-digit format. It cannot verify eligibility or availability."],
-    ["Costs", "Will monthly billing change my total cost?", "Request both payment schedules for the same term. Add any installment charges and optional items to the monthly payments, then compare that total with the annual quote. A service fee can still apply with either schedule."],
-    ["Costs", "What if a repair costs more than the limit?", "Ask for the itemized diagnosis and the benefit calculation before agreeing to the work. Look for separate limits on parts, labor and access. You may have to pay the difference."],
-    ["Service", "Can I use my own technician?", "Read the authorization clause first. A provider may assign a contractor or require advance approval of the estimate. Keep a copy of the authorization and ask who will pay the technician."],
-    ["Service", "What if the same problem comes back?", "Refer to the original request number and describe which symptoms returned. Ask about the workmanship period, who should return and whether a second visit carries a new fee."],
-    ["Service", "Can I ask for a second review?", "Ask for the diagnosis, the written decision and the contract language used. Check the procedure and deadline for requesting reconsideration, and include any supporting records."],
-    ["Coverage", "Does a plan cover damage caused by a leak?", "Repair of the failed part, access to it and restoration of surrounding finishes are different expenses. Check each provision separately. Ask your insurer about any resulting property damage."],
-    ["Basics", "What happens if I sell the home?", "Check transfer eligibility, any fee, notice deadlines and remaining benefits. Arrange written confirmation for both parties before assuming a buyer can use the agreement."],
-    ["Basics", "Should I check the manufacturer\u2019s warranty first?", "Yes. Keep the original receipt and check the remaining parts and labor terms. Ask how the service contract handles equipment that still has manufacturer protection."]
-  ];
-  var steps = [
-    ["list-checks", "Choose your coverage", "List the systems and appliances you rely on. Compare covered parts, limits and fees before picking a plan."],
-    ["phone-call", "Request service", "If something breaks, contact your provider using the instructions in your agreement before arranging a repair."],
-    ["wrench", "Review the diagnosis", "A technician identifies the problem. Your provider reviews the findings and explains any covered repair or replacement."]
-  ];
-
   // src/context.mjs
   var esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   var json = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
@@ -282,9 +1136,9 @@
   var policyIds = policies.map((p) => p.id);
   var core = {
     ...pages,
-    guides: ["Coverage Guides", "Home System & Appliance Coverage Guides | Safe Secure Home", "Explore equipment by room and compare repair concerns, possible exclusions and questions about service."],
-    resources: ["Resources", "Homeowner Learning Center | Safe Secure Home", "Find practical articles about comparing home warranties, requesting service, maintaining equipment and planning for repairs."],
-    ...Object.fromEntries(policies.map(({ id, title, description }) => [id, [title, title + " | Safe Secure Home", description]]))
+    guides: ["Coverage Guides", "Home System & Appliance Coverage Guides | Ready Home Warranty", "Explore equipment by room and compare repair concerns, possible exclusions and questions about service."],
+    resources: ["Resources", "Homeowner Learning Center | Ready Home Warranty", "Find practical articles about comparing home warranties, requesting service, maintaining equipment and planning for repairs."],
+    ...Object.fromEntries(policies.map(({ id, title, description }) => [id, [title, title + " | Ready Home Warranty", description]]))
   };
   var context = {};
   function configure(state2) {
@@ -295,9 +1149,256 @@
   }
   var planSeed = plans.map((plan, i2) => ({ ...plan, id: plan.name.toLowerCase(), includes: keys.filter((k, j) => items[j].level <= i2), optional: "", monthly: "", annual: "", fee: "", approved: false, disclaimer: "Illustrative plan. Subject to the applicable service contract." }));
 
+  // src/integrations.mjs
+  var eventLabels = Object.freeze({
+    page_view: "Page views",
+    quote_click: "Quote button clicks",
+    quote_start: "Quote demo starts",
+    quote_complete: "Quote previews",
+    coverage_interaction: "Coverage exploration",
+    plan_select: "Plan selection",
+    contact_start: "Contact form starts",
+    contact_preview: "Message previews",
+    article_engagement: "Article midpoint reached"
+  });
+  var providers = Object.freeze({
+    contactProvider: ["Formspree", "Netlify Forms", "Custom service"],
+    marketingProvider: ["Mailchimp", "Brevo", "Custom service"]
+  });
+  var defaults = Object.freeze({
+    measurement: "",
+    enabled: false,
+    verification: "",
+    remember: true,
+    gtm: "",
+    ads: "",
+    contactProvider: "",
+    marketingProvider: "",
+    ...Object.fromEntries(Object.keys(eventLabels).map((key2) => [key2, true]))
+  });
+  var formats = {
+    measurement: [/^G-[A-Z0-9]{6,20}$/, "Use the GA4 web stream ID beginning with G-."],
+    verification: [/^[A-Za-z0-9_-]{10,128}$/, "Paste only the public verification content value from Google, without the HTML tag."],
+    gtm: [/^GTM-[A-Z0-9]{4,16}$/, "Use a public container ID beginning with GTM-."],
+    ads: [/^AW-\d{5,16}$/, "Use a public conversion ID beginning with AW- followed by digits."]
+  };
+  function validate(config) {
+    if (!config || typeof config !== "object" || Array.isArray(config)) throw Error("Invalid integration settings.");
+    for (const [key2, value] of Object.entries(config)) {
+      if (!Object.hasOwn(defaults, key2) || typeof value !== typeof defaults[key2]) {
+        throw Error("Integration settings contain an unknown field or an invalid type.");
+      }
+      if (value && formats[key2] && !formats[key2][0].test(value)) throw Error(formats[key2][1]);
+      if (key2 === "verification" && /^(?:sk[-_]|rk_(?:test|live)_|AIza|gh[pousr]_|github_pat_|xox[baprs]-|AKIA|ASIA)/.test(value)) {
+        throw Error("This resembles a private credential. Use only the public Search Console meta tag value.");
+      }
+      if (value && providers[key2] && !providers[key2].includes(value)) throw Error("Choose a listed provider.");
+    }
+    if (config.enabled && !config.measurement) throw Error("Enter a GA4 measurement ID before enabling analytics.");
+    if (config.enabled && Object.keys(eventLabels).every((key2) => config[key2] === false)) {
+      throw Error("Select at least one event or turn analytics off.");
+    }
+  }
+  function tracking(config = defaults) {
+    validate(config);
+    const settings = { ...defaults, ...config };
+    const output = [];
+    if (settings.verification) {
+      output.push(`<meta name="google-site-verification" content="${settings.verification}">`);
+    }
+    if (settings.enabled) {
+      const { measurement, remember } = settings;
+      const events = Object.keys(eventLabels).filter((key2) => settings[key2]);
+      const json2 = JSON.stringify({ measurement, remember, events }).replaceAll("<", "\\u003c");
+      output.push(`<script id="hw-analytics" type="application/json">${json2}<\/script>`);
+    }
+    return output.join("\n  ");
+  }
+
   // src/generated.mjs
   var symbols = { "activity": '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />\n</svg>', "arrow-left": '<path d="m12 19-7-7 7-7" />\n  <path d="M19 12H5" />\n</svg>', "arrow-right": '<path d="M5 12h14" />\n  <path d="m12 5 7 7-7 7" />\n</svg>', "arrow-up-right": '<path d="M7 7h10v10" />\n  <path d="M7 17 17 7" />\n</svg>', "book-open": '<path d="M12 5v16" />\n  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />\n</svg>', "cable": '<path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" />\n  <path d="M17 21v-2" />\n  <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" />\n  <path d="M21 21v-2" />\n  <path d="M3 5V3" />\n  <path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" />\n  <path d="M7 5V3" />\n</svg>', "chart-no-axes-combined": '<path d="M12 16v5" />\n  <path d="M16 14.639V21" />\n  <path d="M20 10.656V21" />\n  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />\n  <path d="M4 18.463V21" />\n  <path d="M8 14.656V21" />\n</svg>', "check": '<path d="M20 6 9 17l-5-5" />\n</svg>', "chevron-down": '<path d="m6 9 6 6 6-6" />\n</svg>', "chevron-right": '<path d="m9 18 6-6-6-6" />\n</svg>', "circle-alert": '<circle cx="12" cy="12" r="10" />\n  <line x1="12" x2="12" y1="8" y2="12" />\n  <line x1="12" x2="12.01" y1="16" y2="16" />\n</svg>', "circle-check": '<circle cx="12" cy="12" r="10" />\n  <path d="m16 9-5.5 5.5L8 12" />\n</svg>', "clock-3": '<circle cx="12" cy="12" r="10" />\n  <path d="M12 6v6h4" />\n</svg>', "columns-3": '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M9 3v18" />\n  <path d="M15 3v18" />\n</svg>', "contact": '<path d="M16 2v2" />\n  <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />\n  <path d="M8 2v2" />\n  <circle cx="12" cy="10" r="3" />\n  <rect x="3" y="3" width="18" height="18" rx="2" />\n</svg>', "cooking-pot": '<path d="M2 12h20" />\n  <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />\n  <path d="m4 8 16-4" />\n  <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" />\n</svg>', "copy": '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />\n  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />\n</svg>', "database-backup": '<ellipse cx="12" cy="5" rx="9" ry="3" />\n  <path d="M3 12a9 3 0 0 0 5 2.69" />\n  <path d="M21 9.3V5" />\n  <path d="M3 5v14a9 3 0 0 0 6.47 2.88" />\n  <path d="M12 12v4h4" />\n  <path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16" />\n</svg>', "download": '<path d="M12 15V3" />\n  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />\n  <path d="m7 10 5 5 5-5" />\n</svg>', "droplets": '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" />\n  <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />\n</svg>', "ellipsis": '<circle cx="12" cy="12" r="1" />\n  <circle cx="19" cy="12" r="1" />\n  <circle cx="5" cy="12" r="1" />\n</svg>', "external-link": '<path d="M15 3h6v6" />\n  <path d="M10 14 21 3" />\n  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />\n</svg>', "eye": '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />\n  <circle cx="12" cy="12" r="3" />\n</svg>', "eye-off": '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" />\n  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />\n  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />\n  <path d="m2 2 20 20" />\n</svg>', "file-check-2": '<path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6" />\n  <path d="M14 2v5a1 1 0 0 0 1 1h5" />\n  <path d="m14 20 2 2 4-4" />\n</svg>', "file-pen-line": '<path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />\n  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />\n  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />\n  <path d="M8 18h1" />\n</svg>', "file-text": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />\n  <path d="M14 2v5a1 1 0 0 0 1 1h5" />\n  <path d="M10 9H8" />\n  <path d="M16 13H8" />\n  <path d="M16 17H8" />\n</svg>', "files": '<path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />\n  <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />\n  <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />\n</svg>', "filter": '<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" />\n</svg>', "flame": '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />\n</svg>', "folder-open": '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />\n</svg>', "globe": '<circle cx="12" cy="12" r="10" />\n  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />\n  <path d="M2 12h20" />\n</svg>', "grip-vertical": '<circle cx="9" cy="12" r="1" />\n  <circle cx="9" cy="5" r="1" />\n  <circle cx="9" cy="19" r="1" />\n  <circle cx="15" cy="12" r="1" />\n  <circle cx="15" cy="5" r="1" />\n  <circle cx="15" cy="19" r="1" />\n</svg>', "group": '<path d="M3 7V5c0-1.1.9-2 2-2h2" />\n  <path d="M17 3h2c1.1 0 2 .9 2 2v2" />\n  <path d="M21 17v2c0 1.1-.9 2-2 2h-2" />\n  <path d="M7 21H5c-1.1 0-2-.9-2-2v-2" />\n  <rect width="7" height="5" x="7" y="7" rx="1" />\n  <rect width="7" height="5" x="10" y="12" rx="1" />\n</svg>', "heading": '<path d="M18 20V4" />\n  <path d="M6 12h12" />\n  <path d="M6 20V4" />\n</svg>', "heart-pulse": '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />\n  <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />\n</svg>', "heater": '<path d="M11 8c2-3-2-3 0-6" />\n  <path d="M15.5 8c2-3-2-3 0-6" />\n  <path d="M6 10h.01" />\n  <path d="M6 14h.01" />\n  <path d="M10 16v-4" />\n  <path d="M14 16v-4" />\n  <path d="M18 16v-4" />\n  <path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3" />\n  <path d="M5 20v2" />\n  <path d="M19 20v2" />\n</svg>', "home": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />\n  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />\n</svg>', "house": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />\n  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />\n</svg>', "house-plug": '<path d="M10 12V8.964" />\n  <path d="M14 12V8.964" />\n  <path d="M15 12a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1z" />\n  <path d="M8.5 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-2" />\n</svg>', "house-plus": '<path d="M12.35 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v2.35" />\n  <path d="M14.8 12.4a1 1 0 0 0-.8-.4h-4a1 1 0 0 0-1 1v8" />\n  <path d="M15 18h6" />\n  <path d="M18 15v6" />\n</svg>', "image": '<rect width="18" height="18" x="3" y="3" rx="2" ry="2" />\n  <circle cx="9" cy="9" r="2" />\n  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />\n</svg>', "images": '<path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" />\n  <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" />\n  <circle cx="13" cy="7" r="1" fill="currentColor" />\n  <rect x="8" y="2" width="14" height="14" rx="2" />\n</svg>', "inbox": '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />\n  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" />\n</svg>', "layers": '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />\n  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />\n  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />\n</svg>', "layout-dashboard": '<rect width="7" height="9" x="3" y="3" rx="1" />\n  <rect width="7" height="5" x="14" y="3" rx="1" />\n  <rect width="7" height="9" x="14" y="12" rx="1" />\n  <rect width="7" height="5" x="3" y="16" rx="1" />\n</svg>', "library": '<path d="m16 6 4 14" />\n  <path d="M12 6v14" />\n  <path d="M8 8v12" />\n  <path d="M4 4v16" />\n</svg>', "link": '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />\n  <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />\n  <path d="m9 15 6-6" />\n</svg>', "list": '<path d="M3 5h.01" />\n  <path d="M3 12h.01" />\n  <path d="M3 19h.01" />\n  <path d="M8 5h13" />\n  <path d="M8 12h13" />\n  <path d="M8 19h13" />\n</svg>', "list-checks": '<path d="M13 5h8" />\n  <path d="M13 12h8" />\n  <path d="M13 19h8" />\n  <path d="m3 17 2 2 4-4" />\n  <path d="m3 7 2 2 4-4" />\n</svg>', "list-filter": '<path d="M2 5h20" />\n  <path d="M6 12h12" />\n  <path d="M9 19h6" />\n</svg>', "lock-keyhole": '<circle cx="12" cy="16" r="1" />\n  <rect x="3" y="10" width="18" height="12" rx="2" />\n  <path d="M7 10V7a5 5 0 0 1 10 0v3" />\n</svg>', "log-out": '<path d="m16 17 5-5-5-5" />\n  <path d="M21 12H9" />\n  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />\n</svg>', "mail": '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />\n  <rect x="2" y="4" width="20" height="16" rx="2" />\n</svg>', "menu": '<path d="M4 5h16" />\n  <path d="M4 12h16" />\n  <path d="M4 19h16" />\n</svg>', "microwave": '<rect width="20" height="15" x="2" y="4" rx="2" />\n  <rect width="8" height="7" x="6" y="8" rx="1" />\n  <path d="M18 8v7" />\n  <path d="M6 19v2" />\n  <path d="M18 19v2" />\n</svg>', "minus": '<path d="M5 12h14" />\n</svg>', "monitor": '<rect width="20" height="14" x="2" y="3" rx="2" />\n  <line x1="8" x2="16" y1="21" y2="21" />\n  <line x1="12" x2="12" y1="17" y2="21" />\n</svg>', "move-down": '<path d="m8 18 4 4 4-4" />\n  <path d="M12 2v20" />\n</svg>', "move-up": '<path d="m8 6 4-4 4 4" />\n  <path d="M12 2v20" />\n</svg>', "newspaper": '<path d="M15 18h-5" />\n  <path d="M18 14h-8" />\n  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />\n  <rect width="8" height="4" x="10" y="6" rx="1" />\n</svg>', "option": '<path d="M14 3h7" />\n  <path d="M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21" />\n</svg>', "palette": '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />\n  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />\n  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />\n  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />\n  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />\n</svg>', "panel-left": '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M9 3v18" />\n</svg>', "panel-top": '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n</svg>', "panels-top-left": '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M9 21V9" />\n</svg>', "pencil": '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />\n  <path d="m15 5 4 4" />\n</svg>', "phone": '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />\n</svg>', "phone-call": '<path d="M13 2a9 9 0 0 1 9 9" />\n  <path d="M13 6a5 5 0 0 1 5 5" />\n  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />\n</svg>', "plus": '<path d="M5 12h14" />\n  <path d="M12 5v14" />\n</svg>', "printer": '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />\n  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />\n  <rect x="6" y="14" width="12" height="8" rx="1" />\n</svg>', "quote": '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />\n  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />\n</svg>', "radio": '<path d="M16.247 7.761a6 6 0 0 1 0 8.478" />\n  <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />\n  <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />\n  <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />\n  <circle cx="12" cy="12" r="2" />\n</svg>', "refresh-cw": '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />\n  <path d="M21 3v5h-5" />\n  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />\n  <path d="M8 16H3v5" />\n</svg>', "refrigerator": '<path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" />\n  <path d="M5 10h14" />\n  <path d="M15 7v6" />\n</svg>', "rotate-ccw": '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />\n  <path d="M3 3v5h5" />\n</svg>', "save": '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />\n  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />\n  <path d="M7 3v4a1 1 0 0 0 1 1h7" />\n</svg>', "scan-search": '<path d="M3 7V5a2 2 0 0 1 2-2h2" />\n  <path d="M17 3h2a2 2 0 0 1 2 2v2" />\n  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />\n  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />\n  <circle cx="12" cy="12" r="3" />\n  <path d="m16 16-1.9-1.9" />\n</svg>', "scroll-text": '<path d="M15 12h-5" />\n  <path d="M15 8h-5" />\n  <path d="M19 17V5a2 2 0 0 0-2-2H4" />\n  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />\n</svg>', "search": '<path d="m21 21-4.34-4.34" />\n  <circle cx="11" cy="11" r="8" />\n</svg>', "section": '<path d="M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0" />\n  <path d="M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0" />\n</svg>', "send": '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />\n  <path d="M20.7 3.3 9.34 14.66" />\n</svg>', "settings": '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />\n  <circle cx="12" cy="12" r="3" />\n</svg>', "shield-check": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />\n  <path d="m9 12 2 2 4-4" />\n</svg>', "smartphone": '<rect x="6" y="2" width="12" height="20" rx="2" ry="2" />\n  <path d="M12 18h.01" />\n</svg>', "snowflake": '<path d="m10 20-1.25-2.5L6 18" />\n  <path d="M10 4 8.75 6.5 6 6" />\n  <path d="m14 20 1.25-2.5L18 18" />\n  <path d="m14 4 1.25 2.5L18 6" />\n  <path d="m17 21-3-6h-4" />\n  <path d="m17 3-3 6 1.5 3" />\n  <path d="M2 12h6.5L10 9" />\n  <path d="m20 10-1.5 2 1.5 2" />\n  <path d="M22 12h-6.5L14 15" />\n  <path d="m4 10 1.5 2L4 14" />\n  <path d="m7 21 3-6-1.5-3" />\n  <path d="m7 3 3 6h4" />\n</svg>', "summary": '<path d="M15 4H7" />\n  <path d="m18 16 3 3-3 3" />\n  <path d="M3 4v13a2 2 0 0 0 2 2h16" />\n  <path d="M7 14h7" />\n  <path d="M7 9h12" />\n</svg>', "table": '<path d="M12 3v18" />\n  <rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M3 15h18" />\n</svg>', "text": '<path d="M21 5H3" />\n  <path d="M15 12H3" />\n  <path d="M17 19H3" />\n</svg>', "thermometer-sun": '<path d="M12 2v2" />\n  <path d="M12 8a4 4 0 0 0-1.645 7.647" />\n  <path d="M2 12h2" />\n  <path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" />\n  <path d="m4.93 4.93 1.41 1.41" />\n  <path d="m6.34 17.66-1.41 1.41" />\n</svg>', "timeline": '<path d="M4 12h.01" />\n  <path d="M4 16h.01" />\n  <path d="M4 20h.01" />\n  <path d="M4 4h.01" />\n  <path d="M4 8h.01" />\n  <path d="M9.414 13.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 12z" />\n  <path d="M9.414 21.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 20z" />\n  <path d="M9.414 5.414A2 2 0 0 0 10.828 6H19a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 4z" />\n</svg>', "trash-2": '<path d="M10 11v6" />\n  <path d="M14 11v6" />\n  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />\n  <path d="M3 6h18" />\n  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />\n</svg>', "type": '<path d="M12 4v16" />\n  <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" />\n  <path d="M9 20h6" />\n</svg>', "undo-2": '<path d="M9 14 4 9l5-5" />\n  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" />\n</svg>', "upload": '<path d="M12 3v12" />\n  <path d="m17 8-5-5-5 5" />\n  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />\n</svg>', "utensils": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />\n  <path d="M7 2v20" />\n  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" />\n</svg>', "wallet": '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />\n  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />\n</svg>', "washing-machine": '<path d="M3 6h3" />\n  <path d="M17 6h.01" />\n  <rect width="18" height="20" x="3" y="2" rx="2" />\n  <circle cx="12" cy="13" r="5" />\n  <path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5" />\n</svg>', "waves": '<path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />\n  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />\n  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />\n</svg>', "wind": '<path d="M12.8 19.6A2 2 0 1 0 14 16H2" />\n  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />\n  <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />\n</svg>', "wrench": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />\n</svg>', "x": '<path d="M18 6 6 18" />\n  <path d="m6 6 12 12" />\n</svg>', "zap": '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />\n</svg>' };
   var library = [{ "id": "ac", "alt": "An outdoor air conditioning condenser beside a sunlit home", "src": "assets/images/ac.webp", "bytes": 109266, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "ducts", "alt": "A white supply register on an exposed metal air duct above a den", "src": "assets/images/ducts.webp", "bytes": 57814, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "garage", "alt": "A ceiling-mounted garage door opener and drive rail in a finished garage", "src": "assets/images/garage.webp", "bytes": 28484, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "pool", "alt": "A backyard swimming pool with a raised spa beside a shaded patio", "src": "assets/images/pool.webp", "bytes": 160868, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "water-heater", "alt": "An electric storage water heater in a sunlit utility room", "src": "assets/images/water-heater.webp", "bytes": 35798, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "fridge", "alt": "A stainless steel French-door refrigerator surrounded by oak kitchen cabinets", "src": "assets/images/fridge.webp", "bytes": 49350, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "living", "alt": "A family shares a smile on a sunlit sofa as their golden retriever rests nearby", "src": "assets/images/living.webp", "bytes": 215250, "width": 1942, "height": 809, "category": "Panoramas", "data": "", "small": "assets/images/living-small.webp", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 1080 }, { "id": "laundry-room", "alt": "A washer and dryer beneath an oak counter in a sunlit laundry room", "src": "assets/images/laundry-room.webp", "bytes": 133820, "width": 1942, "height": 809, "category": "Panoramas", "data": "", "small": "assets/images/laundry-room-small.webp", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 1080 }, { "id": "dusk", "alt": "Porch lights glow on a blue Craftsman home at dusk", "src": "assets/images/dusk.webp", "bytes": 286612, "width": 1942, "height": 809, "category": "Panoramas", "data": "", "small": "assets/images/dusk-small.webp", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 1080 }, { "id": "home", "alt": "Sunlit Craftsman home with a covered porch and a curved walk through the front lawn", "src": "assets/images/home.webp", "bytes": 274184, "width": 1942, "height": 809, "category": "Panoramas", "data": "", "small": "assets/images/home-small.webp", "hero": "assets/images/home-hero.webp", "heroSmall": "assets/images/home-hero-small.webp", "heroSize": [1774, 887], "smallWidth": 1080 }, { "id": "laundry", "alt": "A front-loading washer and dryer in a sunlit laundry room", "src": "assets/images/laundry.webp", "bytes": 77670, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "kitchen", "alt": "A bright kitchen with stainless steel appliances and a natural oak island", "src": "assets/images/kitchen.webp", "bytes": 159184, "width": 1942, "height": 809, "category": "Panoramas", "data": "", "small": "assets/images/kitchen-small.webp", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 1080 }, { "id": "arrival", "alt": "A repair technician with a tool bag greeting a homeowner at the front door", "src": "assets/images/arrival.webp", "bytes": 105518, "width": 1942, "height": 809, "category": "Panoramas", "data": "", "small": "assets/images/arrival-small.webp", "hero": "assets/images/arrival-hero.webp", "heroSmall": "assets/images/arrival-hero-small.webp", "heroSize": [1729, 910], "smallWidth": 1080 }, { "id": "hvac", "alt": "A technician checks the filter on an indoor furnace", "src": "assets/images/hvac.webp", "bytes": 67236, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "plumbing", "alt": "A plumber inspects the drain under a bathroom sink", "src": "assets/images/plumbing.webp", "bytes": 46260, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "electrical", "alt": "An electrician uses a flashlight to inspect a circuit breaker panel", "src": "assets/images/electrical.webp", "bytes": 41366, "width": 900, "height": 600, "category": "Equipment", "data": "", "small": "", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "homeowners", "alt": "A couple smiling at each other on a sofa in a sunlit living room", "src": "assets/images/homeowners.webp", "bytes": 165632, "width": 1200, "height": 800, "category": "People", "data": "", "small": "assets/images/homeowners-small.webp", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }, { "id": "support", "alt": "A customer support specialist wearing a headset at her desk", "src": "assets/images/support.webp", "bytes": 105260, "width": 1200, "height": 800, "category": "People", "data": "", "small": "assets/images/support-small.webp", "hero": "", "heroSmall": "", "heroSize": [], "smallWidth": 640 }];
+
+  // src/model.mjs
+  var design = { ink: "#102a43", teal: "#007d73", mint: "#a6f5df", font: "Manrope", radius: 22, buttonRadius: 50, seconds: 3, motion: "full", logo: "", favicon: "" };
+  var blockTypes = ["heading", "paragraph", "list", "image", "link", "table", "callout", "faq", "button"];
+  var pageDefaults = { id: "", slug: "", type: "page", title: "", label: "", description: "", intro: "", photo: "home", category: "", tags: "", status: "draft", related: [], blocks: [], sections: [], inFooter: false, keyword: "", seoTitle: "", seoDescription: "", canonical: "", ogTitle: "", ogDescription: "", social: "", indexable: true, schema: "WebPage" };
+  var sectionNames = {
+    index: ["Hero & quote form", "Benefits", "Warranty basics", "Coverage explorer", "Service steps", "Sample plans", "Warranty vs. insurance", "Homeowner resources", "FAQs", "Five-step quote form"],
+    "coverage-plans": ["Plan cards", "Comparison table", "Coverage explorer", "Contract checklist", "Pricing FAQs", "Quote invitation"],
+    "how-it-works": ["Introduction", "Service timeline", "Furnace example", "Request example", "Next steps"],
+    about: ["Introduction", "Our approach", "Kitchen example", "Reading list", "Next steps"],
+    faqs: ["FAQ search", "Questions", "Reading list", "Contact invitation"],
+    contact: ["Contact & message demo", "Service help"],
+    guides: ["Guide search", "Equipment directory", "Next steps"],
+    resources: ["Article search", "Article directory", "Next steps"],
+    ...Object.fromEntries(policyIds.map((id) => [id, ["Policy content"]]))
+  };
+  var fixed = (id, key2) => key2 === 0 || key2 === 1 && ["faqs", "guides", "resources"].includes(id) || id === "coverage-plans" && [1, 2].includes(key2);
+  function blank(data = {}) {
+    return structuredClone({ ...pageDefaults, ...data });
+  }
+  function corePage(id) {
+    const [label, seoTitle, description] = core[id];
+    return blank({
+      id,
+      slug: id,
+      label,
+      title: label,
+      seoTitle,
+      description,
+      seoDescription: description,
+      type: "core",
+      status: "published",
+      photo: { about: "homeowners", contact: "support", "how-it-works": "arrival", guides: "hvac", resources: "living" }[id] || "home",
+      sections: sectionNames[id].map((label2, key2) => ({ label: label2, key: key2, visible: true, edits: [] }))
+    });
+  }
+  function seed() {
+    const docs = (rows, type) => rows.map((p) => blank({
+      ...p,
+      id: p.slug,
+      type,
+      status: "published",
+      schema: type === "article" ? "Article" : "WebPage",
+      label: p.title,
+      seoTitle: p.title + (type === "guide" ? " coverage guide" : "") + " | Ready Home Warranty",
+      seoDescription: p.description
+    }));
+    const pages2 = Object.keys(core).map(corePage);
+    return structuredClone({
+      version: 1,
+      base: "",
+      pages: [...pages2, ...docs(guides, "guide"), ...docs(articles, "article")],
+      plans: planSeed,
+      media: library,
+      nav: ["index", "coverage-plans", "how-it-works", "resources", "about", "faqs", "contact"],
+      footer: "Explore home warranties in plain English.",
+      design,
+      integrations: defaults,
+      history: []
+    });
+  }
+  var idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  var check = (ok, message) => {
+    if (!ok) throw new Error(message);
+  };
+  var isText = (s) => typeof s === "string" && s.length <= 3e4;
+  var list2 = (a) => Array.isArray(a) && a.length <= 2e3;
+  function rebrandFields(record, fields) {
+    const copy2 = { ...record };
+    for (const key2 of fields) {
+      if (typeof copy2[key2] === "string") copy2[key2] = copy2[key2].replace(/\bSafe\s+Secure\s+Home\b/gi, "Ready Home Warranty");
+    }
+    return copy2;
+  }
+  function rebrandPage(page2) {
+    const next = rebrandFields(page2, ["title", "label", "description", "intro", "category", "tags", "keyword", "seoTitle", "seoDescription", "ogTitle", "ogDescription"]);
+    next.blocks = page2.blocks.map((b) => rebrandFields(b, ["title", "text"]));
+    next.sections = page2.sections.map((s) => ({
+      ...rebrandFields(s, ["label"]),
+      // The editor uses the original text as the lookup key for each saved change.
+      edits: s.edits.map((e) => rebrandFields(e, ["from", "to"]))
+    }));
+    return next;
+  }
+  function readWorkspace(data) {
+    if (data?.version !== 1 || !list2(data.pages)) return validate2(data);
+    const pages2 = data.pages.map((p) => {
+      if (p?.id !== "index" || !Array.isArray(p.sections)) return p;
+      return { ...p, sections: p.sections.map((s) => s?.key === 0 && s.label === "Hero & ZIP form" ? { ...s, label: sectionNames.index[0] } : s) };
+    });
+    if (!pages2.some((p) => p?.type === "core" && policyIds.includes(p.id))) {
+      const taken = new Set(pages2.flatMap((p) => [p?.id, p?.slug]));
+      const moves = /* @__PURE__ */ new Map();
+      for (const id of policyIds) {
+        if (!pages2.some((p) => p?.slug === id)) continue;
+        let slug = id + "-custom", i2 = 2;
+        while (taken.has(slug)) slug = id + "-custom-" + i2++;
+        moves.set(id, slug);
+        taken.add(slug);
+      }
+      if (moves.size) for (const [i2, page2] of pages2.entries()) {
+        if (!list2(page2?.blocks)) continue;
+        const blocks = page2.blocks.map((b) => isText(b?.href) ? { ...b, href: b.href.replace(/^([a-z0-9-]+)\.html(?=#|$)/, (_, id) => (moves.get(id) || id) + ".html") } : b);
+        pages2[i2] = { ...page2, slug: moves.get(page2.slug) || page2.slug, blocks };
+      }
+      pages2.push(...policyIds.map(corePage));
+    }
+    const state2 = validate2({ ...data, pages: pages2 });
+    return validate2({
+      ...rebrandFields(state2, ["footer"]),
+      pages: state2.pages.map(rebrandPage),
+      plans: state2.plans.map((p) => rebrandFields(p, ["name", "focus", "description", "optional", "disclaimer"])),
+      media: state2.media.map((m) => rebrandFields(m, ["alt", "category"])),
+      history: state2.history.map((h) => rebrandFields(h, ["action"]))
+    });
+  }
+  function shape(value, template, label, partial = false) {
+    check(value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).every((k) => Object.hasOwn(template, k)), label + " contains unsupported fields.");
+    for (const [key2, example] of Object.entries(template)) {
+      const x2 = value[key2];
+      if (partial && x2 === void 0) continue;
+      check(Array.isArray(example) ? list2(x2) : typeof example === "string" ? isText(x2) : typeof example === typeof x2, "Invalid " + label + " field " + key2);
+    }
+  }
+  function unique(values) {
+    return new Set(values).size === values.length;
+  }
+  function validate2(state2) {
+    check(state2?.version === 1 && list2(state2.pages) && list2(state2.plans) && list2(state2.media) && list2(state2.history) && list2(state2.nav), "Choose a Ready Home Warranty v1 backup.");
+    check(Object.keys(state2).every((k) => ["version", "pages", "plans", "media", "history", "nav", "base", "design", "integrations", "footer"].includes(k)), "Unsupported backup fields.");
+    check(isText(state2.base) && (!state2.base || /^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[\w./~-]*)?$/i.test(state2.base) && new URL(state2.base).hostname.includes(".")), "Enter a valid HTTPS site address without query parameters or leave it empty.");
+    check(isText(state2.footer), "Check the footer copy.");
+    state2.history.forEach((h) => shape(h, { at: "", action: "" }, "history"));
+    shape(state2.design, design, "design");
+    const d = state2.design;
+    check(["ink", "teal", "mint"].every((k) => /^#[a-f0-9]{6}$/i.test(d[k])) && ["Manrope", "DM Sans", "Georgia"].includes(d.font) && ["full", "quiet"].includes(d.motion) && d.seconds >= 2 && d.seconds <= 15 && d.radius >= 0 && d.radius <= 48 && d.buttonRadius >= 0 && d.buttonRadius <= 50, "Invalid design settings.");
+    validate(state2.integrations);
+    check(Object.keys(state2.integrations).length === Object.keys(defaults).length, "Missing integration choices.");
+    const media = state2.media.map((m) => m.id);
+    const image = (id) => media.includes(id);
+    check(unique(media) && library.every((m) => image(m.id)) && (!d.logo || image(d.logo)) && (!d.favicon || image(d.favicon)), "Check media references.");
+    state2.media.forEach((m) => {
+      const original = library.find((v) => v.id === m.id);
+      const { data, ...meta } = m;
+      shape(meta, { id: "", bytes: 0, width: 0, height: 0, category: "", alt: "", src: "", small: "", hero: "", heroSmall: "", heroSize: [], smallWidth: 0 }, "image");
+      check((original || /^upload-[a-f0-9-]{36}$/.test(m.id)) && m.src === "assets/images/" + m.id + ".webp" && m.width > 0 && m.height > 0 && m.bytes > 0, "Invalid image path or dimensions.");
+      for (const key2 of ["small", "hero", "heroSmall", "smallWidth", "heroSize"]) check(JSON.stringify(m[key2]) === JSON.stringify(original?.[key2] ?? (key2 === "smallWidth" ? 0 : key2 === "heroSize" ? [] : "")), "Unexpected image variant.");
+      check(original && data === "" || typeof data === "string" && data.length < 5e6 && /^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+={0,2}$/.test(data), "Only optimized WebP images are accepted.");
+    });
+    const ids = state2.pages.map((p) => p.id);
+    check(unique(ids) && unique(state2.pages.map((p) => p.slug)) && Object.keys(core).every((id) => ids.includes(id)), "Check duplicate URLs or missing system pages.");
+    check(state2.nav.length >= 1 && state2.nav.length <= 7 && unique(state2.nav) && state2.nav.every((id) => ids.includes(id)), "Check navigation links.");
+    state2.pages.forEach((p) => {
+      shape(p, pageDefaults, "page");
+      const isCore = Object.hasOwn(core, p.id);
+      check(idPattern.test(p.id) && idPattern.test(p.slug) && !["studio", "admin", "con", "prn", "aux", "nul", "com1", "lpt1"].includes(p.slug) && p.slug.length < 110 && (!ids.includes(p.slug) || p.slug === p.id), "Choose a unique URL slug using lowercase words and hyphens.");
+      check(p.title.trim() && ["draft", "published"].includes(p.status) && ["Article", "WebPage", "None"].includes(p.schema) && ["article", "page", "guide", "core"].includes(p.type), "Check title, type, status and schema on " + p.slug);
+      check(isCore === (p.type === "core") && (!isCore || p.status === "published") && (p.id !== "index" || p.slug === "index"), "A required site page was changed.");
+      check(!p.canonical || /^https:\/\/[a-z0-9.-]+(?:\/[\w./%~-]*)?$/i.test(p.canonical) && new URL(p.canonical).hostname.includes("."), "Use an absolute HTTPS canonical URL.");
+      check(image(p.photo) && (!p.social || image(p.social)) && p.related.every((id) => id !== p.id && ids.includes(id)), "Check media or related links on " + p.slug);
+      check(p.sections.length === (sectionNames[p.id]?.length || 0) && unique(p.sections.map((s) => s.key)), "Invalid layout.");
+      p.sections.forEach((s, i2) => {
+        shape(s, { key: 0, label: "", visible: true, edits: [] }, "section");
+        check(Number.isInteger(s.key) && sectionNames[p.id]?.[s.key] && (!fixed(p.id, s.key) || s.visible && i2 === s.key), "Missing required section.");
+        s.edits.forEach((e) => shape(e, { from: "", to: "" }, "section edit"));
+      });
+      p.blocks.forEach((b) => {
+        shape(b, { type: "", text: "", title: "", photo: "", href: "", hidden: false }, "content block", true);
+        check(blockTypes.includes(b.type) && isText(b.text) && (!b.photo || image(b.photo)), "Check content blocks on " + p.slug);
+        if (["link", "button"].includes(b.type)) check(isText(b.href) && /^(?:https:\/\/[^\s<>"@]+|(?:[a-z0-9-]+\.html)?(?:#[\w-]+)?)$/i.test(b.href) && b.href, "Use an HTTPS link or a local page such as about.html");
+        if (b.type === "image") check(image(b.photo), "Select an image.");
+      });
+    });
+    check(state2.plans.length === 3 && unique(state2.plans.map((p) => p.id)) && unique(state2.plans.map((p) => p.name.trim().toLowerCase())), "Keep three distinct sample plan names.");
+    state2.plans.forEach((p) => {
+      shape(p, planSeed[0], "plan");
+      check(planSeed.some((o) => o.id === p.id && o.icon === p.icon) && p.name.trim() && p.disclaimer.trim() && unique(p.includes) && p.includes.every((k) => keys.includes(k)), "Check plan features and disclaimers.");
+      for (const k of ["monthly", "annual", "fee"]) check(!p[k] || /^\d{1,6}(?:\.\d{1,2})?$/.test(p[k]), "Enter dollar amounts without currency symbols.");
+    });
+    return state2;
+  }
 
   // src/ui.mjs
   function icon(name2, size2 = 20) {
@@ -317,7 +1418,7 @@
     ${small && !img.data ? `srcset="${wide && name2 === "home" ? "assets/images/home-hero-compact.webp 840w, " : ""}${small} ${img.smallWidth}w, ${src} ${width}w" sizes="${sizes || "(max-width: 760px) 100vw, 50vw"}"` : ""}
     ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async" fetchpriority="low"'}>`;
   }
-  var brand = () => `<a class="brand" aria-label="Safe Secure Home" href="index.html">${context.state.design.logo ? photo(context.state.design.logo, { className: "mark", priority: true }) : '<img class="wordmark" width="900" height="300" src="assets/safe-secure-home.webp" alt="Safe Secure Home">'}</a>`;
+  var brand = () => `<a class="brand" aria-label="Ready Home Warranty" href="index.html">${context.state.design.logo ? photo(context.state.design.logo, { className: "mark", priority: true }) : '<img class="wordmark" width="600" height="203" src="assets/ready-home-warranty.png" alt="Ready Home Warranty">'}</a>`;
   function quoteButton(text = "Get a Quote", classes = "", plan = "") {
     return `<button class="button ${classes}" type="button" data-quote="${plan}" aria-haspopup="dialog">${text} ${icon("arrow-right", 19)}</button>`;
   }
@@ -365,7 +1466,7 @@
         <a href="coverage-plans.html#coverage">Covered Items</a>
         <a href="coverage-plans.html#terms">Contract Checklist</a>
       </nav>
-      <nav aria-label="Company"><h3>Safe Secure Home</h3>
+      <nav aria-label="Company"><h3>Ready Home Warranty</h3>
         ${pageLink("about", current2)}${pageLink("how-it-works", current2)}${pageLink("faqs", current2)}${pageLink("contact", current2)}
       </nav>
       <nav aria-label="Learn"><h3>Learn</h3>
@@ -380,7 +1481,7 @@
       <nav class="footer-policies" aria-label="Policies and privacy">
         ${policies.map(({ id }) => pageLink(id, current2)).join("")}
       </nav>
-      <div><span>\xA9 ${(/* @__PURE__ */ new Date()).getFullYear()} Safe Secure Home</span>
+      <div><span>\xA9 ${(/* @__PURE__ */ new Date()).getFullYear()} Ready Home Warranty</span>
       <button data-info="access">Accessibility</button></div>
     </div>
   </div></footer>
@@ -430,7 +1531,7 @@
       ([topic, q, a]) => `<details class="answer" data-topic="${topic}"><summary>${q}${icon("plus", 22)}</summary><p>${a}</p></details>`
     ).join("");
   }
-  function callout(heading2 = "Find a plan for your home.", description = "See how the options compare, from heating and cooling to kitchen appliances.", action = link("coverage-plans.html#compare", "Compare Plans", "button light")) {
+  function callout2(heading2 = "Find a plan for your home.", description = "See how the options compare, from heating and cooling to kitchen appliances.", action = link("coverage-plans.html#compare", "Compare Plans", "button light")) {
     return `<section class="callout"><div class="wrap">
     <div><h2>${heading2}</h2><p>${description}</p></div>${action}
   </div></section>`;
@@ -1180,1083 +2281,6 @@
     return out;
   }
 
-  // src/articles.mjs
-  var articles = [
-    {
-      slug: "what-is-a-home-warranty",
-      title: "What is a home warranty?",
-      description: "Learn how a home warranty handles everyday breakdowns, where other warranties may overlap and what costs to check before you choose a plan.",
-      intro: "Picture your oven on a busy Sunday. The light comes on, the display works, and the temperature never climbs. A home warranty is a paid service contract that can help with the cost of getting certain household systems and appliances working again.",
-      category: "Basics",
-      tags: "service contracts, homeowners, appliances, systems",
-      photo: "home",
-      related: ["what-warranties-cover", "warranty-vs-insurance"],
-      blocks: [
-        { type: "heading", text: "Start with the breakdown" },
-        { type: "paragraph", text: "The agreement names the equipment, the parts and the circumstances that qualify for help. Many agreements focus on mechanical failures from ordinary use. Your oven might need a new heating element. Whether the provider pays depends on the technician\u2019s findings and the terms in force when the problem began." },
-        { type: "paragraph", text: "A visit can lead to several different outcomes. The provider might authorize a repair, offer a replacement or propose a payment toward one. You could also learn that the cause falls outside the agreement. Ask who makes that decision and how to get a copy of the diagnosis." },
-        { type: "heading", text: "Check what you already have" },
-        { type: "paragraph", text: "Look through the paperwork that came with your home. A builder may have promised to correct certain construction defects. An appliance maker may still supply parts for a recently purchased oven. Each document has its own deadlines, contact details and rules about who can perform the work." },
-        { type: "paragraph", text: "Make a short inventory for the equipment you would miss most. Write down the model, installation date if known and the expiration date of any existing protection. Find out whether each warranty transferred to you when you bought the house." },
-        { type: "heading", text: "Compare the costs you could still face" },
-        { type: "list", text: "Add the plan price and any optional equipment charges for the entire term.\nFind the fee for opening a service request and check when you owe it.\nLook up payment limits and costs such as delivery, installation or removal.\nConsider the money you could set aside for repairs on your own." },
-        { type: "callout", text: "Try the oven example with an actual agreement. If you can find the covered part, the service fee, the spending limit and the number to call, you have a useful starting point for comparing plans." }
-      ]
-    },
-    {
-      slug: "warranty-vs-insurance",
-      title: "Home warranty vs. homeowners insurance",
-      description: "Use a leaking dishwasher to see how repair costs and property damage may involve separate agreements, expenses and calls.",
-      intro: "Water spreads across your kitchen floor while the dishwasher runs. Once everyone is safe and the leak is under control, you have two questions. Who can fix the appliance? And who can help with the damaged flooring?",
-      category: "Basics",
-      tags: "insurance, water damage, service contracts, deductibles",
-      photo: "kitchen",
-      related: ["what-is-a-home-warranty", "plumbing-problems"],
-      blocks: [
-        { type: "heading", text: "Separate the cause from the damage" },
-        { type: "paragraph", text: "A home warranty may address a mechanical breakdown caused by ordinary use. If a technician traces the leak to a failed pump, the service contract is where you would look for the pump, the conditions for repair and the limits on payment." },
-        { type: "paragraph", text: "Homeowners insurance can help with damage to a home or belongings from events covered by the policy, such as a fire. Water damage depends on the cause and policy wording. An insurer might treat a sudden release of water differently from moisture that has been seeping under the floor for months." },
-        { type: "heading", text: "Keep two sets of questions handy" },
-        { type: "list", text: "Ask the warranty provider how to arrange a diagnosis and whether the appliance, part and labor qualify.\nAsk your insurer about notice deadlines, documentation, temporary measures and coverage for the damaged floor or cabinets.\nRequest an itemized estimate that separates appliance work, drying and repairs to surrounding materials." },
-        { type: "paragraph", text: "A service call fee and an insurance deductible work differently. A fee may be due when you request a warranty visit. A deductible is the share of an insured loss you bear under your policy. Read both documents before estimating your expenses." },
-        { type: "heading", text: "Record what happened while it is fresh" },
-        { type: "paragraph", text: "From a safe place, write down when you noticed the water and which rooms it reached. Take pictures if safe and keep receipts for emergency help. Notify the relevant companies promptly. Waiting for an appliance diagnosis could delay time-sensitive steps with the insurer." },
-        { type: "callout", text: "Save the service contact and insurance claims number in separate phone entries. Label each with the property address. A home warranty cannot take the place of homeowners insurance, and neither document guarantees payment for this example." }
-      ]
-    },
-    {
-      slug: "how-plans-work",
-      title: "How home warranty plans work",
-      description: "Follow a sample dryer breakdown from enrollment and service scheduling to a repair decision, follow-up visit or replacement offer.",
-      intro: "You choose a plan, make the first payment and put the paperwork away. Months later the dryer tumbles through a full cycle, but the towels come out damp. Here\u2019s how a service agreement might work from that first payment to the next load of laundry.",
-      category: "Basics",
-      tags: "enrollment, repair, replacement, service process",
-      photo: "laundry-room",
-      related: ["waiting-periods", "request-warranty-service"],
-      blocks: [
-        { type: "heading", text: "Before anything breaks" },
-        { type: "paragraph", text: "Check the plan summary for your property address, chosen options and the first date you can use the service. A laundry package might appear on a comparison chart even though your own selection includes only kitchen appliances. Save the confirmation and the full agreement together." },
-        { type: "paragraph", text: "Find out how the provider handles maintenance. Keep records of work on the dryer and exhaust vent. They can help a technician understand what has changed and may matter if the contract requires evidence of upkeep." },
-        { type: "heading", text: "When you need a visit" },
-        { type: "paragraph", text: "Follow the reporting instructions in your agreement. Tell the provider what happened and when you first noticed it. Ask about fees and who schedules the technician. Some providers assign a contractor and require specific permission before you can use someone else." },
-        { type: "paragraph", text: "The technician\u2019s job is to find the cause. The provider then evaluates the findings against the agreement. A failed heating component and a maintenance issue involving a blocked vent could produce a similar complaint and very different decisions." },
-        { type: "heading", text: "When the provider responds" },
-        { type: "list", text: "For a repair, confirm the authorized work, who orders parts and when to expect an update.\nFor a replacement, ask about the model, size, vent connection, delivery and removal of the old machine.\nFor a payment offer, ask how it was calculated and whether accepting it ends any further service on that appliance.\nFor a denial, ask for the diagnosis and the specific contract language behind the decision." },
-        { type: "callout", text: "Keep the work order after the visit. If the same symptom comes back, give the provider the original reference number and ask whether a return visit qualifies under its workmanship terms before paying another fee." }
-      ]
-    },
-    {
-      slug: "what-warranties-cover",
-      title: "What does a home warranty typically cover?",
-      description: "Compare home systems, appliances and optional equipment. Learn why a category name alone can leave important parts of a repair unresolved.",
-      intro: "A plan might list plumbing, cooling and kitchen appliances in three tidy rows. Your home has two air conditioners, an outdoor kitchen and a pool. Walk through the property with the agreement in hand to see how much of that equipment qualifies.",
-      category: "Basics",
-      tags: "systems, appliances, pool equipment, optional coverage",
-      photo: "pool",
-      related: ["refrigerator-problems", "common-exclusions"],
-      blocks: [
-        { type: "heading", text: "List the systems that serve the house" },
-        { type: "paragraph", text: "Start with heating and cooling, electrical equipment, plumbing and hot water. Record the type and number of units for each. A heat pump serving the entire house, a small ductless unit in an addition and a window air conditioner can have different definitions in a contract." },
-        { type: "paragraph", text: "Look for boundaries. For plumbing, find where eligible lines begin and end. For cooling, check the treatment of ducts, refrigerant and controls. In a condominium, identify the equipment shared with other owners and ask the association who is responsible for each part." },
-        { type: "heading", text: "Check appliances one room at a time" },
-        { type: "paragraph", text: "A kitchen package may name a refrigerator, dishwasher, range and built-in microwave. Laundry appliances may appear in another tier. Look for restrictions on how the equipment is installed, where it sits and whether the agreement distinguishes residential and commercial models." },
-        { type: "paragraph", text: "A refrigerator is a useful test. Search the equipment section for the cooling components, then look separately for the ice maker and dispenser. Read the exclusions and any limits that apply across all appliances." },
-        { type: "heading", text: "Look beyond the standard list" },
-        { type: "list", text: "For a pool and spa, ask whether the pump, heater and controls qualify and whether the systems share equipment.\nFor a second refrigerator, confirm the permitted location and number of units.\nFor a detached guest space, check the property definition before adding individual appliances." },
-        { type: "paragraph", text: "Optional equipment may require an extra purchase by a particular date. Make sure the exact option appears on the written confirmation." },
-        { type: "callout", text: "Mark each item as included, excluded or still unclear. For anything unclear, send the provider the model and location and ask which paragraph applies. Keep the answer with your inventory." }
-      ]
-    },
-    {
-      slug: "service-call-fees",
-      title: "Understanding home warranty service call fees",
-      description: "Find out when a service fee may apply, how providers count visits and what to ask about repeat calls or problems involving two trades.",
-      intro: "Your kitchen sink drains slowly and your dishwasher leaves water in the tub. You describe both problems in one phone call. How many service fees will you owe? It depends on how the contract counts requests and who needs to investigate.",
-      category: "Costs",
-      tags: "trade call, service fees, visits, repeat repairs",
-      photo: "arrival",
-      related: ["coverage-limits", "compare-home-warranties"],
-      blocks: [
-        { type: "heading", text: "Find the event that triggers a fee" },
-        { type: "paragraph", text: "A service call fee is a separate charge you may owe when you use your plan. Look for the words service request, dispatch, visit and trade in the definitions. A trade is a field of work, such as plumbing or appliance repair." },
-        { type: "paragraph", text: "A plan that charges by trade could treat the kitchen problems as separate requests if both a plumber and an appliance technician need to visit. Another agreement might use a different rule. Tell the provider about both symptoms together and ask whether a single technician can investigate both." },
-        { type: "heading", text: "Check the payment and cancellation rules" },
-        { type: "list", text: "Is the fee collected when I open the request, when someone is assigned or at the appointment?\nWhat happens if the technician finds an excluded problem or cannot reproduce the fault?\nIf I need to reschedule, when is the last opportunity to change the appointment without a charge?\nDoes a second opinion require another payment?" },
-        { type: "heading", text: "Distinguish a return visit from a new issue" },
-        { type: "paragraph", text: "Suppose a contractor orders a part after the first visit. Ask whether installation will continue under the same work order. If the dishwasher stops draining again after that repair, find the workmanship provision and check when the follow-up window starts." },
-        { type: "paragraph", text: "A new symptom can change the answer. A door latch that breaks later may require a separate request even though the same appliance was recently serviced." },
-        { type: "callout", text: "Compare plans using one quiet year and another with two unrelated service requests. For each, add the plan price, selected options and all fees that would apply. Keep a separate line for work the contract leaves to you." }
-      ]
-    },
-    {
-      slug: "coverage-limits",
-      title: "Home warranty coverage limits explained",
-      description: "Learn to spot per-item limits, smaller limits on individual services and shared caps. Follow a sample repair through an itemized estimate.",
-      intro: "An air conditioner needs a major repair. The estimate includes a part, labor, refrigerant and work to reach the unit. Even when the provider approves the main repair, the agreement may place different limits on those lines.",
-      category: "Costs",
-      tags: "payment caps, sublimits, estimates, replacement",
-      photo: "hvac",
-      related: ["service-call-fees", "water-heater-repairs"],
-      blocks: [
-        { type: "heading", text: "Identify what each limit belongs to" },
-        { type: "paragraph", text: "A coverage limit is the most a provider agrees to contribute under a particular rule. One limit might apply to each item, another to a whole group of equipment and another to the entire contract term. An aggregate limit means several eligible expenses share the same allowance." },
-        { type: "paragraph", text: "Look for a smaller limit within a category, sometimes called a sublimit. A cooling section might include a separate restriction on ductwork. Find out whether amounts paid under the smaller limit also reduce the larger allowance." },
-        { type: "heading", text: "Follow a repair through the estimate" },
-        { type: "paragraph", text: "Imagine the same air conditioner needed service earlier in the year. Before comparing the new estimate with a figure in the brochure, request the amount already applied to that unit and the balance available under each relevant limit." },
-        { type: "list", text: "Mark each charge as authorized, excluded or pending a decision.\nConfirm which limit applies to parts, diagnosis and labor.\nCheck for separate charges for access, permits, disposal and code-related changes.\nAsk whether the service fee affects the calculation or appears separately on your bill." },
-        { type: "heading", text: "Make sense of a replacement offer" },
-        { type: "paragraph", text: "The headline cap tells you little about which appliance or system a provider may offer. Find the definition of comparable equipment. Capacity, dimensions and installation requirements can matter more than a brand name when fitting a replacement into an existing space." },
-        { type: "paragraph", text: "For a payment in place of service, ask about the provider\u2019s cost basis. The amount it calculates may differ from your local retail estimate. Ask who would be responsible for sourcing and installing the replacement." },
-        { type: "callout", text: "Before authorizing work, get the provider\u2019s contribution, your expected balance and any unresolved charges in writing. Check when each limit resets and keep the figures with the completed invoice." }
-      ]
-    },
-    {
-      slug: "common-exclusions",
-      title: "Common home warranty exclusions to look for",
-      description: "Learn how the cause of a failure, equipment location, maintenance and work outside the repair can affect what a service contract pays.",
-      intro: "Two washing machines stop spinning on the same day. One has a worn drive component. The other was damaged while being moved. Both owners see the same symptom, yet a contract written for ordinary wear may treat the two cases differently.",
-      category: "Basics",
-      tags: "exclusions, maintenance, installation, pre-existing conditions",
-      photo: "laundry",
-      related: ["how-plans-work", "read-a-contract"],
-      blocks: [
-        { type: "heading", text: "Read the reasons a failure can be excluded" },
-        { type: "paragraph", text: "Start with the definition of normal wear and the condition required at enrollment. Some agreements exclude faults that existed before coverage began. Others make distinctions based on whether someone knew about the problem or could have detected it. Keep inspection reports and repair records that establish a timeline." },
-        { type: "paragraph", text: "Read how the contract addresses accidental damage, incorrect installation, power events and missed maintenance. Providers can treat these causes differently. If an installer recently worked on the machine, keep the installer\u2019s own workmanship terms available too." },
-        { type: "heading", text: "Check the equipment and its location" },
-        { type: "paragraph", text: "Look at the appliance list and then read the general restrictions. A machine designed for commercial use may have different treatment even if it sits in a private laundry room. A second machine in a detached guesthouse may raise questions about both the covered address and the number of appliances." },
-        { type: "paragraph", text: "Separate issues that change performance from appearance alone. A scratched front panel and a latch that prevents the washer from starting warrant different descriptions." },
-        { type: "heading", text: "Consider what else the repair involves" },
-        { type: "list", text: "Would someone need to remove a countertop to reach a stacked pair?\nDoes a replacement require changes to surrounding cabinets or connections?\nIf water escaped, who will assess the flooring and nearby walls?\nDoes the provider require authorization before a contractor begins?" },
-        { type: "paragraph", text: "Some of these costs may fall outside the appliance benefit even if the part itself qualifies. Ask for a breakdown before agreeing to extra work." },
-        { type: "callout", text: "When a provider cites an exclusion, ask for the precise provision and the technician\u2019s findings. If the facts look incomplete, gather the relevant records and ask how to submit them for review within the required time." }
-      ]
-    },
-    {
-      slug: "ac-stops-working",
-      title: "What to do when your AC stops working",
-      description: "Prioritize safety during a cooling outage, collect useful details for an HVAC technician and check your service agreement before arranging a repair.",
-      intro: "If the house keeps getting hotter while the thermostat calls for cooling, take care of the people in it first. You can organize a service visit from a cooler place. You do not need to stay in an unsafe home to meet a contractor.",
-      category: "Repairs",
-      tags: "AC, HVAC, cooling, heat, service",
-      photo: "hvac",
-      related: ["request-warranty-service", "seasonal-maintenance"],
-      blocks: [
-        { type: "heading", text: "Find a cool place early" },
-        { type: "paragraph", text: "In extreme heat, move to an air-conditioned building such as a library, a local cooling center or a friend\u2019s home. Check on anyone who may need help relocating, especially older adults and young children. Confirm local opening hours and make arrangements for pets." },
-        { type: "callout", text: "Confusion, slurred speech or loss of consciousness in the heat can signal heat stroke. Call 911 immediately. Stay with the person, move them to a cooler spot if safe and start cooling with cold wet cloths while help is on the way." },
-        { type: "heading", text: "Describe what you noticed" },
-        { type: "paragraph", text: "If conditions are safe, note the thermostat mode, requested temperature and actual room temperature. Record the time and whether the number is climbing. Check for a posted power outage through your utility. Leave electrical panels, refrigerant lines and internal equipment to a qualified professional." },
-        { type: "list", text: "Is the problem throughout the house or in one area?\nIs air moving through the vents? Does it feel warm or unusually weak?\nWhen was the last filter change or professional service?\nIs an error message visible on the thermostat?" },
-        { type: "paragraph", text: "Avoid guessing about the cause. Weak airflow and warm air can have different explanations, and a service professional will need to examine the equipment." },
-        { type: "heading", text: "Plan for the wait" },
-        { type: "paragraph", text: "Tell the provider about current indoor conditions and any urgent circumstances. Ask how it prioritizes calls and what to do if an assigned technician cannot arrive promptly. Check authorization rules before arranging outside work when circumstances allow." },
-        { type: "paragraph", text: "Ask for the next update time and a contact if that time passes. Keep your alternative cooling arrangements available until the system is operating safely again. If parts are needed, confirm who will track the order and schedule the return visit." }
-      ]
-    },
-    {
-      slug: "refrigerator-problems",
-      title: "Common refrigerator problems and what to check",
-      description: "Learn when to protect food, which refrigerator symptoms to record and what to ask about the ice maker, cooling parts and service.",
-      intro: "A refrigerator light can work even when the food compartment is getting warmer. A low hum may be ordinary, while a steady climb on an appliance thermometer is a reason to act. Protect the food first, then work through the symptoms.",
-      category: "Repairs",
-      tags: "refrigerator, freezer, food safety, cooling, ice maker",
-      photo: "fridge",
-      related: ["what-warranties-cover", "request-warranty-service"],
-      blocks: [
-        { type: "heading", text: "Keep track of time and temperature" },
-        { type: "paragraph", text: "Keep the doors closed as much as possible. Check an appliance thermometer when available and move still-safe perishables to reliable cold storage below 40\xB0F. Write down the last time you knew the refrigerator was cold." },
-        { type: "callout", text: "FoodSafety.gov recommends discarding foods such as milk, eggs, meat and cooked leftovers after more than two hours at 40\xB0F or above. During a power outage, discard refrigerated perishables after four hours without power unless kept safely cold elsewhere. Never taste questionable food to decide if it is safe. When in doubt, discard it." },
-        { type: "heading", text: "Narrow down the symptom" },
-        { type: "paragraph", text: "Once the food is safe, look for clues you can see without moving the refrigerator or opening equipment panels. Consult the manual for the location of air vents and the meaning of any display messages." },
-        { type: "list", text: "If the freezer is cold and the refrigerator is warm, note whether containers block interior air vents.\nIf frost collects near the door, check whether a drawer or package keeps the seal from closing.\nIf only the dispenser or ice maker has stopped, note when the filter was last changed and whether cooling still works." },
-        { type: "paragraph", text: "A sound recording can help with an intermittent noise. Note when it happens, how long it lasts and whether opening the door changes it." },
-        { type: "heading", text: "Ask about the exact component" },
-        { type: "paragraph", text: "Check the manufacturer\u2019s paperwork for any remaining parts coverage. Then look at your service contract for separate treatment of cooling, water dispensing and ice production. Ask if a garage unit qualifies under the same terms as the main kitchen refrigerator." },
-        { type: "paragraph", text: "Record the model, current readings and first signs of trouble before calling. Ask about food loss separately and keep grocery receipts without assuming reimbursement." }
-      ]
-    },
-    {
-      slug: "water-heater-repairs",
-      title: "Understanding water heater repairs and replacement",
-      description: "Know which hot water symptoms to report, when to leave the area and how to compare the parts, installation and disposal in a repair proposal.",
-      intro: "A shower that turns cold halfway through and a house with no hot water at any faucet give a plumber different leads. The most helpful thing you can bring to a service call is a clear account of what has changed.",
-      category: "Repairs",
-      tags: "water heater, hot water, tankless, leaks, replacement",
-      photo: "water-heater",
-      related: ["plumbing-problems", "coverage-limits"],
-      blocks: [
-        { type: "heading", text: "When to get immediate help" },
-        { type: "callout", text: "If you suspect a gas leak, get everyone out immediately. Avoid phones, switches, flames and electrical devices in the area. Call 911 from a safe location well away from the suspected leak. Stay away until responders say it is safe." },
-        { type: "paragraph", text: "Keep clear of escaping hot water, steam and standing water near electrical equipment. Get urgent professional help for an active leak. Never delay emergency action to obtain warranty approval. Leave burners, wiring, pressure relief devices and internal parts to a qualified professional." },
-        { type: "heading", text: "Describe the pattern and equipment" },
-        { type: "paragraph", text: "A storage water heater keeps a supply of heated water ready. A tankless unit heats water as it flows. A plumber will want to know which type you have, the fuel source and whether household demand has recently changed." },
-        { type: "list", text: "Does the problem affect a single shower or several fixtures?\nWas someone also running the dishwasher or washing clothes when the hot water ran out?\nDid an error message appear? Is there a new sound or a visible drip?\nCan you find the model number, tank capacity and installation date in your records?" },
-        { type: "paragraph", text: "A failed heating element in an electric unit can reduce available hot water. A leaking connection and a leaking tank can both leave water nearby. An inspection helps distinguish repairable components from problems that may require replacing the unit." },
-        { type: "heading", text: "Read the proposed scope of work" },
-        { type: "paragraph", text: "Ask for the diagnosis and an estimate that separates the unit or part, labor, connections, venting, permits and removal. Compare each line with the contract and the manufacturer\u2019s warranty. If replacement comes up, ask how the proposed model will handle your household\u2019s busiest hour." },
-        { type: "paragraph", text: "Before the visit ends, request the recommended upkeep schedule for your model and save it with the final service record." }
-      ]
-    },
-    {
-      slug: "first-time-buyers",
-      title: "A first-time buyer\u2019s guide to home warranties",
-      description: "Use your inspection report, appliance records and final walk-through to evaluate a home warranty offered during a home purchase.",
-      intro: "Your offer has been accepted and the seller has offered a home warranty. Before choosing a plan, find out which systems come with the house, which need attention now and which already have protection that can transfer to you.",
-      category: "Buying & selling",
-      tags: "first home, buyers, inspection, closing, budget",
-      photo: "homeowners",
-      related: ["waiting-periods", "home-sellers"],
-      blocks: [
-        { type: "heading", text: "Use the inspection as a working document" },
-        { type: "paragraph", text: "Arrange an independent home inspection early enough to ask follow-up questions within your purchase deadlines. If possible, attend and ask the inspector to identify the equipment, explain significant findings and point out anything that could not be tested." },
-        { type: "paragraph", text: "Sort the report into working equipment, known problems and open questions. If the air conditioner could not be tested because of cold weather, ask your inspector and agent how to resolve that uncertainty. A future service contract may exclude a condition that began before coverage." },
-        { type: "heading", text: "Collect the papers that matter" },
-        { type: "list", text: "Ask for installation receipts, manuals and service records for major equipment.\nCheck whether appliance and builder warranties transfer and whether you need to register.\nRequest the proposed service contract for your address and the exact plan the seller offered.\nConfirm who pays the purchase price, which options are included and who pays service fees after closing." },
-        { type: "paragraph", text: "If you are buying a condo, ask the association who handles the plumbing, comfort systems and other equipment that serves multiple homes. This helps you spot gaps or duplicate expenses." },
-        { type: "heading", text: "Plan for the first months" },
-        { type: "paragraph", text: "List the costs you may still face after moving in. Think about scheduled maintenance, items outside the plan, service fees and the amount above any payment limit. Leave room in the budget for an urgent repair while you wait for a coverage decision." },
-        { type: "paragraph", text: "At the final walk-through, check that promised repairs are complete and agreed appliances remain in place. Bring any mismatch to your agent or seller promptly." },
-        { type: "callout", text: "Put the effective date, reporting instructions and first renewal reminder on your calendar. Save a copy of the agreement somewhere you can reach on moving day, even before the home internet is connected." }
-      ]
-    },
-    {
-      slug: "home-sellers",
-      title: "Home warranties for sellers, from listing to closing",
-      description: "Learn how seller coverage, a buyer\u2019s plan and a transfer of an existing contract can differ. Prepare useful documents for the handoff.",
-      intro: "A buyer asks whether a home warranty comes with your house. You already have a service agreement, and your agent has mentioned coverage during the listing period. Before you answer, check which of three arrangements the buyer could receive.",
-      category: "Buying & selling",
-      tags: "sellers, listing, closing, transfers, buyer plans",
-      photo: "dusk",
-      related: ["first-time-buyers", "read-a-contract"],
-      blocks: [
-        { type: "heading", text: "Decide which arrangement you mean" },
-        { type: "list", text: "Listing coverage may give the seller access to certain services while the property is on the market. Ask when it ends and whether it depends on ordering a buyer\u2019s plan.\nA new buyer\u2019s plan can begin around closing under its own terms. Confirm who selects it, places the order and pays.\nA transfer may give the next owner the remaining term of an existing agreement. Check notice requirements, deadlines and any fee." },
-        { type: "paragraph", text: "Compare the equipment lists for each stage. For instance, heating and cooling may be optional for the seller even when the buyer\u2019s selection includes them. Find out how a delayed closing, a change of buyer or an expired listing would affect the dates." },
-        { type: "heading", text: "Keep outstanding repairs visible" },
-        { type: "paragraph", text: "Imagine a dishwasher begins leaking before an open house. Arrange prompt help, tell your real estate professional and keep the diagnosis, invoices and any provider decision. Ask your agent or qualified local adviser how the issue affects your obligations in the sale." },
-        { type: "paragraph", text: "Address known problems directly in the transaction. A service agreement can exclude faults that predate coverage. If the parties agree to specific repairs, document the work and make the records available for the final walk-through." },
-        { type: "heading", text: "Prepare a useful handoff" },
-        { type: "paragraph", text: "Ask the provider for a confirmation showing the new owner, property address, dates and chosen options. If a repair is still in progress, ask who may approve further work, who pays outstanding charges and how the next appointment will be arranged." },
-        { type: "callout", text: "Give the buyer the current agreement, service instructions and relevant maintenance receipts with private billing information removed. Keep your own copy of transfer or cancellation confirmation and verify when any recurring payments will end." }
-      ]
-    },
-    {
-      slug: "compare-home-warranties",
-      title: "How to compare home warranty plans side by side",
-      description: "Build a practical comparison using the equipment you own, the full cost over a common period and a repair scenario you can test against each contract.",
-      intro: "Suppose one plan lists more appliances and another has a lower service fee. Which fits your home better? A short comparison built around your own kitchen, laundry room and mechanical equipment can answer more than a count of the listed items.",
-      category: "Costs",
-      tags: "comparison, plan price, service fees, limits, add-ons",
-      photo: "kitchen",
-      related: ["what-is-a-home-warranty", "questions-before-buying"],
-      blocks: [
-        { type: "heading", text: "Use the same property and time period" },
-        { type: "paragraph", text: "Request written terms for the same address, start date and property type. Check the length of each contract. If one price is monthly and another is annual, total the actual payments due over a common period. Flag any difference in how many months you can request service." },
-        { type: "paragraph", text: "Give each plan a column on a sheet of paper. Across the top, write the date and version of the agreement so that a later revision does not get mixed into the comparison." },
-        { type: "heading", text: "Give each priority its own row" },
-        { type: "list", text: "Put your most important equipment first. Name the type, location and number of units.\nRecord which parts qualify, any extra option needed and the maximum contribution.\nAdd the service fee, rules for repeat visits and any charges for work outside regular hours.\nInclude the provider\u2019s contractor selection process and what happens if nobody is available nearby.\nRecord cancellation terms, renewal timing and any notice deadline." },
-        { type: "paragraph", text: "Use a question mark for missing information. Entering a zero for an unknown charge can make an incomplete quote look cheaper." },
-        { type: "heading", text: "Test a real inconvenience" },
-        { type: "paragraph", text: "Imagine your built-in oven fails just before a holiday. Use each contract to trace how you would report it, who diagnoses it and what happens if the part is unavailable. Check whether a replacement would include fitting it into your cabinetry." },
-        { type: "paragraph", text: "Now consider a year with no service visits. Compare what you would pay in that case with what you could put aside for future repairs. The comparison should reflect how comfortable you are arranging service yourself." },
-        { type: "callout", text: "Circle the two unanswered questions most likely to change your decision. Request written answers with the relevant sections before selecting a plan." }
-      ]
-    },
-    {
-      slug: "waiting-periods",
-      title: "How home warranty waiting periods work",
-      description: "Distinguish enrollment, payment, effective dates and service eligibility. See why the date a problem first appears can matter.",
-      intro: "You enroll on a Monday, the first payment clears Tuesday and the confirmation arrives Wednesday. Which date tells you when you can request service? Some agreements have a waiting period, so you need the dates and definitions in the contract.",
-      category: "Basics",
-      tags: "start date, waiting period, enrollment, eligibility",
-      photo: "home",
-      related: ["common-exclusions", "first-time-buyers"],
-      blocks: [
-        { type: "heading", text: "Put four dates on one calendar" },
-        { type: "paragraph", text: "A waiting period is an interval before certain benefits become available. The event that starts it can vary. Write down the order date, the date the provider received payment, the first eligible date for service and the end of the term." },
-        { type: "paragraph", text: "Ask the provider to confirm the exact calendar dates in writing. Check whether the waiting period falls within the stated term and whether any optional coverage starts later. If you purchased through a home sale, find out whether the closing date controls the start." },
-        { type: "heading", text: "Consider a problem that starts early" },
-        { type: "paragraph", text: "Imagine your refrigerator begins losing temperature while you are waiting. You manage to move your food to safe storage and a technician becomes available the following week, after the first service date. The timing of the visit alone may tell you very little about eligibility." },
-        { type: "paragraph", text: "The agreement may look at when a malfunction began, when it was detectable and what you knew about it. Preserve the first symptoms and dates, report them accurately and seek prompt help. Delaying a call until the waiting period ends could leave the original problem excluded and allow more damage." },
-        { type: "heading", text: "Check changes and renewals" },
-        { type: "list", text: "If closing moves, who updates the provider and issues a corrected confirmation?\nIf you add another appliance later, when do its benefits begin?\nDoes uninterrupted renewal have different rules from starting again after a gap?\nWhat is the reporting deadline for a problem discovered just before expiration?" },
-        { type: "callout", text: "Make a short plan for the gap. Keep repair contacts, manufacturer warranty information and emergency funds accessible. When the final confirmation arrives, compare it with your calendar and resolve any conflicting dates promptly." }
-      ]
-    },
-    {
-      slug: "request-warranty-service",
-      title: "How to request home warranty service",
-      description: "Prepare a useful breakdown report, ask about authorization and fees and keep clear records from the first call through the repair.",
-      intro: "The washing machine stopped partway through a load. You have a model number, an error message and a phone full of pictures. A concise report will help the service team decide who to send and what information the technician needs.",
-      category: "Repairs",
-      tags: "service request, diagnosis, authorization, follow-up",
-      photo: "support",
-      related: ["service-call-fees", "electrical-problems"],
-      blocks: [
-        { type: "heading", text: "Start with safety and the correct contact" },
-        { type: "paragraph", text: "For a fire, suspected gas leak or immediate danger, get to safety and call 911. Never wait for a warranty response to handle an emergency. Once the situation is safe, use the service instructions in your active agreement to reach the company responsible for your plan." },
-        { type: "paragraph", text: "Check the reporting deadline and whether there is a separate procedure for urgent problems. If you need an outside contractor, ask what permission and documentation you need before work starts whenever circumstances allow." },
-        { type: "heading", text: "Give the provider a clear report" },
-        { type: "list", text: "Confirm the property address, contract number and best way to reach you.\nName the equipment, its location and any model information you can safely obtain.\nDescribe what happened, the date it began and any message displayed.\nNote recent work, prior requests for the same problem and any access restrictions." },
-        { type: "paragraph", text: "For example, tell the provider that the washer filled and stopped before the spin cycle on Saturday morning. Include the exact error code if available. Leave the cause open for the technician to investigate." },
-        { type: "heading", text: "Confirm the arrangement before you hang up" },
-        { type: "paragraph", text: "Ask for a reference number, the applicable fee, the name of the assigned company and the expected next contact. Check who to call if the appointment is missed or the problem gets worse." },
-        { type: "paragraph", text: "At the visit, request an itemized explanation of the diagnosis and any work requiring separate approval. Confirm which costs remain yours before agreeing to nonurgent extras. If a part is on order, ask who will schedule installation." },
-        { type: "callout", text: "Save the invoice with the completion date, parts installed and follow-up instructions. If the problem returns, refer to the first request and ask about the deadline for reporting a recurring issue." }
-      ]
-    },
-    {
-      slug: "read-a-contract",
-      title: "How to read a home warranty contract",
-      description: "Review the agreement page by page with a sample dishwasher repair. Find definitions, limits, service rules, renewal dates and cancellation terms.",
-      intro: "A long service agreement is easier to read with one question in mind. If the dishwasher stops draining next month, what would you actually do? Trace the answer through the document and mark the sections you would need on a busy evening.",
-      category: "Basics",
-      tags: "contract language, terms, exclusions, cancellation, renewal",
-      photo: "homeowners",
-      related: ["questions-before-buying", "coverage-limits"],
-      blocks: [
-        { type: "heading", text: "Check that you have the right version" },
-        { type: "paragraph", text: "Start with the schedule or confirmation page. Match the property address, plan name, selected options, fees and dates to your written quote. Look for state-specific pages and amendments that change the main text. Ask for any referenced documents that are missing." },
-        { type: "paragraph", text: "Make sure you know which company is responsible for performing the agreement and which handles service calls. The company selling a plan may give you a different contact for repairs." },
-        { type: "heading", text: "Read the definitions with the equipment list" },
-        { type: "paragraph", text: "Find dishwasher in the contents or use the document search. Note whether the contract lists eligible components individually or describes a broad category followed by exceptions. Look up defined terms such as breakdown, normal wear and pre-existing condition." },
-        { type: "paragraph", text: "Return to the example. A failed drain pump, a filter that needs cleaning and a blockage in a household drain could all leave standing water in the tub. Follow the appliance, maintenance and plumbing sections to see how each cause might be handled." },
-        { type: "heading", text: "Mark what happens after diagnosis" },
-        { type: "list", text: "Find who selects the contractor and gives approval for the repair.\nCheck how service fees, payment limits and extra labor are calculated.\nRead the rules for a replacement or payment when repair is impractical.\nLocate the review process and deadlines if you disagree with a decision." },
-        { type: "heading", text: "Read the last pages now" },
-        { type: "paragraph", text: "Look for automatic renewal, notice requirements, cancellation methods, possible fees and how a refund would be calculated. Copy important deadlines into your calendar and set reminders early enough to respond." },
-        { type: "callout", text: "Write the relevant page numbers next to your dishwasher example. If two sections appear to conflict, ask the provider to explain in writing which provision applies to your address and plan." }
-      ]
-    },
-    {
-      slug: "plumbing-problems",
-      title: "Common plumbing problems in American homes",
-      description: "Identify clues to a running toilet, slow drain or hidden leak. Learn when to seek urgent help and what to record for a service request.",
-      intro: "A higher water bill, a toilet that refills late at night and a damp spot under a sink are easy to notice at different times. Keeping a short record can help a plumber decide whether the clues belong together.",
-      category: "Repairs",
-      tags: "plumbing, leaks, drains, toilets, water use",
-      photo: "plumbing",
-      related: ["water-heater-repairs", "warranty-vs-insurance"],
-      blocks: [
-        { type: "heading", text: "Act quickly on water or sewage" },
-        { type: "paragraph", text: "If water is spreading, get urgent plumbing help. Stay out of standing water near electrical equipment. If sewage comes up through a drain, stop using water and flushing toilets, keep people and pets away and contact your local wastewater utility or an appropriate emergency professional." },
-        { type: "paragraph", text: "Protecting people comes first. Once it is safe, notify the relevant service provider and insurer promptly. Record when you noticed the problem and photograph damage only from a safe location." },
-        { type: "heading", text: "Look for leaks you might miss" },
-        { type: "paragraph", text: "A worn toilet flapper can let water escape from the tank into the bowl. For a standard tank toilet, EPA WaterSense suggests adding a few drops of food coloring to the tank. Wait ten minutes without flushing. Color appearing in the bowl indicates a leak. Flush immediately after checking to prevent stains." },
-        { type: "paragraph", text: "For unexplained increases in usage, compare two readings from a safely accessible meter two hours apart while no one uses water. Remember automatic irrigation and ice makers. If the meter changes with all water use paused, ask your utility or plumber to investigate." },
-        { type: "heading", text: "Describe the location and timing" },
-        { type: "list", text: "Does the sink drain slowly every time or only while another fixture is running?\nIs the moisture visible at a connection, underneath the cabinet or on a ceiling below?\nIs a single drain affected, or have several fixtures changed at once?" },
-        { type: "paragraph", text: "Report what you already observed without recreating a leak. Include any earlier repair dates and the location of nearby shared lines if known." },
-        { type: "callout", text: "Ask the provider to separate the plumbing repair from the cost of reaching the pipe and restoring the area afterward. Check any restrictions on exterior lines, drain clearing and damage to cabinets or flooring." }
-      ]
-    },
-    {
-      slug: "electrical-problems",
-      title: "Common electrical problems and warning signs at home",
-      description: "Recognize warning signs such as flickering lights and repeated breaker trips, know when to get help and prepare a useful report for an electrician.",
-      intro: "Lights dim when the microwave runs. An outlet has a dark mark around it. A breaker trips again. Each of these observations can help an electrician, and none requires you to open the panel or reproduce the problem.",
-      category: "Repairs",
-      tags: "electrical, breakers, wiring, outlets, home safety",
-      photo: "electrical",
-      related: ["request-warranty-service", "seasonal-maintenance"],
-      blocks: [
-        { type: "heading", text: "Recognize when to get out" },
-        { type: "callout", text: "If you see smoke or flames, suspect an electrical fire or face immediate danger, leave the home, stay outside and call 911 from a safe location. Keep away from standing water near electrical devices and never touch exposed wiring." },
-        { type: "paragraph", text: "A buzzing receptacle, a discolored wall plate, recurring flicker or a breaker that trips repeatedly deserves prompt attention. Stop using the affected equipment and contact a qualified electrician. Avoid touching a suspect outlet to see if it feels warm. Leave any damaged cord or device alone." },
-        { type: "heading", text: "Give the electrician a timeline" },
-        { type: "paragraph", text: "Think about what was happening when you first noticed the problem. A brief list can help distinguish a pattern involving one appliance from a wider issue. Use what you remember without turning equipment back on to investigate." },
-        { type: "list", text: "Which rooms, outlets or lights seemed affected?\nDid several devices lose power at the same time?\nHad any new appliance, renovation or electrical work preceded the change?\nDid your utility report a wider outage at the time?" },
-        { type: "paragraph", text: "Never bypass a protective device or repeatedly reset a breaker. Avoid using an extension cord to run a major appliance from another room. A professional can determine whether the issue involves the appliance, wiring, circuit capacity or another cause." },
-        { type: "heading", text: "Separate the repair from an upgrade" },
-        { type: "paragraph", text: "Once urgent safety needs are handled, contact the warranty provider using the agreement\u2019s instructions. Tell the provider about any emergency work and keep the electrician\u2019s report. Ask how authorization and review apply under those circumstances." },
-        { type: "paragraph", text: "A failed outlet, a problem inside the microwave and a proposed new circuit can fall under different terms. Request an itemized explanation of what restores function and what changes the electrical capacity of the house. Keep the completed work record with your home documents." }
-      ]
-    },
-    {
-      slug: "seasonal-maintenance",
-      title: "Seasonal home maintenance tips for homeowners",
-      description: "Plan HVAC service, check for water waste and keep laundry and safety routines on track with a practical four-season calendar.",
-      intro: "Use the first warm afternoon or the first cool night as a cue to look after the systems you will rely on next. Shift this calendar to match your local weather, the equipment you own and its manufacturer\u2019s instructions.",
-      category: "Maintenance",
-      tags: "seasonal checklist, HVAC, filters, leaks, dryer safety",
-      photo: "laundry-room",
-      related: ["ac-stops-working", "plumbing-problems"],
-      blocks: [
-        { type: "heading", text: "Spring brings cooling back into use" },
-        { type: "paragraph", text: "Book a professional cooling check before the first sustained heat. Ask the technician to review airflow, controls and drainage. Have them show you which filter fits and how to inspect it safely. Set a monthly reminder to check it and follow your equipment instructions for cleaning or replacement." },
-        { type: "paragraph", text: "As outdoor watering resumes, look for drips at hose connections and water pooling around irrigation heads. Record the location of anything unusual so it is easy to find again." },
-        { type: "heading", text: "Summer makes water use easier to see" },
-        { type: "paragraph", text: "Compare recent water bills with the same season last year. Allow for extra visitors and irrigation. Check toilet tanks for silent leaks and look under sinks for dampness when the area is safe. Ask your utility whether it can alert you to unusual water use." },
-        { type: "heading", text: "Fall is a good time to prepare for colder nights" },
-        { type: "paragraph", text: "Arrange heating service before cold weather arrives. Ask a qualified professional about any changes in noise, airflow or room temperatures since last season. In areas that freeze, plan to have outdoor irrigation equipment prepared for winter before the first hard freeze." },
-        { type: "heading", text: "Winter is a chance to review indoor routines" },
-        { type: "list", text: "Test smoke alarms monthly throughout the year, following the manufacturer\u2019s instructions.\nClean the dryer lint filter before and after each load. Arrange professional attention if drying takes longer or the vent needs cleaning.\nReview water heater maintenance instructions and schedule professional service for your model as needed." },
-        { type: "heading", text: "Keep a record you can use" },
-        { type: "paragraph", text: "Take a photo of each service receipt and name it with the date and equipment. Record who performed the work, what changed and when the next check is due. Routine care can be a separate expense even if you have a home warranty." }
-      ]
-    },
-    {
-      slug: "questions-before-buying",
-      title: "Questions to ask before buying a home warranty",
-      description: "Take these questions to a provider to confirm eligibility, repair rules, costs, exclusions and renewal terms before deciding whether to buy.",
-      intro: "A good conversation with a provider should leave you able to explain the agreement to someone else in your household. Bring your equipment list, one example of a repair you worry about and a place to write down page numbers.",
-      category: "Buying & selling",
-      tags: "shopping, quotes, plan questions, eligibility, renewal",
-      photo: "living",
-      related: ["compare-home-warranties", "read-a-contract"],
-      blocks: [
-        { type: "heading", text: "Does the plan fit my home?" },
-        { type: "list", text: "Which agreement applies to my address and property type? Can I review it before paying?\nWho is responsible for providing service, and how can I verify that company with the appropriate state agency?\nWhich units qualify if I have a detached garage, a second refrigerator or shared heating equipment?\nWhen can I first request service? How do inspection findings and earlier repairs affect eligibility?" },
-        { type: "heading", text: "What would I pay in a difficult year?" },
-        { type: "paragraph", text: "Ask for the total price over the term, including options and any charges associated with a payment schedule. Ask what you would owe if the first visit reveals an excluded problem. Check how the provider counts repeat visits, unrelated problems and multiple trades." },
-        { type: "paragraph", text: "Try a specific example. Suppose the refrigerator\u2019s cooling system fails and a replacement is proposed. Ask how the payment limit works, which features the replacement must have and who pays to deliver it and remove the old unit." },
-        { type: "heading", text: "What happens when I need help?" },
-        { type: "list", text: "How do I report an urgent problem outside normal office hours?\nWho finds a contractor, and what if no one nearby can come promptly?\nWhat permission do I need to arrange my own repair?\nHow can I get the diagnosis and request a review of a decision?" },
-        { type: "heading", text: "How will the agreement end?" },
-        { type: "paragraph", text: "Find out whether renewal is automatic, how you will learn about price changes and what notice is required to cancel. If you might move, ask whether the remaining term can transfer to a buyer." },
-        { type: "callout", text: "Ask for written confirmation of any answer that affects your decision. Compare the full agreement with your existing manufacturer warranties and the option of setting aside your own repair fund. Leave unresolved questions visible until you have the details." }
-      ]
-    }
-  ];
-
-  // src/guides.mjs
-  var heading = (text) => ({ type: "heading", text });
-  var paragraph = (text) => ({ type: "paragraph", text });
-  var list = (...lines) => ({ type: "list", text: lines.join("\n") });
-  var callout2 = (text) => ({ type: "callout", text });
-  var faq = (title, text) => ({ type: "faq", title, text });
-  var guides = [
-    {
-      slug: "air-conditioning",
-      title: "Air conditioning",
-      category: "Systems",
-      photo: "ac",
-      description: "Compare AC coverage for compressors, fans and refrigerant. Learn what to record when your air conditioner runs but the house stays warm.",
-      intro: "An air conditioner moves heat outdoors and removes moisture from the air. If air still comes through the vents, the blower may be doing its job even when the cooling system needs attention.",
-      related: ["ductwork", "heating"],
-      blocks: [
-        heading("When the thermostat never reaches its setting"),
-        paragraph("A central system relies on an indoor coil, an outdoor unit and a circuit of refrigerant between them. Restricted airflow, a fan that stops turning or a refrigerant leak can all leave rooms warm. A technician can check airflow and the refrigerant circuit before recommending parts."),
-        heading("Look past the AC listing"),
-        list(
-          "Match your equipment to the agreement. A fixed mini-split may qualify under terms that exclude a portable or window unit.",
-          "Look for the compressor, fan motors and coils among the eligible parts. Check for a separate allowance for refrigerant and exclusions for the lines that carry it.",
-          "If only one unit fails, ask who pays for changes needed to make the indoor and outdoor equipment work together."
-        ),
-        heading("Preparing for a cooling visit"),
-        paragraph("Record the thermostat setting, actual room temperature and which rooms feel warm. Tell the provider how many units you have and which one serves that area. Ask about the service fee and authorization before booking a contractor."),
-        callout2("Keep a record of filter changes and seasonal HVAC visits. Follow the filter instructions for your system and leave refrigerant testing to a qualified technician."),
-        heading("Common questions"),
-        faq("Does a warm upstairs mean the AC needs replacing?", "One uncomfortable floor may point to air distribution or a separate zone. Tell the technician if other floors are cooling normally."),
-        faq("Can I request a seasonal tune-up?", "Look for a maintenance benefit in writing. A breakdown agreement may exclude routine cleaning and filter changes.")
-      ]
-    },
-    {
-      slug: "heating",
-      title: "Heating systems",
-      category: "Systems",
-      photo: "hvac",
-      description: "Find the heating equipment named in a home warranty, from a furnace to a heat pump or boiler. Know what to mention when the heat cuts out.",
-      intro: "Furnaces send warm air through ducts. Boilers deliver heat through water or steam, while a heat pump can move heat into the house and reverse direction for cooling. Start with the type you have.",
-      related: ["air-conditioning", "ductwork"],
-      blocks: [
-        heading("What happens when the heat starts?"),
-        paragraph("A furnace might run its blower without producing heat, or it might shut down soon after starting. A technician can check the ignition system, controls and airflow. With a boiler, a cold room may lead the technician to check how hot water circulates to that part of the house."),
-        callout2("If you smell gas, leave without operating switches or using a phone indoors. If a carbon monoxide alarm sounds, get everyone outside immediately. In either emergency, call 911 from a safe location and wait for clearance to return."),
-        heading("Find the right equipment entry"),
-        list(
-          "For forced air, check whether the agreement includes the blower motor, igniter and controls.",
-          "For a boiler, ask about the circulating pump and any separate limit for hot water or steam heat.",
-          "Read the exclusions for chimneys, vent pipes and fuel storage tanks. These can fall outside a heating repair."
-        ),
-        heading("Service and seasonal care"),
-        paragraph("Give the provider your fuel type, the affected rooms and any visible thermostat message. Ask who can authorize a visit. Have heating equipment professionally inspected before the heating season and follow the manufacturer\u2019s filter schedule where applicable."),
-        heading("Common questions"),
-        faq("My heat pump still cools. Which section applies?", "Report which mode failed. Ask how the contract handles shared components and parts used only for one mode."),
-        faq("Does a working furnace qualify for an efficiency upgrade?", "An agreement for mechanical failures may leave efficiency upgrades to the homeowner. Ask about any equipment changes required for an approved repair.")
-      ]
-    },
-    {
-      slug: "plumbing",
-      title: "Plumbing",
-      category: "Systems",
-      photo: "plumbing",
-      description: "See how a home warranty may treat pipe leaks, drain stoppages and wall access. Prepare helpful details for a plumbing service request.",
-      intro: "Supply lines carry fresh water to your fixtures. Drain lines carry used water away. Knowing when a puddle appears helps a plumber distinguish a supply leak from a problem on the drain side.",
-      related: ["water-heaters", "garbage-disposals"],
-      blocks: [
-        heading("Where and when did you see water?"),
-        paragraph("A damp cabinet after the sink drains tells a different story from a steady drip while the faucet is off. A slow bathroom sink may involve a single drain, while several fixtures backing up together can point to a shared line. Avoid running more water to recreate a leak."),
-        heading("Separate the repair into three questions"),
-        list(
-          "What failed? Look for interior water lines, drainpipes and valves. A sink basin or worn caulk may be excluded even when a leaking pipe qualifies.",
-          "Can the plumber reach it? Check the terms for opening a wall, working through a slab and restoring finished surfaces.",
-          "What caused the blockage? Some agreements require an accessible cleanout and exclude root intrusion or foreign objects."
-        ),
-        heading("Give the plumber a useful starting point"),
-        paragraph("Describe the affected fixtures and any visible damage. Tell the provider if water is still escaping and ask about urgent service procedures. Keep photos if safe to take and check which work needs approval before repairs begin."),
-        callout2("Periodically check under sinks and around toilets for new moisture. A running toilet or persistent drip is worth investigating before it becomes a larger water bill."),
-        heading("Common questions"),
-        faq("Will a pipe repair include a damaged vanity?", "Cabinet damage is a separate expense. Review the provisions for resulting damage and ask for an itemized estimate."),
-        faq("Does coverage extend to the sidewalk?", "Look for the boundary in the plumbing section. Exterior water and sewer lines may require a separate option.")
-      ]
-    },
-    {
-      slug: "electrical",
-      title: "Electrical systems",
-      category: "Systems",
-      photo: "electrical",
-      description: "Learn what to ask about wiring, outlets, breakers and panel repairs. Recognize the difference between a component failure and a capacity upgrade.",
-      intro: "The electrical panel distributes power to individual circuits. A breaker can interrupt power to protect a circuit, so a trip alone does not establish that the breaker failed.",
-      related: ["ceiling-fans", "garage-door-openers"],
-      blocks: [
-        heading("A room loses power"),
-        paragraph("A group of dead outlets, a flickering fixture and a single appliance that will not turn on give an electrician different clues. Note which lights and outlets were affected and whether a high-demand appliance was running when the problem began."),
-        callout2("Stop using a hot, discolored or buzzing outlet. Leave repeated trips and panel work to a qualified electrician. Never remove the panel cover to take a photo for a service request."),
-        heading("Repair, overload or upgrade?"),
-        list(
-          "An agreement may include a failed breaker, an outlet, a wall switch or permanent wiring inside the home.",
-          "An overloaded circuit can trip while every component is working. Check how the agreement handles overloads and capacity changes.",
-          "Look for separate provisions on generator wiring, solar equipment, permits and work required to meet electrical codes."
-        ),
-        heading("Getting the right service"),
-        paragraph("Tell your provider if the issue affects a single appliance, several rooms or an outside structure. Ask which trade to request and whether a second service fee applies if the first technician refers you elsewhere."),
-        paragraph("During ordinary use, watch for plugs that fit loosely and outlet covers that show heat damage. Ask an electrician to evaluate recurring warning signs promptly."),
-        heading("Common questions"),
-        faq("Would a new EV charger count as a panel repair?", "Adding charging capacity is an installation project. Ask for its cost separately if an electrician also identifies a failed panel component."),
-        faq("What if the wiring runs through concrete?", "Look for access and restoration limits. Ask how much of the wall opening and finish work the provider would authorize.")
-      ]
-    },
-    {
-      slug: "water-heaters",
-      title: "Water heaters",
-      category: "Systems",
-      photo: "water-heater",
-      description: "Understand water heater repair questions for tank and tankless units, including heating elements, leaks, equipment size and replacement costs.",
-      intro: "A storage water heater keeps a supply of hot water ready. A tankless unit heats water as it flows. The difference matters when you are describing a cold shower or comparing contract language.",
-      related: ["plumbing", "heating"],
-      blocks: [
-        heading("Running out of hot water"),
-        paragraph("A tank that used to handle morning showers may now run cold halfway through the first one. An electric heating element or thermostat could be involved. If demand recently increased, the unit\u2019s capacity may also explain the change. Water on the floor calls for a separate check of the tank and its connections."),
-        heading("Read the equipment description closely"),
-        list(
-          "Confirm the type, fuel source and capacity. Some agreements set a maximum tank size or specify which tankless models qualify.",
-          "Check for the tank, heating elements, controls and circulating pump. Ask whether an expansion tank appears in the same section.",
-          "Look for exclusions for venting, flues and secondary storage tanks. Ask about permits and installation changes if replacement becomes necessary."
-        ),
-        heading("Requesting a diagnosis"),
-        paragraph("Tell your provider whether every tap is affected, when hot water runs out and whether there is a visible leak. Share any displayed error code. Ask how to handle an active leak promptly and who must approve work."),
-        callout2("Use the maintenance schedule for your exact heater. Ask a professional about sediment control for a storage tank or scale removal for a tankless unit. Keep the service record."),
-        heading("Common questions"),
-        faq("Only the shower is cold. Is the heater failing?", "Hot water elsewhere is a useful clue. Ask whether the plumber should inspect the shower valve before evaluating the heater."),
-        faq("What if my heater also warms the house?", "Check the space-heating section as well. A combined system can have a different limit from a unit supplying only household hot water.")
-      ]
-    },
-    {
-      slug: "refrigerators",
-      title: "Refrigerators",
-      category: "Kitchen",
-      photo: "fridge",
-      description: "Check home warranty terms for refrigerator cooling parts, ice makers and extra units. Learn what to record when food is no longer staying cold.",
-      intro: "Your refrigerator removes heat from the food compartments and releases it into the room. The light and display can still work while a cooling or airflow problem allows the temperature to rise.",
-      related: ["dishwashers", "electrical"],
-      blocks: [
-        heading("Which compartment is warming up?"),
-        paragraph("If the freezer stays cold while the refrigerator warms up, airflow between compartments may be restricted. If both compartments are warming, a technician may check the compressor and controls. An appliance thermometer gives you a more useful reading than the dial setting alone."),
-        callout2("The FDA recommends keeping the refrigerator at 40\xB0F or below and the freezer at 0\xB0F. Protect perishable food promptly. If you cannot tell how long perishables have been above 40\xB0F, discard them."),
-        heading("Check the appliance and its extras"),
-        list(
-          "Look for cooling components such as the compressor, fan motors and temperature controls.",
-          "Confirm how the agreement treats an integrated ice maker and water dispenser. Replacement water filters may count as maintenance.",
-          "A garage refrigerator, standalone freezer or wine cooler may need its own listing or optional coverage."
-        ),
-        heading("While arranging service"),
-        paragraph("Report both compartment temperatures, when they changed and any error message. Mention whether the appliance is built into cabinetry. Ask the provider to confirm service authorization before arranging a visit."),
-        paragraph("Keep interior vents clear when putting away groceries. Check door seals for debris and follow the model\u2019s instructions for cleaning accessible coils."),
-        heading("Common questions"),
-        faq("Does a cooling repair include spoiled groceries?", "Look for food loss in the provisions for secondary expenses. Some agreements exclude spoiled food even when the cooling repair qualifies."),
-        faq("What if only the ice maker stopped?", "Describe whether the dispenser still supplies water. Ask where the agreement draws the line between the appliance and the household supply line.")
-      ]
-    },
-    {
-      slug: "ovens-ranges",
-      title: "Ovens & ranges",
-      category: "Kitchen",
-      photo: "kitchen",
-      description: "Review oven and range coverage for heating elements, igniters and sensors. Learn what to ask about a cooktop, wall oven or separate warming drawer.",
-      intro: "A range combines a cooktop and an oven. In a kitchen with a wall oven and a separate cooktop, those same cooking functions may belong to two different appliances on your agreement.",
-      related: ["microwaves", "electrical"],
-      blocks: [
-        heading("Which cooking function failed?"),
-        paragraph("A working broiler and a cold bake cycle give a technician a useful starting point. In an electric oven, the bake element may need testing. In a gas oven, ignition can be a concern. An oven that heats but cooks unevenly may need its temperature sensor or controls checked."),
-        callout2("If you smell gas, leave immediately. Avoid switches, flames and phone use inside. Call 911 from a safe location and follow emergency instructions before arranging appliance service."),
-        heading("Review the appliance list"),
-        list(
-          "Look for the installed oven, range and cooktop. Check the entries for elements, ignition parts and temperature controls.",
-          "Check whether a separate warming drawer has its own listing. Some contracts exclude drawers installed outside the oven or range.",
-          "Ask how the provider distinguishes a functional failure from a cosmetic scratch or accidental damage to the cooking surface."
-        ),
-        heading("Preparing for a repair visit"),
-        paragraph("Share the fuel type, model and the mode that failed. For double ovens, identify the upper or lower chamber. Ask about approval for removing a built-in appliance and any cabinet changes needed for replacement."),
-        paragraph("After surfaces cool, follow the manual\u2019s instructions for spill cleanup. Check which products are appropriate for the cooktop finish and oven lining."),
-        heading("Common questions"),
-        faq("The oven clock works. Why is the oven cold?", "The display and heating parts have different jobs. Tell the technician whether the oven starts preheating or shows a fault code."),
-        faq("Do I need two requests for a separate cooktop and oven?", "Identify each model and symptom to your provider. Confirm the number of requests and service fees before scheduling.")
-      ]
-    },
-    {
-      slug: "dishwashers",
-      title: "Dishwashers",
-      category: "Kitchen",
-      photo: "kitchen",
-      description: "Understand dishwasher coverage for drain pumps, controls and wash components. See why a slow kitchen sink matters when a dishwasher stops draining.",
-      intro: "A dishwasher circulates water through spray arms to wash dishes, then pumps the used water out. A problem at the sink connection can leave water in the tub even if the dishwasher itself still works.",
-      related: ["garbage-disposals", "plumbing"],
-      blocks: [
-        heading("Water left after a cycle"),
-        paragraph("A small amount of water in the filter area can be normal on some models. Water across the tub floor after a completed cycle deserves attention. Possible causes include a blocked filter, a restricted drain hose, a jammed drain pump or an obstruction where the hose meets the disposal."),
-        heading("Where the repair may fall"),
-        list(
-          "For an installed dishwasher, check the appliance terms for the drain pump, wash motor and electronic controls.",
-          "A blocked household drain may fall under plumbing terms. Find out whether a separate service request would be needed.",
-          "Routine filter cleaning or clearing debris may be excluded. If the machine is portable, confirm that it meets the installation requirements."
-        ),
-        heading("What to tell the provider"),
-        paragraph("Describe how much water remains, whether the cycle completed and whether the sink also drains slowly. Mention any recent disposal replacement. Ask which technician to arrange before authorizing work."),
-        callout2("Check your manual for the filter type. Clean a user-removable filter as directed and load dishes so the spray arms can turn freely."),
-        heading("Common questions"),
-        faq("Should I run another cycle if water leaked onto the floor?", "Stop using the dishwasher and report the leak. Describe when water escaped during the previous cycle without trying to reproduce it."),
-        faq("My dishwasher drains, but the dishes still come out dirty. What should I report?", "Mention the cycle used, whether both racks are affected and any change in spray sounds. These details help separate loading or cleaning issues from a circulation problem.")
-      ]
-    },
-    {
-      slug: "microwaves",
-      title: "Built-in microwaves",
-      category: "Kitchen",
-      photo: "kitchen",
-      description: "See how microwave installation type affects home warranty questions. Check heating parts, door safety, service access and combination oven terms.",
-      intro: "A microwave uses a component called a magnetron to produce the energy that heats food. The light, fan and turntable can appear to work normally even when a meal comes out cold.",
-      related: ["ovens-ranges", "electrical"],
-      blocks: [
-        heading("When a microwave runs without heating"),
-        paragraph("The selected power level and operating mode affect how the oven heats. A technician can review the controls, door safety switches and heating components. A recent installation or a display message may also offer clues."),
-        callout2("Stop using a microwave with a damaged latch, hinge, door or seal. Contact the manufacturer or a qualified technician. Never remove the outer cover. High-voltage parts can be dangerous even after the oven is unplugged."),
-        heading("What counts as built-in?"),
-        list(
-          "Give the provider the model and installation type. An over-the-range microwave, a drawer model and a countertop unit placed on a shelf can have different eligibility.",
-          "Look for the magnetron, turntable motor and controls in the component terms. Check exclusions for accidental damage.",
-          "If the microwave includes a range hood, ask whether exhaust functions fall under a separate fan provision."
-        ),
-        heading("Service access and care"),
-        paragraph("Report which functions stopped working and any code you saw. Mention trim around the unit and ask if removal and reinstallation need advance approval. For routine care, wipe food residue from the interior and door edges as the manual directs."),
-        heading("Common questions"),
-        faq("Will a countertop microwave qualify with a trim kit?", "Show the provider the installation guide and model number. A trim kit alone may not meet the agreement\u2019s definition of a built-in appliance."),
-        faq("What if the microwave shares controls with a wall oven?", "Identify the combination model and the affected cooking mode. Ask which appliance limit applies to shared controls and whether both sections need inspection.")
-      ]
-    },
-    {
-      slug: "clothes-washers",
-      title: "Clothes washers",
-      category: "Laundry",
-      photo: "laundry",
-      description: "Compare washer terms for motors, drain pumps and accessories. Learn what a wet load, standing water or a stalled spin cycle can tell a technician.",
-      intro: "A washer fills, moves the load through water, drains and spins moisture out of the fabric. Two loads of soaking wet towels can point to different problems depending on how much water remains in the tub.",
-      related: ["clothes-dryers", "plumbing"],
-      blocks: [
-        heading("Did the tub empty?"),
-        paragraph("A drum full of water may point to a restricted drain hose, a clogged pump filter or a pump problem. An empty drum with heavy, wet laundry could reflect a low spin setting or an unbalanced load. A technician can check the drive system if the drum repeatedly fails to spin."),
-        heading("Check the machine and the connections"),
-        list(
-          "Look for the drive motor, drain pump and electronic controls in the washer terms.",
-          "Ask where the appliance coverage ends and household plumbing begins. A backed-up laundry drain can require a plumber.",
-          "Check for exclusions for maintenance, accessory storage pedestals and drawers. Ask who handles access to a stacked unit."
-        ),
-        heading("Before a technician arrives"),
-        paragraph("Tell the provider whether the washer is front-loading or top-loading, the stage where it stopped and any error code. Mention a locked door or water in the drum. Ask how to prepare for access and leave any heavy lifting to the service team."),
-        callout2("Follow load-size guidance and use the detergent type your machine requires. Check the manual before cleaning a drain filter, since access varies by model."),
-        heading("Common questions"),
-        faq("The problem only happens with a bulky blanket. What should I check?", "Compare the item with the washer\u2019s capacity and cycle guidance. A bulky item may prevent the load from balancing during spin."),
-        faq("Would a washer repair cover damaged flooring?", "Ask about resulting damage separately. Keep a record of the leak and ask which costs the appliance repair authorization includes.")
-      ]
-    },
-    {
-      slug: "clothes-dryers",
-      title: "Clothes dryers",
-      category: "Laundry",
-      photo: "laundry-room",
-      description: "Review clothes dryer coverage for heating and tumbling problems. Understand why vent cleaning and machine repairs can fall under different terms.",
-      intro: "A vented dryer tumbles laundry through warm air and sends damp air outdoors. A ventless model collects or drains condensed moisture. The drying method helps narrow down why a load stayed damp.",
-      related: ["clothes-washers", "electrical"],
-      blocks: [
-        heading("A full cycle leaves clothes damp"),
-        paragraph("If the drum turns without heat, a technician may inspect an electric heating element, a gas ignition component or a temperature control. If clothes feel warm and wet, restricted airflow may be a concern. Laundry that was unusually wet coming out of the washer can also take longer to dry."),
-        callout2("A blocked lint path is a fire hazard. Clean the lint filter before and after each load. Stop using a dryer that overheats or smells scorched and arrange a professional assessment."),
-        heading("Compare the dryer with its vent"),
-        list(
-          "Confirm the dryer type and look for the drum motor, belt and heating components in the appliance section.",
-          "Read the provisions for exhaust ducts and vent cleaning. An agreement can exclude the vent even if it includes the dryer.",
-          "Look for separate exclusions for accessory stands and storage drawers."
-        ),
-        heading("Requesting service"),
-        paragraph("Give the provider the fuel source, drying method and cycle setting. Note when drying times changed and when the vent was last professionally cleaned. Ask if a vent inspection and an appliance diagnosis require different appointments."),
-        heading("Common questions"),
-        faq("Should I describe a heat-pump dryer differently?", "Yes. Mention that it uses a heat pump and report any filter or water-container messages. Confirm that your specific dryer type qualifies."),
-        faq("Will a replacement match my washer?", "Ask how the agreement defines comparable features. Confirm the finish, dimensions, stacking compatibility and installation costs before accepting a replacement.")
-      ]
-    },
-    {
-      slug: "garage-door-openers",
-      title: "Garage door openers",
-      category: "Extras",
-      photo: "garage",
-      description: "Compare garage door opener coverage with terms for springs, tracks and door panels. Learn what to report when a door reverses or stops moving.",
-      intro: "The electric opener moves the door while springs counterbalance its weight. The motor, the door itself and the hardware that guides it may each have different treatment in a service contract.",
-      related: ["electrical", "ceiling-fans"],
-      blocks: [
-        heading("When the door stops or reverses"),
-        paragraph("A door that starts down and immediately reverses may have an obstruction in the path of its safety sensors. If the motor runs but the door stays still, the technician may need to inspect the drive and door hardware. A problem limited to one remote is another useful clue."),
-        callout2("Keep people clear of a malfunctioning door. Never bypass the safety sensors or adjust springs or cables yourself. Leave tensioned hardware to a trained garage door technician."),
-        heading("Read the opener provision"),
-        list(
-          "Look for the electric motor, drive mechanism and opener controls. Ask about safety sensors and wireless accessories.",
-          "Check the wording for extension and torsion springs. Some agreements specifically include them.",
-          "The door panels, rollers, guides and tracks can be excluded even when the opener qualifies."
-        ),
-        heading("Preparing for service"),
-        paragraph("Tell the provider whether the problem appeared with the wall control, a remote or both. Mention any blinking lights, a crooked door or an inaccessible vehicle. Ask about authorization and the cost of inspecting hardware outside the opener."),
-        paragraph("Follow the manufacturer\u2019s schedule for testing the reversing mechanism on a working door. Stop using the opener and arrange service if a safety test fails."),
-        heading("Common questions"),
-        faq("Does an opener listing include a detached garage?", "Check the agreement\u2019s property definition and the number of eligible garages. Identify the garage location when you request help."),
-        faq("We have two garage doors. Which details matter?", "Identify the affected bay and opener model. If multiple doors failed together, mention that to the provider before scheduling separate visits.")
-      ]
-    },
-    {
-      slug: "ceiling-fans",
-      title: "Ceiling fans",
-      category: "Extras",
-      photo: "electrical",
-      description: "Check the terms for a ceiling fan motor, controls and light kit. Learn what symptoms to describe when the blades stop or the fan starts wobbling.",
-      intro: "A ceiling fan circulates air around a room. Its motor, speed controls and light kit do different jobs, so a working light can leave you with a fan that still will not spin.",
-      related: ["electrical", "air-conditioning"],
-      blocks: [
-        heading("What changed in the room?"),
-        paragraph("A hum without movement can point to a control or motor problem. A new wobble can involve blade balance, loose hardware or the mounting point. If the fan and other lights in the room lose power together, an electrician may need to check the circuit."),
-        heading("Check where the fan appears"),
-        list(
-          "Look under ceiling fans or electrical equipment for a fixed fan motor and speed controls. Ask whether a receiver or handheld remote is included.",
-          "Check the treatment of an integrated light kit and replaceable bulbs. Burned-out bulbs may count as routine upkeep.",
-          "Check location requirements for outdoor fans and whether the agreement covers the mounting support or installation corrections."
-        ),
-        heading("Reporting a problem safely"),
-        paragraph("Turn off a fan that shakes or feels insecure and stay clear of it. Tell the provider the room, approximate ceiling height and whether you use a remote, pull chain or wall control. Ask about access equipment for a high ceiling before the appointment."),
-        callout2("For ordinary care, switch the fan off, wait for the blades to stop and follow the manufacturer\u2019s dusting instructions. Get help with hard-to-reach fans."),
-        heading("Common questions"),
-        faq("My fan works from the wall but the remote has stopped. Is the motor broken?", "A working wall control suggests the motor can still operate. Report which functions fail and check the remote battery guidance in your manual."),
-        faq("Does the same entry include a bathroom exhaust fan?", "A bathroom fan moves air out of the room through a vent. Look for an exhaust fan entry and check the terms for the connected vent separately.")
-      ]
-    },
-    {
-      slug: "garbage-disposals",
-      title: "Garbage disposals",
-      category: "Kitchen",
-      photo: "plumbing",
-      description: "Learn how disposal motor failures, jams and sink backups differ. Check the plumbing and appliance terms before requesting service for a disposal.",
-      intro: "A disposal uses a motor and grinding assembly to break down food scraps before water carries them into the drain. A slow sink can involve the disposal, the drain line or both.",
-      related: ["plumbing", "dishwashers"],
-      blocks: [
-        heading("A hum, a leak or a slow drain?"),
-        paragraph("A motor that hums without grinding may be jammed. Water inside the cabinet can come from a connection, the sink mounting point or the disposal body. If the dishwasher drains through the disposal, a blockage at that connection can also affect the wash cycle."),
-        callout2("Switch off a stalled disposal and never put your hands inside. If water is near electrical parts, stay clear of the equipment and seek qualified help."),
-        heading("Check the cause and location"),
-        list(
-          "Look for the installed disposal under plumbing or kitchen equipment. The motor and grinding mechanism may be eligible for a wear-related failure.",
-          "An object lodged in the unit may fall under a misuse or physical damage exclusion. Ask how the provider handles clearing a jam.",
-          "A blockage farther along the pipe may fall under drain stoppage terms, with separate access requirements."
-        ),
-        heading("A useful description for the service call"),
-        paragraph("Tell your provider whether the unit was silent, hummed or made a grinding noise. Mention any sink backup, recent installation or dishwasher drainage trouble. Ask whether a plumber can assess both the appliance and drain under one request."),
-        paragraph("For a working unit, follow its food restrictions, use cold water as the manufacturer directs and keep grease and cooking fat out of the drain."),
-        heading("Common questions"),
-        faq("Does an odor mean the motor is failing?", "Food residue can build up around the splash guard and grinding chamber. Follow the cleaning instructions for your model and report any continuing performance problem."),
-        faq("Is water under the sink enough to identify the repair?", "Several connections share the same cabinet. Record where you first saw water and leave the diagnosis to the technician.")
-      ]
-    },
-    {
-      slug: "ductwork",
-      title: "Ductwork",
-      category: "Systems",
-      photo: "ducts",
-      description: "Learn which duct leaks, breaks and connections to look for in a home warranty. Ask about access, insulation, cleaning and airflow concerns.",
-      intro: "Supply ducts carry conditioned air to rooms. Return ducts carry air back to the equipment. A loose connection along either path can affect comfort even when heating and cooling equipment starts normally.",
-      related: ["air-conditioning", "heating"],
-      blocks: [
-        heading("When one room feels different"),
-        paragraph("A room that stays warmer in summer and colder in winter may have a disconnected branch, a kink in flexible ductwork or a blocked register. Longstanding uneven temperatures can also reflect duct design. An HVAC technician can inspect connections and measure airflow to narrow down the cause."),
-        heading("Follow the duct from the unit to the room"),
-        list(
-          "Check for leaks or breaks in connected supply and return ducts. Look for the plenum, the large chamber where air enters or leaves the equipment.",
-          "Some agreements stop at the point where a duct meets a register. Check for separate terms on grilles, airflow dampers and their motors.",
-          "Review exclusions for collapsed or clogged ducts, insulation and routine cleaning. Ask about opening and restoring finished ceilings."
-        ),
-        heading("Map the problem before calling"),
-        paragraph("Make a short room-by-room list and note when airflow changed. Tell the provider if ducts run through an attic, crawl space or finished wall. Ask which inspection and access costs need authorization."),
-        callout2("Keep furniture clear of air returns and registers. At your next seasonal HVAC visit, ask the technician to check accessible duct connections. Leave difficult attic and crawl-space inspections to a professional."),
-        heading("Common questions"),
-        faq("Will a plan pay to seal my entire duct system?", "A contractor may recommend sealing several joints to improve efficiency. Ask for the cost of repairing any specific break separately from broader energy improvements."),
-        faq("Is a dryer exhaust duct part of the HVAC system?", "A dryer vent carries moist exhaust outdoors. Check the dryer and venting provisions, since an HVAC duct listing may apply only to heating and cooling air distribution.")
-      ]
-    },
-    {
-      slug: "pool-spa",
-      title: "Pool & spa equipment",
-      category: "Extras",
-      photo: "pool",
-      description: "Compare optional pool and spa equipment coverage for pumps, heaters and filtration. Find out why shared equipment and access can affect eligibility.",
-      intro: "A circulation pump moves water through the filter and back to the pool or spa. A heater may share the same water path. If you are considering an optional equipment plan, first find out which parts serve each body of water.",
-      related: ["plumbing", "electrical"],
-      blocks: [
-        heading("Reduced flow or a heater that stops"),
-        paragraph("Weak return flow can involve a restricted filter or a pump problem. If the spa heats but the pool stays cool, the technician will need to know whether they share a heater and circulation equipment. Note any visible alerts without opening the equipment."),
-        heading("Read the optional equipment schedule"),
-        list(
-          "Confirm that the option appears on the agreement. Look for the circulation pump motor, filter assembly and eligible heater types.",
-          "Check whether both the pool and built-in spa qualify if they use separate pumps. An additional selection may be required.",
-          "Look for restrictions on buried plumbing and exclusions for covers, cleaning equipment and chlorinators. Ask about any separate terms for a portable spa."
-        ),
-        heading("What the service provider needs"),
-        paragraph("Report which feature stopped, which equipment serves it and where technicians can access the equipment pad. Ask who can authorize a pool specialist and how the equipment limit applies if more than one part has failed."),
-        callout2("Keep up with water testing and scheduled filter care. A pool filter can contain dangerous pressure. Leave disassembly and repairs to a qualified pool professional."),
-        heading("Common questions"),
-        faq("Will an equipment option cover a cracked pool shell?", "Look for specific structural coverage before assuming it does. A list of pumping and heating equipment alone gives no assurance about the shell, liner or deck."),
-        faq("Can I request routine pool cleaning?", "Check for an explicit maintenance benefit. Water treatment and regular cleaning are ongoing care expenses that a breakdown agreement may exclude.")
-      ]
-    }
-  ];
-
-  // src/integrations.mjs
-  var eventLabels = Object.freeze({
-    page_view: "Page views",
-    quote_click: "Quote button clicks",
-    quote_start: "Quote demo starts",
-    quote_complete: "Quote previews",
-    coverage_interaction: "Coverage exploration",
-    plan_select: "Plan selection",
-    contact_start: "Contact form starts",
-    contact_preview: "Message previews",
-    article_engagement: "Article midpoint reached"
-  });
-  var providers = Object.freeze({
-    contactProvider: ["Formspree", "Netlify Forms", "Custom service"],
-    marketingProvider: ["Mailchimp", "Brevo", "Custom service"]
-  });
-  var defaults = Object.freeze({
-    measurement: "",
-    enabled: false,
-    verification: "",
-    remember: true,
-    gtm: "",
-    ads: "",
-    contactProvider: "",
-    marketingProvider: "",
-    ...Object.fromEntries(Object.keys(eventLabels).map((key2) => [key2, true]))
-  });
-  var formats = {
-    measurement: [/^G-[A-Z0-9]{6,20}$/, "Use the GA4 web stream ID beginning with G-."],
-    verification: [/^[A-Za-z0-9_-]{10,128}$/, "Paste only the public verification content value from Google, without the HTML tag."],
-    gtm: [/^GTM-[A-Z0-9]{4,16}$/, "Use a public container ID beginning with GTM-."],
-    ads: [/^AW-\d{5,16}$/, "Use a public conversion ID beginning with AW- followed by digits."]
-  };
-  function validate(config) {
-    if (!config || typeof config !== "object" || Array.isArray(config)) throw Error("Invalid integration settings.");
-    for (const [key2, value] of Object.entries(config)) {
-      if (!Object.hasOwn(defaults, key2) || typeof value !== typeof defaults[key2]) {
-        throw Error("Integration settings contain an unknown field or an invalid type.");
-      }
-      if (value && formats[key2] && !formats[key2][0].test(value)) throw Error(formats[key2][1]);
-      if (key2 === "verification" && /^(?:sk[-_]|rk_(?:test|live)_|AIza|gh[pousr]_|github_pat_|xox[baprs]-|AKIA|ASIA)/.test(value)) {
-        throw Error("This resembles a private credential. Use only the public Search Console meta tag value.");
-      }
-      if (value && providers[key2] && !providers[key2].includes(value)) throw Error("Choose a listed provider.");
-    }
-    if (config.enabled && !config.measurement) throw Error("Enter a GA4 measurement ID before enabling analytics.");
-    if (config.enabled && Object.keys(eventLabels).every((key2) => config[key2] === false)) {
-      throw Error("Select at least one event or turn analytics off.");
-    }
-  }
-  function tracking(config = defaults) {
-    validate(config);
-    const settings = { ...defaults, ...config };
-    const output = [];
-    if (settings.verification) {
-      output.push(`<meta name="google-site-verification" content="${settings.verification}">`);
-    }
-    if (settings.enabled) {
-      const { measurement, remember } = settings;
-      const events = Object.keys(eventLabels).filter((key2) => settings[key2]);
-      const json2 = JSON.stringify({ measurement, remember, events }).replaceAll("<", "\\u003c");
-      output.push(`<script id="hw-analytics" type="application/json">${json2}<\/script>`);
-    }
-    return output.join("\n  ");
-  }
-
-  // src/model.mjs
-  var design = { ink: "#102a43", teal: "#007d73", mint: "#a6f5df", font: "Manrope", radius: 22, buttonRadius: 50, seconds: 3, motion: "full", logo: "", favicon: "" };
-  var blockTypes = ["heading", "paragraph", "list", "image", "link", "table", "callout", "faq", "button"];
-  var pageDefaults = { id: "", slug: "", type: "page", title: "", label: "", description: "", intro: "", photo: "home", category: "", tags: "", status: "draft", related: [], blocks: [], sections: [], inFooter: false, keyword: "", seoTitle: "", seoDescription: "", canonical: "", ogTitle: "", ogDescription: "", social: "", indexable: true, schema: "WebPage" };
-  var sectionNames = {
-    index: ["Hero & quote form", "Benefits", "Warranty basics", "Coverage explorer", "Service steps", "Sample plans", "Warranty vs. insurance", "Homeowner resources", "FAQs", "Five-step quote form"],
-    "coverage-plans": ["Plan cards", "Comparison table", "Coverage explorer", "Contract checklist", "Pricing FAQs", "Quote invitation"],
-    "how-it-works": ["Introduction", "Service timeline", "Furnace example", "Request example", "Next steps"],
-    about: ["Introduction", "Our approach", "Kitchen example", "Reading list", "Next steps"],
-    faqs: ["FAQ search", "Questions", "Reading list", "Contact invitation"],
-    contact: ["Contact & message demo", "Service help"],
-    guides: ["Guide search", "Equipment directory", "Next steps"],
-    resources: ["Article search", "Article directory", "Next steps"],
-    ...Object.fromEntries(policyIds.map((id) => [id, ["Policy content"]]))
-  };
-  var fixed = (id, key2) => key2 === 0 || key2 === 1 && ["faqs", "guides", "resources"].includes(id) || id === "coverage-plans" && [1, 2].includes(key2);
-  function blank(data = {}) {
-    return structuredClone({ ...pageDefaults, ...data });
-  }
-  function corePage(id) {
-    const [label, seoTitle, description] = core[id];
-    return blank({
-      id,
-      slug: id,
-      label,
-      title: label,
-      seoTitle,
-      description,
-      seoDescription: description,
-      type: "core",
-      status: "published",
-      photo: { about: "homeowners", contact: "support", "how-it-works": "arrival", guides: "hvac", resources: "living" }[id] || "home",
-      sections: sectionNames[id].map((label2, key2) => ({ label: label2, key: key2, visible: true, edits: [] }))
-    });
-  }
-  function seed() {
-    const docs = (rows, type) => rows.map((p) => blank({
-      ...p,
-      id: p.slug,
-      type,
-      status: "published",
-      schema: type === "article" ? "Article" : "WebPage",
-      label: p.title,
-      seoTitle: p.title + (type === "guide" ? " coverage guide" : "") + " | Safe Secure Home",
-      seoDescription: p.description
-    }));
-    const pages2 = Object.keys(core).map(corePage);
-    return structuredClone({
-      version: 1,
-      base: "",
-      pages: [...pages2, ...docs(guides, "guide"), ...docs(articles, "article")],
-      plans: planSeed,
-      media: library,
-      nav: ["index", "coverage-plans", "how-it-works", "resources", "about", "faqs", "contact"],
-      footer: "Explore home warranties in plain English.",
-      design,
-      integrations: defaults,
-      history: []
-    });
-  }
-  var idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-  var check = (ok, message) => {
-    if (!ok) throw new Error(message);
-  };
-  var isText = (s) => typeof s === "string" && s.length <= 3e4;
-  var list2 = (a) => Array.isArray(a) && a.length <= 2e3;
-  function readWorkspace(data) {
-    if (data?.version !== 1 || !list2(data.pages)) return validate2(data);
-    const pages2 = data.pages.map((p) => {
-      if (p?.id !== "index" || !Array.isArray(p.sections)) return p;
-      return { ...p, sections: p.sections.map((s) => s?.key === 0 && s.label === "Hero & ZIP form" ? { ...s, label: sectionNames.index[0] } : s) };
-    });
-    if (!pages2.some((p) => p?.type === "core" && policyIds.includes(p.id))) {
-      const taken = new Set(pages2.flatMap((p) => [p?.id, p?.slug]));
-      const moves = /* @__PURE__ */ new Map();
-      for (const id of policyIds) {
-        if (!pages2.some((p) => p?.slug === id)) continue;
-        let slug = id + "-custom", i2 = 2;
-        while (taken.has(slug)) slug = id + "-custom-" + i2++;
-        moves.set(id, slug);
-        taken.add(slug);
-      }
-      if (moves.size) for (const [i2, page2] of pages2.entries()) {
-        if (!list2(page2?.blocks)) continue;
-        const blocks = page2.blocks.map((b) => isText(b?.href) ? { ...b, href: b.href.replace(/^([a-z0-9-]+)\.html(?=#|$)/, (_, id) => (moves.get(id) || id) + ".html") } : b);
-        pages2[i2] = { ...page2, slug: moves.get(page2.slug) || page2.slug, blocks };
-      }
-      pages2.push(...policyIds.map(corePage));
-    }
-    return validate2({ ...data, pages: pages2 });
-  }
-  function shape(value, template, label, partial = false) {
-    check(value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).every((k) => Object.hasOwn(template, k)), label + " contains unsupported fields.");
-    for (const [key2, example] of Object.entries(template)) {
-      const x2 = value[key2];
-      if (partial && x2 === void 0) continue;
-      check(Array.isArray(example) ? list2(x2) : typeof example === "string" ? isText(x2) : typeof example === typeof x2, "Invalid " + label + " field " + key2);
-    }
-  }
-  function unique(values) {
-    return new Set(values).size === values.length;
-  }
-  function validate2(state2) {
-    check(state2?.version === 1 && list2(state2.pages) && list2(state2.plans) && list2(state2.media) && list2(state2.history) && list2(state2.nav), "Choose a Safe Secure Home v1 backup.");
-    check(Object.keys(state2).every((k) => ["version", "pages", "plans", "media", "history", "nav", "base", "design", "integrations", "footer"].includes(k)), "Unsupported backup fields.");
-    check(isText(state2.base) && (!state2.base || /^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[\w./~-]*)?$/i.test(state2.base) && new URL(state2.base).hostname.includes(".")), "Enter a valid HTTPS site address without query parameters or leave it empty.");
-    check(isText(state2.footer), "Check the footer copy.");
-    state2.history.forEach((h) => shape(h, { at: "", action: "" }, "history"));
-    shape(state2.design, design, "design");
-    const d = state2.design;
-    check(["ink", "teal", "mint"].every((k) => /^#[a-f0-9]{6}$/i.test(d[k])) && ["Manrope", "DM Sans", "Georgia"].includes(d.font) && ["full", "quiet"].includes(d.motion) && d.seconds >= 2 && d.seconds <= 15 && d.radius >= 0 && d.radius <= 48 && d.buttonRadius >= 0 && d.buttonRadius <= 50, "Invalid design settings.");
-    validate(state2.integrations);
-    check(Object.keys(state2.integrations).length === Object.keys(defaults).length, "Missing integration choices.");
-    const media = state2.media.map((m) => m.id);
-    const image = (id) => media.includes(id);
-    check(unique(media) && library.every((m) => image(m.id)) && (!d.logo || image(d.logo)) && (!d.favicon || image(d.favicon)), "Check media references.");
-    state2.media.forEach((m) => {
-      const original = library.find((v) => v.id === m.id);
-      const { data, ...meta } = m;
-      shape(meta, { id: "", bytes: 0, width: 0, height: 0, category: "", alt: "", src: "", small: "", hero: "", heroSmall: "", heroSize: [], smallWidth: 0 }, "image");
-      check((original || /^upload-[a-f0-9-]{36}$/.test(m.id)) && m.src === "assets/images/" + m.id + ".webp" && m.width > 0 && m.height > 0 && m.bytes > 0, "Invalid image path or dimensions.");
-      for (const key2 of ["small", "hero", "heroSmall", "smallWidth", "heroSize"]) check(JSON.stringify(m[key2]) === JSON.stringify(original?.[key2] ?? (key2 === "smallWidth" ? 0 : key2 === "heroSize" ? [] : "")), "Unexpected image variant.");
-      check(original && data === "" || typeof data === "string" && data.length < 5e6 && /^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+={0,2}$/.test(data), "Only optimized WebP images are accepted.");
-    });
-    const ids = state2.pages.map((p) => p.id);
-    check(unique(ids) && unique(state2.pages.map((p) => p.slug)) && Object.keys(core).every((id) => ids.includes(id)), "Check duplicate URLs or missing system pages.");
-    check(state2.nav.length >= 1 && state2.nav.length <= 7 && unique(state2.nav) && state2.nav.every((id) => ids.includes(id)), "Check navigation links.");
-    state2.pages.forEach((p) => {
-      shape(p, pageDefaults, "page");
-      const isCore = Object.hasOwn(core, p.id);
-      check(idPattern.test(p.id) && idPattern.test(p.slug) && !["studio", "admin", "con", "prn", "aux", "nul", "com1", "lpt1"].includes(p.slug) && p.slug.length < 110 && (!ids.includes(p.slug) || p.slug === p.id), "Choose a unique URL slug using lowercase words and hyphens.");
-      check(p.title.trim() && ["draft", "published"].includes(p.status) && ["Article", "WebPage", "None"].includes(p.schema) && ["article", "page", "guide", "core"].includes(p.type), "Check title, type, status and schema on " + p.slug);
-      check(isCore === (p.type === "core") && (!isCore || p.status === "published") && (p.id !== "index" || p.slug === "index"), "A required site page was changed.");
-      check(!p.canonical || /^https:\/\/[a-z0-9.-]+(?:\/[\w./%~-]*)?$/i.test(p.canonical) && new URL(p.canonical).hostname.includes("."), "Use an absolute HTTPS canonical URL.");
-      check(image(p.photo) && (!p.social || image(p.social)) && p.related.every((id) => id !== p.id && ids.includes(id)), "Check media or related links on " + p.slug);
-      check(p.sections.length === (sectionNames[p.id]?.length || 0) && unique(p.sections.map((s) => s.key)), "Invalid layout.");
-      p.sections.forEach((s, i2) => {
-        shape(s, { key: 0, label: "", visible: true, edits: [] }, "section");
-        check(Number.isInteger(s.key) && sectionNames[p.id]?.[s.key] && (!fixed(p.id, s.key) || s.visible && i2 === s.key), "Missing required section.");
-        s.edits.forEach((e) => shape(e, { from: "", to: "" }, "section edit"));
-      });
-      p.blocks.forEach((b) => {
-        shape(b, { type: "", text: "", title: "", photo: "", href: "", hidden: false }, "content block", true);
-        check(blockTypes.includes(b.type) && isText(b.text) && (!b.photo || image(b.photo)), "Check content blocks on " + p.slug);
-        if (["link", "button"].includes(b.type)) check(isText(b.href) && /^(?:https:\/\/[^\s<>"@]+|(?:[a-z0-9-]+\.html)?(?:#[\w-]+)?)$/i.test(b.href) && b.href, "Use an HTTPS link or a local page such as about.html");
-        if (b.type === "image") check(image(b.photo), "Select an image.");
-      });
-    });
-    check(state2.plans.length === 3 && unique(state2.plans.map((p) => p.id)) && unique(state2.plans.map((p) => p.name.trim().toLowerCase())), "Keep three distinct sample plan names.");
-    state2.plans.forEach((p) => {
-      shape(p, planSeed[0], "plan");
-      check(planSeed.some((o) => o.id === p.id && o.icon === p.icon) && p.name.trim() && p.disclaimer.trim() && unique(p.includes) && p.includes.every((k) => keys.includes(k)), "Check plan features and disclaimers.");
-      for (const k of ["monthly", "annual", "fee"]) check(!p[k] || /^\d{1,6}(?:\.\d{1,2})?$/.test(p[k]), "Enter dollar amounts without currency symbols.");
-    });
-    return state2;
-  }
-
   // src/sections/coverage.mjs
   function coverage() {
     const { items: items2, plans: plans3 } = context;
@@ -2358,12 +2382,12 @@
     <p class="lead">A low plan price can still leave you with a fee for the visit, work above the benefit limit or a repair outside the agreement.</p>
     ${link("compare-home-warranties.html", "Build your comparison")}</div><div>${answers(questions.filter((q) => q[0] === "Costs" || q[1].includes("waiting period")))}</div>
   </div></section>
-  ${callout("Explore a sample plan.", "Try the quote form with a ZIP code and a few details about your home.", quoteButton("Try the Quote Demo", "light"))}`;
+  ${callout2("Explore a sample plan.", "Try the quote form with a ZIP code and a few details about your home.", quoteButton("Try the Quote Demo", "light"))}`;
   }
 
   // src/sections/library.mjs
   var minutes = (p) => Math.max(1, Math.ceil(p.blocks.map((b) => b.text).join(" ").split(/\s+/).length / 205));
-  var typeName = (p) => p.type === "guide" ? "Coverage guide" : p.type === "article" ? minutes(p) + " min read" : "Safe Secure Home";
+  var typeName = (p) => p.type === "guide" ? "Coverage guide" : p.type === "article" ? minutes(p) + " min read" : "Ready Home Warranty";
   var crumbs = (p) => [context.find("index"), context.find(p.type === "article" ? "resources" : p.type === "guide" ? "guides" : ""), p].filter(Boolean);
   function breadcrumbs(p) {
     return `<nav aria-label="Breadcrumb" class="crumbs">${crumbs(p).map((a, i2, l) => i2 === l.length - 1 ? `<span aria-current="page">${esc(a.title)}</span>` : `<a href="${a.id}.html">${esc(a.label || a.title)}</a>${icon("chevron-right", 14)}`).join("")}</nav>`;
@@ -2399,7 +2423,7 @@
     <div class="card-grid">${group.map(card).join("")}</div>
     <div class="no-results" ${group.length ? "hidden" : ""}><h2>No results</h2><p>Try another term or choose a different topic.</p><button class="text-link">Clear search ${icon("x", 15)}</button></div>
   </div></section>
-  ${callout()}`;
+  ${callout2()}`;
   }
   function renderBlocks(blocks) {
     return blocks.map((b, i2) => {
@@ -2441,13 +2465,13 @@
     </div></div>
     <div class="wrap read-layout">
       <aside>${headings ? `<nav aria-label="On this page"><h2>On this page</h2>${headings}</nav>` : ""}
-        <p>General education only. Your service contract determines eligible parts, exclusions, fees and limits. The examples here do not promise Safe Secure Home coverage.</p>
+        <p>General education only. Your service contract determines eligible parts, exclusions, fees and limits. The examples here do not promise Ready Home Warranty coverage.</p>
       </aside>
       <div class="reading-body">${renderBlocks(p.blocks)}
       <div class="reading-end">${link("coverage-plans.html#terms", "Review the contract checklist")}</div></div>
     </div></article>
     ${suggestions(p.related, "Explore more", guide ? "Related equipment" : "Related articles", guide)}
-    ${callout()}`;
+    ${callout2()}`;
   }
 
   // src/sections/quote.mjs
@@ -2570,9 +2594,9 @@
   function homepage() {
     return `${hero()}
     <section class="section welcome"><div class="wrap split">
-      <div>${eyebrow("Safe Secure Home")}<h2>What happens when something <em>breaks?</em></h2></div>
+      <div>${eyebrow("Ready Home Warranty")}<h2>What happens when something <em>breaks?</em></h2></div>
       <div><p class="lead">A home warranty is a service contract. It can help with an eligible repair when a listed appliance or home system wears out. The agreement sets the limits and what you pay.</p>
-      <p>At Safe Secure Home, you can explore a breakdown, see where costs can arise and compare sample plans before sharing any information.</p>
+      <p>At Ready Home Warranty, you can explore a breakdown, see where costs can arise and compare sample plans before sharing any information.</p>
       ${link("what-is-a-home-warranty.html", "Understand the basics")}</div>
     </div></section>
     ${coverage()}
@@ -2620,7 +2644,7 @@
   }
   function about() {
     return `${spread(
-      "About Safe Secure Home",
+      "About Ready Home Warranty",
       "Home comes <em>first.</em>",
       "A broken furnace or a leaking water heater can upend an ordinary week. We want to make it easier to understand how a home warranty could help with those moments.",
       link("coverage-plans.html", "Explore Coverage", "button"),
@@ -2630,7 +2654,7 @@
     <div>${eyebrow("Our approach")}<h2>A clearer way to talk about coverage</h2></div>
     <div class="about-copy">
       <p>\u201CIs my refrigerator covered?\u201D sounds like a simple question. But the answer can change depending on whether the compressor failed or the ice maker stopped working.</p>
-      <p>At Safe Secure Home, we start with the things you use every day. Each example walks through a specific problem and points to the details that matter in a contract.</p>
+      <p>At Ready Home Warranty, we start with the things you use every day. Each example walks through a specific problem and points to the details that matter in a contract.</p>
       <p>Whether you\u2019re looking after your first home, selling a property or helping a buyer compare options, you can explore every sample plan here without sharing your contact details.</p>
       ${link("coverage-plans.html#coverage", "Explore Covered Items")}
     </div>
@@ -2643,7 +2667,7 @@
     </div>
   </div></section>
   ${suggestions(["first-time-buyers", "home-sellers", "read-a-contract"], "Guidance by situation", "Where are you in your home journey?")}
-  ${callout("Get to know the basics.", "See the steps from choosing a plan to reviewing a repair.", link("how-it-works.html", "How It Works", "button light"))}`;
+  ${callout2("Get to know the basics.", "See the steps from choosing a plan to reviewing a repair.", link("how-it-works.html", "How It Works", "button light"))}`;
   }
   function howItWorks() {
     const tips = [
@@ -2678,7 +2702,7 @@
     <div class="sample-note"><h3>Example request</h3><p>\u201COur furnace started blowing cool air yesterday evening. The thermostat shows the room below the set temperature. I have the model number and our maintenance record. Who schedules the visit, and when is the service fee due?\u201D</p>
     <p>Describe what you observed. Leave the diagnosis to a professional. For a repeat problem, include the previous work order.</p></div>
   </div></section>
-  ${callout()}`;
+  ${callout2()}`;
   }
   function faqs() {
     const topics = ["All", ...new Set(questions.map(([topic]) => topic))];
@@ -2699,7 +2723,7 @@
     </div>
   </div></section>
   ${suggestions(["common-exclusions", "waiting-periods", "coverage-limits"], "More answers", "Inside the agreement")}
-  ${callout("Still have a question?", "See how to ask about coverage or a sample plan.", link("contact.html", "Contact Us", "button light"))}`;
+  ${callout2("Still have a question?", "See how to ask about coverage or a sample plan.", link("contact.html", "Contact Us", "button light"))}`;
   }
   function contact() {
     return `<section class="contact section"><div class="wrap">
@@ -2794,7 +2818,7 @@
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${base && p.indexable ? "index,follow" : "noindex"}">
   <meta name="theme-color" content="${state2.design.ink}">
-  <meta property="og:site_name" content="Safe Secure Home">
+  <meta property="og:site_name" content="Ready Home Warranty">
   <meta property="og:type" content="${p.type === "article" ? "article" : "website"}">
   <meta property="og:title" content="${esc(p.ogTitle || title)}">
   <meta property="og:description" content="${esc(p.ogDescription || description)}">
@@ -3204,9 +3228,9 @@ Sitemap: ${base}sitemap.xml
       const keyword = normalize(page2?.keyword);
       const actions = [];
       if (!row.title || row.title.length > 65 || row.title.length < 20 || result.defects.some((issue) => issue.type === "duplicateTitle" && issue.page === row.file)) {
-        const raw = (row.h1 || page2?.title || row.title).replace(/\s*[|–—]\s*Safe Secure Home.*$/i, "").trim();
+        const raw = (row.h1 || page2?.title || row.title).replace(/\s*[|–—]\s*Ready Home Warranty.*$/i, "").trim();
         const candidate = raw.length > 58 ? raw.slice(0, 59).replace(/\s+\S*$/, "") : raw;
-        actions.push(candidate ? "Try \u201C" + candidate + (candidate.length < 48 ? " | Safe Secure Home" : "") + "\u201D." : "Write a unique title that explains the page.");
+        actions.push(candidate ? "Try \u201C" + candidate + (candidate.length < 48 ? " | Ready Home Warranty" : "") + "\u201D." : "Write a unique title that explains the page.");
       }
       if (!row.description) actions.push("Summarize the main benefit in a meta description.");
       else if (row.description.length > 165) actions.push("Lead the description with the key point.");
@@ -3327,7 +3351,9 @@ Sitemap: ${base}sitemap.xml
     } catch {
       notice("Could not open the local file. Save a backup before restoring a valid copy.");
     }
-    return seed();
+    const site = seed();
+    if (location.origin === "https://readyhomewarranty.com") site.base = location.origin + "/";
+    return site;
   }
   var state = load();
   function save2(action, next = state) {
@@ -3374,7 +3400,7 @@ Sitemap: ${base}sitemap.xml
     setTimeout(() => URL.revokeObjectURL(url2), 15e3);
   }
   function backup() {
-    download("Safe-Secure-Home-backup-" + (/* @__PURE__ */ new Date()).toISOString().replace(/\D/g, "").slice(0, 14) + ".json", JSON.stringify(state, null, 2), "application/json");
+    download("Ready-Home-Warranty-backup-" + (/* @__PURE__ */ new Date()).toISOString().replace(/\D/g, "").slice(0, 14) + ".json", JSON.stringify(state, null, 2), "application/json");
   }
   async function restore(file) {
     if (!file || file.size > 8e6) throw Error("Choose a JSON backup under 8 MB.");
@@ -3415,7 +3441,7 @@ Sitemap: ${base}sitemap.xml
       inputs[path] = new Uint8Array(await res.arrayBuffer());
     }));
     for (const m of data.media) if (m.data && html.includes(m.src)) inputs[m.src] = Uint8Array.from(atob(m.data.split(",")[1]), (c) => c.charCodeAt(0));
-    download("Safe-Secure-Home-public.zip", zipSync(inputs, { level: 4 }), "application/zip");
+    download("Ready-Home-Warranty-public.zip", zipSync(inputs, { level: 4 }), "application/zip");
   }
 
   // admin/record-id.mjs
@@ -3633,7 +3659,7 @@ Sitemap: ${base}sitemap.xml
     const select = (name2, label, choices) => `<label>${label}<select name="${name2}" required>
     ${choices.map(([value, text]) => option(value, text, initial[name2])).join("")}</select></label>`;
     const imagePicker = (name2, label) => `<label>${label}<select name="${name2}">
-    <option value="">Safe Secure Home default</option>
+    <option value="">Ready Home Warranty default</option>
     ${state2.media.map((m) => option(m.id, imageName(m), initial[name2])).join("")}</select></label>`;
     const number = (name2, label, min, max) => `<label>${label}
     <input type="number" name="${name2}" required min="${min}" max="${max}" value="${initial[name2]}"></label>`;
@@ -3661,7 +3687,7 @@ Sitemap: ${base}sitemap.xml
         <section class="panel">
           <h2>Brand images</h2>
           <div class="fields">${imagePicker("logo", "Logo mark")}${imagePicker("favicon", "Favicon")}</div>
-          <p class="muted">Add a square image in the media library first. Choose the Safe Secure Home default to restore the supplied logo.</p>
+          <p class="muted">Add a square image in the media library first. Choose the Ready Home Warranty default to restore the supplied logo.</p>
           <label>Footer description<textarea name="footer" required maxlength="300" rows="3">${esc(state2.footer)}</textarea></label>
         </section>
         <section class="panel">
@@ -3979,7 +4005,7 @@ Sitemap: ${base}sitemap.xml
     const { report: r } = snapshot();
     const count = (type) => state.pages.filter((p) => p.type === type).length;
     const metrics2 = [["Published pages", r.published, "files", "pages"], ["Draft pages", state.pages.length - r.published, "file-pen-line", "pages"], ["Articles", count("article"), "newspaper", "blog"], ["Coverage guides", count("guide"), "house-plug", "coverage"]];
-    return `<section class="dash-hero"><div class="kicker"><span></span> Safe Secure Home</div><h2>Your website at a glance</h2><p>Manage homeowner guides, review your pages and prepare a static release.</p>
+    return `<section class="dash-hero"><div class="kicker"><span></span> Ready Home Warranty</div><h2>Your website at a glance</h2><p>Manage homeowner guides, review your pages and prepare a static release.</p>
     <div class="actions">${button("pages", "Manage pages", "panels-top-left", "btn mint")}<button class="btn ghost" data-preview="index">${icon("eye", 17)} Preview home</button></div></section>
     <div class="metric-grid">${metrics2.map(([label, value, symbol, id]) => `<button data-go="${id}"><span class="metric-icon">${icon(symbol, 22)}</span><span>${label}<strong>${value}</strong></span>${icon("arrow-up-right", 16)}</button>`).join("")}</div>
     <div class="dash-grid"><section class="panel"><div class="row"><h2>Site health</h2><button class="inline" data-go="health">View audit ${icon("arrow-right", 15)}</button></div>
@@ -4110,7 +4136,7 @@ Sitemap: ${base}sitemap.xml
     <section class="panel"><h2>Backups & restore</h2><p>This single-browser workspace contains approximately ${size2} KB of JSON. Clearing site data removes your work. Keep a private backup elsewhere.</p>
       <div class="actions"><button class="btn primary" data-backup>${icon("download", 17)} Export JSON backup</button>
       <button class="btn" data-import>${icon("upload", 17)} Restore JSON</button><input type="file" accept=".json" hidden id="restore"></div>
-      <p class="muted">Only import a trusted Safe Secure Home backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
+      <p class="muted">Only import a trusted Ready Home Warranty backup. It includes saved drafts and media. Restoring requires fresh price approval and analytics activation.</p></section>
     <section class="panel"><h2>Workspace privacy</h2><p>${hosted ? "Edits stay in this browser even after you sign out. Export a backup before changing devices or moving to a new domain." : "Local sign-in is a demo. Keep this project on a private computer and never publish the project folder."} Never paste passwords, API secrets or customer records into the editor.</p></section>`;
   }
 
@@ -4151,7 +4177,7 @@ Sitemap: ${base}sitemap.xml
   }
   function shell() {
     $("#shell").innerHTML = `<button class="shade" tabindex="-1" aria-label="Close menu" data-hide></button>
-    <aside id="rail"><div class="rail-brand"><img src="../assets/safe-secure-home.webp" alt="Safe Secure Home" width="900" height="300">${iconButton("Close sidebar", "x", "data-hide")}</div>
+    <aside id="rail"><div class="rail-brand"><img src="../assets/ready-home-warranty.png" alt="Ready Home Warranty" width="600" height="203">${iconButton("Close sidebar", "x", "data-hide")}</div>
     <nav aria-label="Studio">${nav.map(([id, label, symbol, group]) => `${group ? `<h2>${group}</h2>` : ""}<button data-go="${id}" title="${label}">${icon(symbol, 18)}<span>${label}</span></button>`).join("")}</nav>
     <button type="button" id="sign-out" class="local" title="Sign out">${icon("log-out", 19)}<span>Sign out<small>${hosted ? "Admin Studio" : "Local demo"}</small></span></button></aside>
     <div class="workspace"><header>
@@ -4183,7 +4209,7 @@ Sitemap: ${base}sitemap.xml
     if (tab && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     closeMenu();
     tab = id;
-    document.title = name(id) + " | Safe Secure Home Studio";
+    document.title = name(id) + " | Ready Home Warranty Studio";
     $("#tab-name").textContent = name(id);
     document.querySelectorAll("#rail [data-go]").forEach((b) => {
       if (b.dataset.go === id) b.setAttribute("aria-current", "page");
@@ -4196,7 +4222,7 @@ Sitemap: ${base}sitemap.xml
     root = $("#panel-root");
     window.scrollTo(0, 0);
     $("#work").focus({ preventScroll: true });
-    if (selected) return editor(root, selected, api, seo);
+    if (selected) return editor(root, rebrandPage(selected), api, seo);
     if (id === "overview") root.innerHTML = overview();
     else if (["pages", "editor", "blog", "coverage"].includes(id)) listing(id, root);
     else if (id === "plans") plans2(root);

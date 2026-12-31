@@ -24,7 +24,9 @@ export function load(){
   }catch{
     notice('Could not open the local file. Save a backup before restoring a valid copy.');
   }
-  return seed();
+  const site=seed();
+  if(location.origin==='https://readyhomewarranty.com')site.base=location.origin+'/';
+  return site;
 }
 export const state=load();
 export function save(action,next=state){
@@ -67,7 +69,7 @@ export function download(name,body,type){
   setTimeout(()=>URL.revokeObjectURL(url),15000);
 }
 export function backup(){
-  download('Safe-Secure-Home-backup-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'.json',JSON.stringify(state,null,2),'application/json');
+  download('Ready-Home-Warranty-backup-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'.json',JSON.stringify(state,null,2),'application/json');
 }
 export async function restore(file){
   if(!file||file.size>8000000)throw Error('Choose a JSON backup under 8 MB.');
@@ -101,5 +103,5 @@ export async function publish(){
     inputs[path]=new Uint8Array(await res.arrayBuffer());
   }));
   for(const m of data.media)if(m.data&&html.includes(m.src))inputs[m.src]=Uint8Array.from(atob(m.data.split(',')[1]),c=>c.charCodeAt(0));
-  download('Safe-Secure-Home-public.zip',zipSync(inputs,{level:4}),'application/zip');
+  download('Ready-Home-Warranty-public.zip',zipSync(inputs,{level:4}),'application/zip');
 }

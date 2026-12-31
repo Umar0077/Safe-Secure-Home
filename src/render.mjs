@@ -60,7 +60,7 @@ function documentHTML(p,base){
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${base&&p.indexable?'index,follow':'noindex'}">
   <meta name="theme-color" content="${state.design.ink}">
-  <meta property="og:site_name" content="Safe Secure Home">
+  <meta property="og:site_name" content="Ready Home Warranty">
   <meta property="og:type" content="${p.type==='article'?'article':'website'}">
   <meta property="og:title" content="${esc(p.ogTitle||title)}">
   <meta property="og:description" content="${esc(p.ogDescription||description)}">

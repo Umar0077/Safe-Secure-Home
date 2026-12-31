@@ -1,6 +1,6 @@
 # Service photography
 
-These three illustrative scenes were created with the built-in image generation tool. They do not depict Safe Secure Home employees. Each photograph is served as a 900 × 600 WebP encoded at quality 82.
+These three illustrative scenes were created with the built-in image generation tool. They do not depict Ready Home Warranty employees. Each photograph is served as a 900 × 600 WebP encoded at quality 82.
 
 ## [hvac.webp](../assets/images/hvac.webp)
 

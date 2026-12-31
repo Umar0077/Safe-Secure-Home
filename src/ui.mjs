@@ -22,9 +22,9 @@ export function photo(name, { priority = false, className = '', sizes, decorativ
     ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async" fetchpriority="low"'}>`;
 }
 
-export const brand = () => `<a class="brand" aria-label="Safe Secure Home" href="index.html">${ctx.state.design.logo?
+export const brand = () => `<a class="brand" aria-label="Ready Home Warranty" href="index.html">${ctx.state.design.logo?
   photo(ctx.state.design.logo,{className:'mark',priority:true}):
-  '<img class="wordmark" width="900" height="300" src="assets/safe-secure-home.webp" alt="Safe Secure Home">'}</a>`;
+  '<img class="wordmark" width="600" height="203" src="assets/ready-home-warranty.png" alt="Ready Home Warranty">'}</a>`;
 
 export function quoteButton(text = 'Get a Quote', classes = '', plan = '') {
   return `<button class="button ${classes}" type="button" data-quote="${plan}" aria-haspopup="dialog">${text} ${icon('arrow-right', 19)}</button>`;
@@ -79,7 +79,7 @@ export function footer(current) {
         <a href="coverage-plans.html#coverage">Covered Items</a>
         <a href="coverage-plans.html#terms">Contract Checklist</a>
       </nav>
-      <nav aria-label="Company"><h3>Safe Secure Home</h3>
+      <nav aria-label="Company"><h3>Ready Home Warranty</h3>
         ${pageLink('about',current)}${pageLink('how-it-works',current)}${pageLink('faqs',current)}${pageLink('contact',current)}
       </nav>
       <nav aria-label="Learn"><h3>Learn</h3>
@@ -94,7 +94,7 @@ export function footer(current) {
       <nav class="footer-policies" aria-label="Policies and privacy">
         ${policies.map(({id})=>pageLink(id,current)).join('')}
       </nav>
-      <div><span>© ${new Date().getFullYear()} Safe Secure Home</span>
+      <div><span>© ${new Date().getFullYear()} Ready Home Warranty</span>
       <button data-info="access">Accessibility</button></div>
     </div>
   </div></footer>

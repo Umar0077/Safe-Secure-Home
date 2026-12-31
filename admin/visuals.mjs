@@ -203,7 +203,7 @@ function designPanel(root, state, api) {
   const select = (name, label, choices) => `<label>${label}<select name="${name}" required>
     ${choices.map(([value, text]) => option(value, text, initial[name])).join('')}</select></label>`;
   const imagePicker = (name, label) => `<label>${label}<select name="${name}">
-    <option value="">Safe Secure Home default</option>
+    <option value="">Ready Home Warranty default</option>
     ${state.media.map(m => option(m.id, imageName(m), initial[name])).join('')}</select></label>`;
   const number = (name, label, min, max) => `<label>${label}
     <input type="number" name="${name}" required min="${min}" max="${max}" value="${initial[name]}"></label>`;
@@ -232,7 +232,7 @@ function designPanel(root, state, api) {
         <section class="panel">
           <h2>Brand images</h2>
           <div class="fields">${imagePicker('logo','Logo mark')}${imagePicker('favicon','Favicon')}</div>
-          <p class="muted">Add a square image in the media library first. Choose the Safe Secure Home default to restore the supplied logo.</p>
+          <p class="muted">Add a square image in the media library first. Choose the Ready Home Warranty default to restore the supplied logo.</p>
           <label>Footer description<textarea name="footer" required maxlength="300" rows="3">${esc(state.footer)}</textarea></label>
         </section>
         <section class="panel">

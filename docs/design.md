@@ -1,8 +1,8 @@
-# Safe Secure Home design and journeys
+# Ready Home Warranty design and journeys
 
 ## Identity
 
-The owner supplied the full-color Safe Secure Home logo. The original PNG lives in [source artwork](../src/brand/Safe%20Secure%20Home%20Logo.png). A lossless WebP at 900 × 300 keeps transparency. The favicon shows the house and shield from the same artwork in a square view. The glass navigation, footer and Studio sidebar display the same transparent artwork in white and mint using a CSS filter. The collapsed Studio sidebar shows just the shield. The light mobile menu keeps the original navy and teal. These color adjustments apply only to the supplied logo.
+The [Ready Home Warranty logo](../assets/ready-home-warranty.png) is the owner’s transparent 600 × 203 PNG. The header, mobile menu, footer and Studio show the white and mint artwork on dark surfaces. The collapsed sidebar and favicon frame the shield from the same file.
 
 Manrope headings, DM Sans body type and italic Lora accents use local licensed files. The new palette follows the navy and teal artwork. The glass navigation sits at the top of the page. Six links in the footer open the site’s policies in the same tab.
 

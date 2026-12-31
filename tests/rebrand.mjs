@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readWorkspace,rebrandPage,seed} from '../src/model.mjs';
+
+const old=['Safe','Secure','Home'].join(' ');
+const brand='Ready Home Warranty';
+const saved=seed();
+const about=saved.pages.find(p=>p.id==='about');
+about.seoTitle='Your options | '+old;
+about.ogDescription='Meet '+old.toUpperCase();
+about.canonical='https://example.com/'+encodeURIComponent(old);
+about.sections[0].edits.push({from:'About '+old,to:'Get to know '+old});
+about.blocks.push({type:'link',title:old,text:'Read about '+old,href:about.canonical});
+saved.footer='Questions about '+old+'?';
+saved.media[0].alt=old+' house';
+saved.plans[0].description='Compare '+old+' plans';
+saved.history.push({at:'2026-12-31',action:'Edited '+old});
+
+const original=structuredClone(saved);
+const migrated=readWorkspace(saved);
+const page=migrated.pages.find(p=>p.id==='about');
+assert.deepEqual(saved,original);
+assert.deepEqual(readWorkspace(migrated),migrated);
+assert.deepEqual(rebrandPage(about),page);
+assert.equal(page.seoTitle,'Your options | '+brand);
+assert.equal(page.ogDescription,'Meet '+brand);
+assert.deepEqual(page.sections[0].edits,[{from:'About '+brand,to:'Get to know '+brand}]);
+assert.deepEqual(page.blocks,[{type:'link',title:brand,text:'Read about '+brand,href:about.canonical}]);
+assert.equal(page.canonical,about.canonical);
+assert.equal(migrated.footer,'Questions about '+brand+'?');
+assert.equal(migrated.media[0].alt,brand+' house');
+assert.equal(migrated.plans[0].description,'Compare '+brand+' plans');
+assert.equal(migrated.history[0].action,'Edited '+brand);
+assert.deepEqual(migrated.integrations,saved.integrations);
+assert.throws(()=>readWorkspace({...saved,footer:42}),/footer/);
+console.log('Workspace rebrand and saved edits verified.');

@@ -24,7 +24,7 @@ assert.equal(tracking({ verification: token }), '<meta name="google-site-verific
 
 function fixture(settings) {
   return `<!doctype html><html lang="en"><head>
-    <link rel="canonical" href="https://safe-secure-home.test/article.html">
+    <link rel="canonical" href="https://readyhomewarranty.test/article.html">
     <title>private@example.test</title><style>${css}</style>${tracking(settings)}</head>
     <body class="article-page" data-type="article">
       <button data-quote="">Quote</button>
@@ -57,7 +57,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
-    if (url.origin === 'https://safe-secure-home.test') {
+    if (url.origin === 'https://readyhomewarranty.test') {
       return route.fulfill({ contentType: 'text/html', body: fixture(settings) });
     }
     requests.push(url.href);
@@ -69,7 +69,7 @@ try {
   const preferences = page.locator('.fine-print').getByRole('button', { name: 'Analytics preferences' });
   const optOut = page.locator('[data-analytics-preferences]');
   const click = selector => page.locator(selector).click();
-  await page.goto('https://safe-secure-home.test/article.html?email=private@example.test#secret');
+  await page.goto('https://readyhomewarranty.test/article.html?email=private@example.test#secret');
   assert.equal(await page.locator('#hw-consent').count(), 0);
   assert.deepEqual(await data(), []);
   settings = enabled;

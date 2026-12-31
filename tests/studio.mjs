@@ -145,7 +145,7 @@ try{
   assertPublicArchive(demoZip);
   assert(!strFromU8(demoZip['resources.html']).includes('Local draft journey'));
   console.log('Draft autosave, preview, restore rejection and private ZIP boundaries passed.');
-  await field('base').fill('https://safe-secure-home.example/');
+  await field('base').fill('https://readyhomewarranty.example/');
   await click('[data-save-base]');
   await go('blog');await click('[data-edit="'+draft.id+'"]');
   await field('status').selectOption('published');
@@ -168,7 +168,7 @@ try{
   assertPublicArchive(zip);
   const doc=strFromU8(zip[draft.slug+'.html']);
   assert(doc.includes('<title>Test SEO title</title>')&&doc.includes('Sharing test'));
-  assert(doc.includes('https://safe-secure-home.example/local-draft-journey.html')&&doc.includes('Test SEO description'));
+  assert(doc.includes('https://readyhomewarranty.example/local-draft-journey.html')&&doc.includes('Test SEO description'));
   assert(doc.includes('test-only-local-token'));
   assert(doc.includes('Example &lt;b&gt;plain text&lt;/b&gt;'));
   assert(strFromU8(zip['resources.html']).includes(draft.title));
@@ -183,7 +183,7 @@ try{
   assert(!strFromU8(zip['coverage-plans.html']).includes('8421'));
   const content=await data();
   assert.equal(strFromU8(zip['sitemap.xml']).match(/<loc>/g).length,content.pages.filter(p=>p.status==='published'&&p.indexable).length);
-  assert(strFromU8(zip['robots.txt']).includes('https://safe-secure-home.example/sitemap.xml'));
+  assert(strFromU8(zip['robots.txt']).includes('https://readyhomewarranty.example/sitemap.xml'));
   assert(zip['assets/site.js']&&zip['assets/images/home-hero-small.webp']);
   await go('settings');
   await get('#restore').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:json});

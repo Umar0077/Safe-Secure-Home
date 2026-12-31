@@ -9,7 +9,7 @@ import { articles } from '../src/articles.mjs';
 import { guides } from '../src/guides.mjs';
 
 const root = new URL('../', import.meta.url);
-const origin = 'https://safe-secure-home.test/';
+const origin = 'https://readyhomewarranty.test/';
 const policies = ['dnc-policy', 'ccpa', 'opt-out', 'terms', 'privacy', 'partners'];
 const route = slug => new URL(slug + '.html', origin).href;
 const reading = new Map([...articles, ...guides].map(page => [page.slug, page]));
@@ -132,6 +132,8 @@ async function inspect(page, slug, size) {
       }
     }
     assert.ok(details.title.trim() && !titles.has(details.title), 'Empty or duplicate title on ' + slug);
+    assert.ok(details.title.includes('Ready Home Warranty'), 'Missing brand on ' + slug);
+    assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute('content'), 'Ready Home Warranty');
     titles.add(details.title);
     assert.equal(details.descriptions.length, 1, label);
     const [description] = details.descriptions;

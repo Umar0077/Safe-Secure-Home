@@ -1,10 +1,10 @@
 export const pages = {
-  index: ['Home', 'Safe Secure Home | Home Warranty Plans & Coverage', 'Explore home warranty options for everyday appliances and essential home systems. Compare sample plans and try the Safe Secure Home quote demo.'],
-  'coverage-plans': ['Coverage Plans', 'Compare Home Warranty Coverage Plans | Safe Secure Home', 'Compare three example home warranty plans and see which appliances and systems each includes. Learn what to check in the fine print.'],
-  'how-it-works': ['How It Works', 'How a Home Warranty Works | Safe Secure Home', 'Learn how to choose coverage, request help for a breakdown and understand service decisions, from diagnosis to repair.'],
-  about: ['About Us', 'About Safe Secure Home', 'Meet the idea behind Safe Secure Home and see how plain language and side-by-side comparisons make home warranties easier to understand.'],
-  faqs: ['FAQs', 'Home Warranty FAQs | Safe Secure Home', 'Find answers about home warranty coverage, service calls, costs, exclusions and waiting periods.'],
-  contact: ['Contact Us', 'Contact Us | Safe Secure Home', 'Find answers to common home warranty questions and try the Safe Secure Home contact form demo.']
+  index: ['Home', 'Ready Home Warranty | Plans & Coverage', 'Explore home warranty options for everyday appliances and essential home systems. Compare sample plans and try the Ready Home Warranty quote demo.'],
+  'coverage-plans': ['Coverage Plans', 'Compare Home Warranty Coverage Plans | Ready Home Warranty', 'Compare three example home warranty plans and see which appliances and systems each includes. Learn what to check in the fine print.'],
+  'how-it-works': ['How It Works', 'How a Home Warranty Works | Ready Home Warranty', 'Learn how to choose coverage, request help for a breakdown and understand service decisions, from diagnosis to repair.'],
+  about: ['About Us', 'About Ready Home Warranty', 'Meet the idea behind Ready Home Warranty and see how plain language and side-by-side comparisons make home warranties easier to understand.'],
+  faqs: ['FAQs', 'Home Warranty FAQs | Ready Home Warranty', 'Find answers about home warranty coverage, service calls, costs, exclusions and waiting periods.'],
+  contact: ['Contact Us', 'Contact Us | Ready Home Warranty', 'Find answers to common home warranty questions and try the Ready Home Warranty contact form demo.']
 };
 
 export const plans = [

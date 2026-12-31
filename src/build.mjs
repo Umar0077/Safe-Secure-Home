@@ -12,6 +12,9 @@ for(const font of ['dm-sans','manrope','lora']){
   copyFileSync(path+'/LICENSE','assets/fonts/'+font+'-license.txt');
 }
 copyFileSync('node_modules/lucide-static/LICENSE','assets/icon-license.txt');
+// Reuse the supplied shield in the browser tab. The square view stops before the divider.
+const logo=readFileSync('assets/ready-home-warranty.png');
+writeFileSync('assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 203 203"><rect x="-12" width="203" height="203" rx="39" fill="#0c293f"/><image width="600" height="203" href="data:image/png;base64,'+logo.toString('base64')+'"/></svg>\n');
 const icons=new Set([...items,...plans].map(i=>i.icon).concat(steps.map(s=>s[0])));
 for(const name of 'layout-dashboard panels-top-left file-pen-line newspaper house-plug layers images panel-top search chart-no-axes-combined scan-search inbox palette cable send heart-pulse settings panel-left plus menu x arrow-up-right arrow-right arrow-left chevron-right chevron-down check circle-check circle-alert download upload log-out ellipsis pencil trash-2 copy eye grip-vertical move-up move-down refresh-cw clock-3 globe lock-keyhole shield-check folder-open book-open file-text activity monitor smartphone external-link database-backup save undo-2 list-filter image filter files'.split(' ')) icons.add(name);
 for(const file of ['src/ui.mjs','src/slides.mjs','admin/login.mjs',...readdirSync('src/sections').filter(f=>f.endsWith('.mjs')).map(f=>'src/sections/'+f)]){
@@ -38,7 +41,7 @@ const state=seed();
 if(process.env.SITE_URL)state.base=process.env.SITE_URL;
 const files=generate(state);
 for(const [path,html] of Object.entries(files))writeFileSync(path,html);
-const assets=readdirSync('assets',{recursive:true}).map(f=>'assets/'+f.replaceAll('\\','/')).filter(path=>statSync(path).isFile()&&/\.(webp|woff2|css|js|svg|txt)$/.test(path));
+const assets=readdirSync('assets',{recursive:true}).map(f=>'assets/'+f.replaceAll('\\','/')).filter(path=>statSync(path).isFile()&&/\.(webp|png|woff2|css|js|svg|txt)$/.test(path));
 if(existsSync('admin/app.mjs')){
   const options={entryPoints:{studio:'admin/app.mjs',login:'admin/login.mjs'},bundle:true,format:'iife',target:'es2022'};
   const PUBLIC_FILES=JSON.stringify(assets);
@@ -65,5 +68,5 @@ if(existsSync('admin/app.mjs')){
 }
 const archive=Object.fromEntries(Object.entries(files).map(([name,html])=>[name,strToU8(html)]));
 for(const path of assets)archive[path]=readFileSync(path);
-writeFileSync('Safe-Secure-Home-Website.zip',zipSync(archive,{level:5}));
+writeFileSync('Ready-Home-Warranty-Website.zip',zipSync(archive,{level:5}));
 console.log('Built',state.pages.length,'public pages and a static ZIP.');

@@ -1,5 +1,5 @@
 {
-  "name": "safe-secure-home-static",
+  "name": "ready-home-warranty-static",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "build:hosted": "node src/build.mjs --hosted-admin",
     "test:hosted": "npm run build:hosted && node tests/hosted-login.mjs",
     "lint": "eslint src tests admin/*.mjs",
-    "test": "node tests/site.mjs && node tests/carousel.mjs && node tests/integrations.mjs && node tests/login.mjs && node tests/studio.mjs && node tests/visuals.mjs && node tests/quote.mjs",
+    "test": "node tests/rebrand.mjs && node tests/site.mjs && node tests/carousel.mjs && node tests/integrations.mjs && node tests/login.mjs && node tests/studio.mjs && node tests/visuals.mjs && node tests/quote.mjs",
     "test:layouts": "node tests/layouts.mjs",
     "test:performance": "node tests/performance.mjs"
   },

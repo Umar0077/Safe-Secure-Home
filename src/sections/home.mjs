@@ -46,9 +46,9 @@ function hero() {
 export function homepage() {
   return `${hero()}
     <section class="section welcome"><div class="wrap split">
-      <div>${eyebrow('Safe Secure Home')}<h2>What happens when something <em>breaks?</em></h2></div>
+      <div>${eyebrow('Ready Home Warranty')}<h2>What happens when something <em>breaks?</em></h2></div>
       <div><p class="lead">A home warranty is a service contract. It can help with an eligible repair when a listed appliance or home system wears out. The agreement sets the limits and what you pay.</p>
-      <p>At Safe Secure Home, you can explore a breakdown, see where costs can arise and compare sample plans before sharing any information.</p>
+      <p>At Ready Home Warranty, you can explore a breakdown, see where costs can arise and compare sample plans before sharing any information.</p>
       ${link('what-is-a-home-warranty.html','Understand the basics')}</div>
     </div></section>
     ${coverage()}

@@ -1,6 +1,6 @@
 # Homeowner library source notes
 
-The 20 articles in [the article catalog](../src/articles.mjs) use original household examples. The scenarios and questions are educational. State regulators describe their own jurisdictions, and provider documents illustrate variations among agreements. None of the examples establishes a Safe Secure Home benefit, price, service promise or eligibility rule.
+The 20 articles in [the article catalog](../src/articles.mjs) use original household examples. The scenarios and questions are educational. State regulators describe their own jurisdictions, and provider documents illustrate variations among agreements. None of the examples establishes a Ready Home Warranty benefit, price, service promise or eligibility rule.
 
 ## Service contracts and decisions
 

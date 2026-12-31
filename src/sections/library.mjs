@@ -2,7 +2,7 @@ import {context as ctx,esc} from '../context.mjs';
 import {answers,callout,eyebrow,icon,link,photo} from '../ui.mjs';
 
 const minutes = p=>Math.max(1,Math.ceil(p.blocks.map(b=>b.text).join(' ').split(/\s+/).length/205));
-const typeName = p=>p.type==='guide'?'Coverage guide':p.type==='article'?minutes(p)+' min read':'Safe Secure Home';
+const typeName = p=>p.type==='guide'?'Coverage guide':p.type==='article'?minutes(p)+' min read':'Ready Home Warranty';
 export const crumbs = p=>[ctx.find('index'),ctx.find(p.type==='article'?'resources':p.type==='guide'?'guides':''),p].filter(Boolean);
 export function breadcrumbs(p) {
   return `<nav aria-label="Breadcrumb" class="crumbs">${crumbs(p).map((a,i,l)=>i===l.length-1?`<span aria-current="page">${esc(a.title)}</span>`:`<a href="${a.id}.html">${esc(a.label||a.title)}</a>${icon('chevron-right',14)}`).join('')}</nav>`;
@@ -71,7 +71,7 @@ export function reading(p){
     </div></div>
     <div class="wrap read-layout">
       <aside>${headings?`<nav aria-label="On this page"><h2>On this page</h2>${headings}</nav>`:''}
-        <p>General education only. Your service contract determines eligible parts, exclusions, fees and limits. The examples here do not promise Safe Secure Home coverage.</p>
+        <p>General education only. Your service contract determines eligible parts, exclusions, fees and limits. The examples here do not promise Ready Home Warranty coverage.</p>
       </aside>
       <div class="reading-body">${renderBlocks(p.blocks)}
       <div class="reading-end">${link('coverage-plans.html#terms','Review the contract checklist')}</div></div>

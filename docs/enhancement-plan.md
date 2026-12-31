@@ -1,4 +1,4 @@
-# Safe Secure Home enhancement plan
+# Ready Home Warranty enhancement plan
 
 ## Audit and scope
 

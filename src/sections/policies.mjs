@@ -2,7 +2,7 @@
 export const policies = [
   {
     id: 'dnc-policy', title: 'DNC Policy',
-    description: 'Learn how Safe Secure Home handles phone numbers in its quote demo and what to do if you receive an unexpected sales call.'
+    description: 'Learn how Ready Home Warranty handles phone numbers in its quote demo and what to do if you receive an unexpected sales call.'
   },
   {
     id: 'ccpa', title: 'CCPA',
@@ -10,19 +10,19 @@ export const policies = [
   },
   {
     id: 'opt-out', title: 'Opt Out',
-    description: 'Manage optional analytics for this browser and learn how to clear sample details from a Safe Secure Home preview.'
+    description: 'Manage optional analytics for this browser and learn how to clear sample details from a Ready Home Warranty preview.'
   },
   {
     id: 'terms', title: 'Terms and Conditions',
-    description: 'Understand the limits of the Safe Secure Home demonstration, including sample plans, quote previews and educational coverage guides.'
+    description: 'Understand the limits of the Ready Home Warranty demonstration, including sample plans, quote previews and educational coverage guides.'
   },
   {
     id: 'privacy', title: 'Privacy Policy',
-    description: 'Find out how Safe Secure Home uses sample form entries, when optional analytics may run and how to change your browser preferences.'
+    description: 'Find out how Ready Home Warranty uses sample form entries, when optional analytics may run and how to change your browser preferences.'
   },
   {
     id: 'partners', title: 'Marketing Partners',
-    description: 'See who receives information from Safe Secure Home demo forms and how optional site analytics differ from marketing referrals.'
+    description: 'See who receives information from Ready Home Warranty demo forms and how optional site analytics differ from marketing referrals.'
   }
 ];
 
@@ -33,7 +33,7 @@ const copy = {
       ['Why the form asks for a number',
         'The full quote demo checks the format of a sample phone number and displays it in your preview. Choose <strong>Use sample details</strong> to try it without entering your own number.'],
       ['What happens after a preview',
-        'Safe Secure Home does not create a calling list or send your number to a sales team. Previewing a request gives no permission to contact you. See how we handle <a href="partners.html">marketing referrals</a>.'],
+        'Ready Home Warranty does not create a calling list or send your number to a sales team. Previewing a request gives no permission to contact you. See how we handle <a href="partners.html">marketing referrals</a>.'],
       ['If you receive an unexpected call',
         'A caller claiming to follow up on this demo did not receive your number through the form. Hang up if you are unsure who is calling. Avoid sharing personal or payment details.'],
       ['Other sales calls',
@@ -71,7 +71,7 @@ const copy = {
     ]
   },
   terms: {
-    intro: 'Safe Secure Home is a demonstration site for exploring home warranty concepts, comparing sample plans and practicing a quote request.',
+    intro: 'Ready Home Warranty is a demonstration site for exploring home warranty concepts, comparing sample plans and practicing a quote request.',
     topics: [
       ['Using the website',
         'Use sample information in the forms. Keep payment details, identification numbers and other sensitive information out of the demo. The <a href="privacy.html">Privacy Policy</a> explains what stays in your browser.'],
@@ -84,7 +84,7 @@ const copy = {
     ]
   },
   privacy: {
-    intro: 'Safe Secure Home lets you try a quote or contact form without sending your entries to a sales team or service provider.',
+    intro: 'Ready Home Warranty lets you try a quote or contact form without sending your entries to a sales team or service provider.',
     topics: [
       ['Information you enter',
         'The forms use sample contact details, property information, plan choices and message text to check entries and show a preview. The site does not submit those values to a server, save them in browser storage or sell them. Your browser may offer its own autofill features.'],
@@ -97,7 +97,7 @@ const copy = {
     ]
   },
   partners: {
-    intro: 'No marketing partners receive your quote or contact form entries from this Safe Secure Home demonstration.',
+    intro: 'No marketing partners receive your quote or contact form entries from this Ready Home Warranty demonstration.',
     topics: [
       ['Who receives your preview',
         'The preview appears in your browser. The site does not forward your details to warranty sellers, call centers, contractors or lead buyers. It does not sell the information you type.'],
@@ -128,7 +128,7 @@ export function policyPage(id) {
   const heading = page.title.replace(/ (\S+)$/, ' <em>$1</em>');
   return `<section class="site-policy" aria-labelledby="policy-heading">
     <div class="policy-mast"><div class="wrap">
-      <div><p class="eyebrow">Safe Secure Home</p>
+      <div><p class="eyebrow">Ready Home Warranty</p>
         <h1 id="policy-heading">${heading}</h1><p class="lead">${intro}</p>
       </div>${house}
     </div></div>

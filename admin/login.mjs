@@ -6,7 +6,7 @@ import {icon} from '../src/ui.mjs';
 import {allowedOrigin,hosted,browserWorkspace,serverAccess,hasDemoSession,startDemoSession} from './session.mjs';
 
 // Displayed on the page for a local walkthrough. No real accounts are used.
-const demo=hosted?null:{email:'admin@safesecurehome.test',password:'HomeDemo!26'};
+const demo=hosted?null:{email:'admin@readyhomewarranty.test',password:'HomeDemo!26'};
 const shell=document.querySelector('#shell');
 
 function background(){
@@ -64,7 +64,7 @@ function showLogin(){
   shell.innerHTML=`<main class="hero login-screen" data-delay="3000">
     <div class="hero-photos" aria-hidden="true">${background()}</div>
     <div class="login-top">
-      <a href="../" class="login-logo"><img src="../assets/safe-secure-home.webp" width="900" height="300" alt="Safe Secure Home"></a>
+      <a href="../" class="login-logo"><img src="../assets/ready-home-warranty.png" width="600" height="203" alt="Ready Home Warranty"></a>
       <a href="../" class="login-back">${icon('arrow-left',18)} Back to website</a>
     </div>
     <div class="login-layout">
@@ -77,7 +77,7 @@ function showLogin(){
       <form id="admin-login" class="hero-form" autocomplete="off" aria-labelledby="login-heading" novalidate>
         <div class="login-label">${icon('shield-check',20)} Admin Studio</div>
         <h1 id="login-heading">Welcome back</h1>
-        <p>Sign in to manage Safe Secure Home.</p>
+        <p>Sign in to manage Ready Home Warranty.</p>
         <div class="login-field">
           <label for="admin-email">Email address</label>
           <div>${icon('mail',19)}<input id="admin-email" type="email" autocomplete="${hosted?'username':'off'}" autocapitalize="none" spellcheck="false" required placeholder="${hosted?'Email address':'Demo email'}"></div>

@@ -76,7 +76,7 @@
     {
       id: "dnc-policy",
       title: "DNC Policy",
-      description: "Learn how Safe Secure Home handles phone numbers in its quote demo and what to do if you receive an unexpected sales call."
+      description: "Learn how Ready Home Warranty handles phone numbers in its quote demo and what to do if you receive an unexpected sales call."
     },
     {
       id: "ccpa",
@@ -86,33 +86,33 @@
     {
       id: "opt-out",
       title: "Opt Out",
-      description: "Manage optional analytics for this browser and learn how to clear sample details from a Safe Secure Home preview."
+      description: "Manage optional analytics for this browser and learn how to clear sample details from a Ready Home Warranty preview."
     },
     {
       id: "terms",
       title: "Terms and Conditions",
-      description: "Understand the limits of the Safe Secure Home demonstration, including sample plans, quote previews and educational coverage guides."
+      description: "Understand the limits of the Ready Home Warranty demonstration, including sample plans, quote previews and educational coverage guides."
     },
     {
       id: "privacy",
       title: "Privacy Policy",
-      description: "Find out how Safe Secure Home uses sample form entries, when optional analytics may run and how to change your browser preferences."
+      description: "Find out how Ready Home Warranty uses sample form entries, when optional analytics may run and how to change your browser preferences."
     },
     {
       id: "partners",
       title: "Marketing Partners",
-      description: "See who receives information from Safe Secure Home demo forms and how optional site analytics differ from marketing referrals."
+      description: "See who receives information from Ready Home Warranty demo forms and how optional site analytics differ from marketing referrals."
     }
   ];
 
   // src/catalog.mjs
   var pages = {
-    index: ["Home", "Safe Secure Home | Home Warranty Plans & Coverage", "Explore home warranty options for everyday appliances and essential home systems. Compare sample plans and try the Safe Secure Home quote demo."],
-    "coverage-plans": ["Coverage Plans", "Compare Home Warranty Coverage Plans | Safe Secure Home", "Compare three example home warranty plans and see which appliances and systems each includes. Learn what to check in the fine print."],
-    "how-it-works": ["How It Works", "How a Home Warranty Works | Safe Secure Home", "Learn how to choose coverage, request help for a breakdown and understand service decisions, from diagnosis to repair."],
-    about: ["About Us", "About Safe Secure Home", "Meet the idea behind Safe Secure Home and see how plain language and side-by-side comparisons make home warranties easier to understand."],
-    faqs: ["FAQs", "Home Warranty FAQs | Safe Secure Home", "Find answers about home warranty coverage, service calls, costs, exclusions and waiting periods."],
-    contact: ["Contact Us", "Contact Us | Safe Secure Home", "Find answers to common home warranty questions and try the Safe Secure Home contact form demo."]
+    index: ["Home", "Ready Home Warranty | Plans & Coverage", "Explore home warranty options for everyday appliances and essential home systems. Compare sample plans and try the Ready Home Warranty quote demo."],
+    "coverage-plans": ["Coverage Plans", "Compare Home Warranty Coverage Plans | Ready Home Warranty", "Compare three example home warranty plans and see which appliances and systems each includes. Learn what to check in the fine print."],
+    "how-it-works": ["How It Works", "How a Home Warranty Works | Ready Home Warranty", "Learn how to choose coverage, request help for a breakdown and understand service decisions, from diagnosis to repair."],
+    about: ["About Us", "About Ready Home Warranty", "Meet the idea behind Ready Home Warranty and see how plain language and side-by-side comparisons make home warranties easier to understand."],
+    faqs: ["FAQs", "Home Warranty FAQs | Ready Home Warranty", "Find answers about home warranty coverage, service calls, costs, exclusions and waiting periods."],
+    contact: ["Contact Us", "Contact Us | Ready Home Warranty", "Find answers to common home warranty questions and try the Ready Home Warranty contact form demo."]
   };
   var plans = [
     { name: "Essential", icon: "house", focus: "Home systems", description: "Start with the systems that heat, cool and power your home." },
@@ -138,9 +138,9 @@
   var policyIds = policies.map((p) => p.id);
   var core = {
     ...pages,
-    guides: ["Coverage Guides", "Home System & Appliance Coverage Guides | Safe Secure Home", "Explore equipment by room and compare repair concerns, possible exclusions and questions about service."],
-    resources: ["Resources", "Homeowner Learning Center | Safe Secure Home", "Find practical articles about comparing home warranties, requesting service, maintaining equipment and planning for repairs."],
-    ...Object.fromEntries(policies.map(({ id, title, description }) => [id, [title, title + " | Safe Secure Home", description]]))
+    guides: ["Coverage Guides", "Home System & Appliance Coverage Guides | Ready Home Warranty", "Explore equipment by room and compare repair concerns, possible exclusions and questions about service."],
+    resources: ["Resources", "Homeowner Learning Center | Ready Home Warranty", "Find practical articles about comparing home warranties, requesting service, maintaining equipment and planning for repairs."],
+    ...Object.fromEntries(policies.map(({ id, title, description }) => [id, [title, title + " | Ready Home Warranty", description]]))
   };
   var planSeed = plans.map((plan, i) => ({ ...plan, id: plan.name.toLowerCase(), includes: keys.filter((k, j) => items[j].level <= i), optional: "", monthly: "", annual: "", fee: "", approved: false, disclaimer: "Illustrative plan. Subject to the applicable service contract." }));
 
@@ -158,7 +158,7 @@
   var browserWorkspace = hosted && !local && location.protocol === "http:" && location.port === "8085";
   var serverAccess = hosted && (location.protocol === "https:" || location.protocol === "http:" && local && location.port === "8085");
   var allowedOrigin = window.top === window && (hosted ? serverAccess || browserWorkspace : local);
-  var sessionKey = "safe-secure-home.admin.demo";
+  var sessionKey = "ready-home-warranty.admin.demo";
   function hasDemoSession() {
     try {
       return sessionStorage.getItem(sessionKey) === "active";
@@ -172,7 +172,7 @@
   }
 
   // admin/login.mjs
-  var demo = hosted ? null : { email: "admin@safesecurehome.test", password: "HomeDemo!26" };
+  var demo = hosted ? null : { email: "admin@readyhomewarranty.test", password: "HomeDemo!26" };
   var shell = document.querySelector("#shell");
   function background() {
     return slides.map(([name], i) => {
@@ -227,7 +227,7 @@
     shell.innerHTML = `<main class="hero login-screen" data-delay="3000">
     <div class="hero-photos" aria-hidden="true">${background()}</div>
     <div class="login-top">
-      <a href="../" class="login-logo"><img src="../assets/safe-secure-home.webp" width="900" height="300" alt="Safe Secure Home"></a>
+      <a href="../" class="login-logo"><img src="../assets/ready-home-warranty.png" width="600" height="203" alt="Ready Home Warranty"></a>
       <a href="../" class="login-back">${icon("arrow-left", 18)} Back to website</a>
     </div>
     <div class="login-layout">
@@ -240,7 +240,7 @@
       <form id="admin-login" class="hero-form" autocomplete="off" aria-labelledby="login-heading" novalidate>
         <div class="login-label">${icon("shield-check", 20)} Admin Studio</div>
         <h1 id="login-heading">Welcome back</h1>
-        <p>Sign in to manage Safe Secure Home.</p>
+        <p>Sign in to manage Ready Home Warranty.</p>
         <div class="login-field">
           <label for="admin-email">Email address</label>
           <div>${icon("mail", 19)}<input id="admin-email" type="email" autocomplete="${hosted ? "username" : "off"}" autocapitalize="none" spellcheck="false" required placeholder="${hosted ? "Email address" : "Demo email"}"></div>

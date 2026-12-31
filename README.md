@@ -1,4 +1,4 @@
-# Safe Secure Home
+# Ready Home Warranty
 
 Open the [local site](http://localhost:3000/), [full quote demo](http://localhost:3000/index.html#quote-form) or [Admin Studio](http://localhost:3000/admin/). The public site consists of 50 static HTML pages with local fonts, images, CSS and JavaScript.
 
@@ -41,13 +41,13 @@ See the [hosted deployment notes](deploy/README.md) for provisioning the encrypt
 6. For a demo, leave the public URL empty. Indexing stays off. For a reviewed release, specify the final HTTPS address in Publishing, including any subdirectory. Review SEO Manager, Site Health and the per-page indexing controls. Open [integration instructions](docs/integrations.md) for consent, Google verification and optional connections.
 7. Select Publishing → **Export static ZIP**. Extract the ZIP to a clean folder. Preview the files and upload only the extracted contents to your static host. Check the public domain, sitemap, links, redirects, consent, accessibility and forms after deployment. Replace the previous release so removed pages do not linger.
 
-Run `npm ci` and `npm run build` to create `Safe-Secure-Home-Website.zip` with indexing and tracking disabled by default. The browser-generated ZIP contains your saved Studio changes. Both public ZIPs exclude `admin/` and `studio/`. A Studio export does not overwrite source files, the local preview at the root or any public host. Do not upload the project directory, Studio, backups or source code to a public host.
+Run `npm ci` and `npm run build` to create `Ready-Home-Warranty-Website.zip` with indexing and tracking disabled by default. The browser-generated ZIP contains your saved Studio changes. Both public ZIPs exclude `admin/` and `studio/`. A Studio export does not overwrite source files, the local preview at the root or any public host. Do not upload the project directory, Studio, backups or source code to a public host.
 
 ## Local storage and launch boundaries
 
 Studio checks the demo details in your browser. It provides no production authentication, synchronization or recovery service. Anyone who can use the same browser profile can change local content. Browser quotas apply, especially to uploaded images. Clearing site data removes local work. Use trusted backups and do not enter real passwords, private API tokens or personal customer data. Keep the local server bound to loopback.
 
-All quote and contact forms run locally with sample information. They do not send or store entries. The full quote form includes the 50 states and DC as location choices for the demo. This is not a claim of service availability. No payment, customer dashboard, authorization, dispatch, claims handling or purchase flow is present. The homepage has two independent five-step quote forms, one in the hero and one after the FAQs. Both support sample data, editing and reset. The footer links to the lower form and six Safe Secure Home policy pages.
+All quote and contact forms run locally with sample information. They do not send or store entries. The full quote form includes the 50 states and DC as location choices for the demo. This is not a claim of service availability. No payment, customer dashboard, authorization, dispatch, claims handling or purchase flow is present. The homepage has two independent five-step quote forms, one in the hero and one after the FAQs. Both support sample data, editing and reset. The footer links to the lower form and six Ready Home Warranty policy pages.
 
 Before a commercial release, obtain approval for territory, plan agreements, pricing, limits, exclusions, waiting periods, contact channels, disclosures and privacy terms. Review all six policy pages against the actual business practices and add working contact and privacy request channels. Connect an appropriate delivery service before changing the demo notices.
 

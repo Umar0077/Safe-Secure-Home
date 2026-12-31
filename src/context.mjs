@@ -6,9 +6,9 @@ export const keys = ['air-conditioning','heating','plumbing','electrical','water
 export const policyIds = policies.map(p=>p.id);
 export const core = {
   ...pages,
-  guides:['Coverage Guides','Home System & Appliance Coverage Guides | Safe Secure Home','Explore equipment by room and compare repair concerns, possible exclusions and questions about service.'],
-  resources:['Resources','Homeowner Learning Center | Safe Secure Home','Find practical articles about comparing home warranties, requesting service, maintaining equipment and planning for repairs.'],
-  ...Object.fromEntries(policies.map(({id,title,description})=>[id,[title,title+' | Safe Secure Home',description]]))
+  guides:['Coverage Guides','Home System & Appliance Coverage Guides | Ready Home Warranty','Explore equipment by room and compare repair concerns, possible exclusions and questions about service.'],
+  resources:['Resources','Homeowner Learning Center | Ready Home Warranty','Find practical articles about comparing home warranties, requesting service, maintaining equipment and planning for repairs.'],
+  ...Object.fromEntries(policies.map(({id,title,description})=>[id,[title,title+' | Ready Home Warranty',description]]))
 };
 export const context = {};
 export function configure(state) {

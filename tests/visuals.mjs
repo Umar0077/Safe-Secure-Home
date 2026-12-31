@@ -130,7 +130,7 @@ try {
   const download = page.waitForEvent('download',{timeout:30000});
   await button('Export static ZIP').click();
   const zip = await download;
-  assert.equal(zip.suggestedFilename(),'Safe-Secure-Home-public.zip');
+  assert.equal(zip.suggestedFilename(),'Ready-Home-Warranty-public.zip');
   const files = unzipSync(await readFile(await zip.path()));
   const html = strFromU8(files['index.html']);
   for (const m of [uploaded,replacement]) {

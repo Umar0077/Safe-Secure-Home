@@ -1,4 +1,4 @@
-# Safe Secure Home integrations and SEO review
+# Ready Home Warranty integrations and SEO review
 
 The default public build needs no credentials. Analytics is off, Search Console has no verification tag, and forms only show a local preview. Studio saves choices in this browser. Export a fresh build and deploy the public files for changes to reach visitors.
 
@@ -12,7 +12,7 @@ The default public build needs no credentials. Analytics is off, Search Console 
 
 ### Consent and privacy
 
-- The implementation uses an explicit opt-in. Before the first grant, no Google script or data layer is initialized by Safe Secure Home. The tag receives denied defaults, followed by permission for analytics storage only. Advertising consent stays denied. [Consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode) · [Google tag consent commands](https://developers.google.com/tag-platform/security/guides/consent)
+- The implementation uses an explicit opt-in. Before the first grant, no Google script or data layer is initialized by Ready Home Warranty. The tag receives denied defaults, followed by permission for analytics storage only. Advertising consent stays denied. [Consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode) · [Google tag consent commands](https://developers.google.com/tag-platform/security/guides/consent)
 - When remembered, the decision lasts up to 90 days in local storage. With remembering off it uses tab session storage. The decision is scoped to the measurement ID and chosen event list. When storage is unavailable it applies to the current page only. Global Privacy Control, local files and embedded Studio previews suppress the integration.
 - Choosing Decline in the footer stops further site events, sets the tag's disable flag and updates consent. Revocation cannot recall previously transmitted data. Existing cookies can be removed through browser settings. [Google’s privacy controls](https://developers.google.com/tag-platform/security/guides/privacy)
 - The implementation sends fixed event names and a same-origin public canonical path. It discards query strings and fragments, uses a path-derived title and overrides the referrer. No ZIP code, message, email address, entered text or selected form value is attached. If the canonical URL is missing or unsuitable, the page is grouped under the site root. [Analytics configuration reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/config)

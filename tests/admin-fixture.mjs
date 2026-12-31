@@ -27,7 +27,7 @@ export async function serveBuild(page, errors) {
 export async function openAdmin(page, section = '') {
   await page.goto(origin + 'admin/index.html' + (section ? '#' + section : ''));
   const login = page.locator('#admin-login');
-  await login.locator('#admin-email').fill('admin@safesecurehome.test');
+  await login.locator('#admin-email').fill('admin@readyhomewarranty.test');
   await login.locator('#admin-password').fill('HomeDemo!26');
   await login.locator('[type=submit]').click();
   await page.locator('#work h1').waitFor();

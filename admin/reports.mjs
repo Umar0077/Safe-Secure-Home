@@ -318,9 +318,9 @@ function assistant(result, state) {
     const actions = [];
     if (!row.title || row.title.length > 65 || row.title.length < 20 ||
         result.defects.some(issue => issue.type === 'duplicateTitle' && issue.page === row.file)) {
-      const raw = (row.h1 || page?.title || row.title).replace(/\s*[|–—]\s*Safe Secure Home.*$/i, '').trim();
+      const raw = (row.h1 || page?.title || row.title).replace(/\s*[|–—]\s*Ready Home Warranty.*$/i, '').trim();
       const candidate = raw.length > 58 ? raw.slice(0, 59).replace(/\s+\S*$/, '') : raw;
-      actions.push(candidate ? 'Try “' + candidate + (candidate.length < 48 ? ' | Safe Secure Home' : '') + '”.' : 'Write a unique title that explains the page.');
+      actions.push(candidate ? 'Try “' + candidate + (candidate.length < 48 ? ' | Ready Home Warranty' : '') + '”.' : 'Write a unique title that explains the page.');
     }
     if (!row.description) actions.push('Summarize the main benefit in a meta description.');
     else if (row.description.length > 165) actions.push('Lead the description with the key point.');

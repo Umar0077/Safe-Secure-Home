@@ -2,6 +2,7 @@ node_modules/
 test-results/
 backups/
 Safe-Secure-Home-Website.zip
+Ready-Home-Warranty-Website.zip
 .env
 .env.*
 *.log

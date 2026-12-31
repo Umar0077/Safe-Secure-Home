@@ -1,4 +1,4 @@
-# Safe Secure Home hosted preview
+# Ready Home Warranty hosted preview
 
 The static site serves `/admin` and `/admin/` through two separate sign-in paths. Studio keeps edits in the browser for the current scheme, hostname and port. There is no shared server workspace or automatic publishing. Export and deploy the public ZIP to publish changes.
 

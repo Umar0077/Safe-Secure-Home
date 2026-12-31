@@ -7,7 +7,7 @@ export const serverAccess=hosted&&(location.protocol==='https:'||
 export const allowedOrigin=window.top===window&&(hosted?(serverAccess||browserWorkspace):local);
 
 // A tab-local flag is used only for the offline demo.
-const sessionKey='safe-secure-home.admin.demo';
+const sessionKey='ready-home-warranty.admin.demo';
 
 export function hasDemoSession(){
   try{return sessionStorage.getItem(sessionKey)==='active';}

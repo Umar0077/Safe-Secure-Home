@@ -31,7 +31,7 @@ All five public homepages were readable through web search. Old Republic’s lan
 
 A second review of all five public homepages informed this release. Each observation links to the original publication.
 
-| Visitor task | Public pattern | Safe Secure Home change |
+| Visitor task | Public pattern | Ready Home Warranty change |
 | --- | --- | --- |
 | Get oriented | [American Home Shield](https://www.ahs.com/) pairs a quote journey with an option to inspect the plans and their differences. | Visitors can go straight to the matrix. The ZIP field explains its demonstration status before entry. |
 | Understand a contract | [Old Republic](https://www.orhomewarranty.com/) illustrates a distinction between failed equipment and resulting property damage and gives real estate visitors a separate entry point. | A dishwasher example pairs two different questions with a longer insurance article. Buyer and seller guides are searchable. |
@@ -47,9 +47,9 @@ Use descriptive visible page paths with ordered positions and names for [Breadcr
 
 ## Quote forms
 
-The [Home Warranty USA](https://www.homewarrantyusa.us/) public form shows five stages and starts with location. [Home Warranty of America](https://www.hwahomewarranty.com/) asks about the visitor’s role and includes contact fields, and [American Home Shield](https://www.ahs.com/) uses address and ZIP details. [ConsumerAffairs](https://www.consumeraffairs.com/) offers category-specific comparison prompts. [Consumer’s Best](https://www.consumersbest.org/) groups topics for browsing. Safe Secure Home keeps the quick ZIP preview and adds an independent five-step experience with sample inputs, selectable priorities, plan review and a local summary. No external form was completed or submitted.
+The [Home Warranty USA](https://www.homewarrantyusa.us/) public form shows five stages and starts with location. [Home Warranty of America](https://www.hwahomewarranty.com/) asks about the visitor’s role and includes contact fields, and [American Home Shield](https://www.ahs.com/) uses address and ZIP details. [ConsumerAffairs](https://www.consumeraffairs.com/) offers category-specific comparison prompts. [Consumer’s Best](https://www.consumersbest.org/) groups topics for browsing. Ready Home Warranty keeps the quick ZIP preview and adds an independent five-step experience with sample inputs, selectable priorities, plan review and a local summary. No external form was completed or submitted.
 
-## Safe Secure Home policies
+## Ready Home Warranty policies
 
 The six internal policy pages describe the local demonstration and its optional analytics settings. Before accepting requests, review actual data handling, partners, marketing permissions and request channels with the business owner and legal counsel.
 

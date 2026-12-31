@@ -21,7 +21,7 @@ try {
     assert.equal(await page.locator('#work').count(), 0);
     assert.equal(await page.locator('.hero-photos img').count(), 6);
     assert.equal(await page.locator('.hero .story').count(), 6);
-    assert.deepEqual(await login.locator('dd').allTextContents(), ['admin@safesecurehome.test', 'HomeDemo!26']);
+    assert.deepEqual(await login.locator('dd').allTextContents(), ['admin@readyhomewarranty.test', 'HomeDemo!26']);
     await page.evaluate(async () => { await document.fonts.ready; });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     const { violations } = await new AxeBuilder({ page }).setLegacyMode(true)
@@ -33,7 +33,7 @@ try {
     const submit = login.locator('[type=submit]');
     await submit.click();
     assert.equal(await email.getAttribute('aria-invalid'), 'true');
-    await email.fill('admin@safesecurehome.test');
+    await email.fill('admin@readyhomewarranty.test');
     await password.fill('incorrect');
     await submit.click();
     assert.equal(await password.getAttribute('aria-invalid'), 'true');
@@ -41,7 +41,7 @@ try {
     assert.equal(editorLoads, 0);
     await login.locator('#fill-demo').click();
     assert.equal(await login.locator('[role=alert]').textContent(), '');
-    assert.equal(await email.inputValue(), 'admin@safesecurehome.test');
+    assert.equal(await email.inputValue(), 'admin@readyhomewarranty.test');
     assert.equal(await password.inputValue(), 'HomeDemo!26');
     await login.getByRole('button', { name: 'Show password' }).click();
     assert.equal(await password.getAttribute('type'), 'text');
